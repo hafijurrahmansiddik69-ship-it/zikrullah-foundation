@@ -38,7 +38,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.title =
         lang === 'en'
           ? 'Zikrullah Foundation | In the Light of Qur’an & Sunnah'
-          : 'জিকরুল্লাহ ফাউন্ডেশন | Zikrullah Foundation';
+          : 'Zikrullah Foundation | জিকরুল্লাহ ফাউন্ডেশন';
       if (lang === 'en') {
         document.body.classList.add('lang-en');
         document.body.classList.remove('lang-bn');
