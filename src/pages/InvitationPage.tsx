@@ -49,6 +49,7 @@ import {
   LocateFixed,
   ClipboardPaste,
   ExternalLink,
+  X,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { adminDataService } from '../services/adminDataService';
@@ -155,32 +156,178 @@ const INITIAL_FORM: FormState = {
 const CHAIRMAN_PORTRAIT =
   'https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg';
 
-const FloatingHearts: React.FC = () => {
-  const hearts = Array.from({ length: 12 });
+interface FloatingHeartConfig {
+  id: number;
+  left: string;
+  size: number;
+  color: string;
+  delay: string;
+  duration: string;
+  swayX: string;
+  rot: string;
+}
+
+// 5 colors (Green, Blue, Red, Yellow, Purple) rising continuously like a live stream
+const INVITATION_FLOATING_HEARTS: FloatingHeartConfig[] = [
+  { id: 1, left: '4%', size: 22, color: '#10b981', delay: '0s', duration: '3.4s', swayX: '18px', rot: '14deg' },
+  { id: 2, left: '10%', size: 18, color: '#2563eb', delay: '0.25s', duration: '3.7s', swayX: '-16px', rot: '-12deg' },
+  { id: 3, left: '16%', size: 26, color: '#ff2d55', delay: '0.1s', duration: '3.3s', swayX: '22px', rot: '16deg' },
+  { id: 4, left: '22%', size: 19, color: '#facc15', delay: '0.45s', duration: '3.9s', swayX: '-20px', rot: '-14deg' },
+  { id: 5, left: '29%', size: 24, color: '#a855f7', delay: '0.18s', duration: '3.5s', swayX: '16px', rot: '10deg' },
+  { id: 6, left: '36%', size: 20, color: '#22c55e', delay: '0.6s', duration: '3.4s', swayX: '-18px', rot: '-15deg' },
+  { id: 7, left: '43%', size: 27, color: '#38bdf8', delay: '0.05s', duration: '3.8s', swayX: '22px', rot: '12deg' },
+  { id: 8, left: '50%', size: 18, color: '#ef4444', delay: '0.35s', duration: '3.3s', swayX: '-22px', rot: '-10deg' },
+  { id: 9, left: '57%', size: 25, color: '#f59e0b', delay: '0.2s', duration: '3.8s', swayX: '18px', rot: '15deg' },
+  { id: 10, left: '64%', size: 21, color: '#d946ef', delay: '0.52s', duration: '3.5s', swayX: '-20px', rot: '-14deg' },
+  { id: 11, left: '71%', size: 26, color: '#10b981', delay: '0.14s', duration: '3.3s', swayX: '16px', rot: '12deg' },
+  { id: 12, left: '78%', size: 20, color: '#2563eb', delay: '0.42s', duration: '3.9s', swayX: '-18px', rot: '-12deg' },
+  { id: 13, left: '85%', size: 24, color: '#ff2d55', delay: '0.28s', duration: '3.6s', swayX: '20px', rot: '14deg' },
+  { id: 14, left: '92%', size: 19, color: '#facc15', delay: '0.08s', duration: '3.7s', swayX: '-16px', rot: '-12deg' },
+  { id: 15, left: '8%', size: 20, color: '#a855f7', delay: '1.1s', duration: '4.1s', swayX: '20px', rot: '13deg' },
+  { id: 16, left: '19%', size: 23, color: '#22c55e', delay: '1.4s', duration: '3.8s', swayX: '-16px', rot: '-12deg' },
+  { id: 17, left: '32%', size: 17, color: '#38bdf8', delay: '1.7s', duration: '4.0s', swayX: '20px', rot: '10deg' },
+  { id: 18, left: '46%', size: 24, color: '#ef4444', delay: '1.25s', duration: '3.9s', swayX: '-22px', rot: '-15deg' },
+  { id: 19, left: '60%', size: 19, color: '#f59e0b', delay: '1.55s', duration: '4.2s', swayX: '18px', rot: '12deg' },
+  { id: 20, left: '74%', size: 23, color: '#d946ef', delay: '1.2s', duration: '3.7s', swayX: '-20px', rot: '-14deg' },
+  { id: 21, left: '88%', size: 21, color: '#10b981', delay: '1.65s', duration: '4.0s', swayX: '16px', rot: '11deg' },
+  { id: 22, left: '14%', size: 17, color: '#2563eb', delay: '2.1s', duration: '4.3s', swayX: '15px', rot: '10deg' },
+  { id: 23, left: '39%', size: 22, color: '#ff2d55', delay: '2.35s', duration: '3.9s', swayX: '-18px', rot: '-12deg' },
+  { id: 24, left: '54%', size: 18, color: '#facc15', delay: '2.05s', duration: '4.1s', swayX: '20px', rot: '14deg' },
+  { id: 25, left: '68%', size: 24, color: '#a855f7', delay: '2.45s', duration: '3.8s', swayX: '-16px', rot: '-10deg' },
+  { id: 26, left: '81%', size: 19, color: '#22c55e', delay: '2.2s', duration: '4.2s', swayX: '18px', rot: '13deg' },
+  { id: 27, left: '26%', size: 21, color: '#38bdf8', delay: '2.75s', duration: '3.9s', swayX: '-18px', rot: '-11deg' },
+  { id: 28, left: '90%', size: 22, color: '#ef4444', delay: '2.6s', duration: '4.0s', swayX: '-14px', rot: '-13deg' },
+];
+
+const isoToDmy = (iso: string): string => {
+  const match = iso.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return '';
+  return `${match[3]}-${match[2]}-${match[1]}`;
+};
+
+const dmyToIso = (dmy: string): string => {
+  const match = dmy.trim().match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if (!match) return '';
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) {
+    return '';
+  }
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() !== month - 1 ||
+    dt.getUTCDate() !== day
+  ) {
+    return '';
+  }
+  return `${match[3]}-${match[2]}-${match[1]}`;
+};
+
+const formatDmyInput = (raw: string): string => {
+  const isoMatch = raw.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) {
+    return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+  }
+  const digits = raw.replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+};
+
+interface DateInputDMYProps {
+  value: string;
+  onChange: (nextVal: string) => void;
+  className: string;
+  placeholder: string;
+  minIso?: string;
+  pickerTitle: string;
+}
+
+const DateInputDMY: React.FC<DateInputDMYProps> = ({
+  value,
+  onChange,
+  className,
+  placeholder,
+  minIso,
+  pickerTitle,
+}) => {
+  const pickerRef = useRef<HTMLInputElement | null>(null);
+  const isoValue = dmyToIso(value);
+
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-      {hearts.map((_, i) => {
-        const left = 8 + (i * 8) % 84;
-        const delay = (i * 0.35) % 3.5;
-        const duration = 3 + (i * 0.25) % 2;
-        const size = 14 + (i * 3) % 10;
-        return (
-          <div
-            key={i}
-            className="absolute bottom-6 select-none opacity-70"
-            style={{
-              left: `${left}%`,
-              animation: `floatUp ${duration}s ease-in-out ${delay}s infinite`,
-              fontSize: `${size}px`,
-            }}
-          >
-            💚
-          </div>
-        );
-      })}
+    <div className="relative flex items-center">
+      <input
+        type="text"
+        inputMode="numeric"
+        maxLength={10}
+        value={value}
+        onChange={(e) => onChange(formatDmyInput(e.target.value))}
+        placeholder={placeholder}
+        className={`${className} pr-10`}
+      />
+      <div
+        title={pickerTitle}
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md flex items-center justify-center text-[#dc2626] hover:bg-red-50 transition-colors cursor-pointer"
+      >
+        <Calendar className="w-4 h-4 pointer-events-none" aria-hidden="true" />
+        <input
+          ref={pickerRef}
+          type="date"
+          aria-label={pickerTitle}
+          value={isoValue}
+          min={minIso}
+          onClick={(e) => {
+            try {
+              (e.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
+            } catch {
+              // Browser falls back to default input[type="date"] click behavior
+            }
+          }}
+          onChange={(e) => {
+            const dmy = isoToDmy(e.target.value);
+            if (dmy) onChange(dmy);
+          }}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+        />
+      </div>
     </div>
   );
 };
+
+const FloatingHearts: React.FC = () => (
+  <div
+    className="no-print fixed inset-0 pointer-events-none overflow-hidden z-[60]"
+    aria-hidden="true"
+  >
+    {INVITATION_FLOATING_HEARTS.map((heart) => (
+      <div
+        key={heart.id}
+        className="absolute bottom-[-36px] animate-float-heart opacity-0"
+        style={
+          {
+            left: heart.left,
+            '--delay': heart.delay,
+            '--dur': heart.duration,
+            '--sway-x': heart.swayX,
+            '--rot': heart.rot,
+          } as React.CSSProperties
+        }
+      >
+        <svg
+          width={heart.size}
+          height={heart.size}
+          viewBox="0 0 24 24"
+          fill={heart.color}
+          className="drop-shadow-[0_4px_10px_rgba(0,0,0,0.22)]"
+        >
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+    ))}
+  </div>
+);
 
 function getNextInvitationSerial(invitationType: string): string {
   const storageKey = 'zkf_invitation_serial_5001';
@@ -221,12 +368,29 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
+  const [showThankYouModal, setShowThankYouModal] = useState(false);
   const [emailUrls, setEmailUrls] = useState<{ gmailUrl: string; mailtoUrl: string } | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
   const [locatingMap, setLocatingMap] = useState(false);
   const [mapHelperMsg, setMapHelperMsg] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const mapInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!showThankYouModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowThankYouModal(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showThankYouModal]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -320,11 +484,17 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     const errors: Partial<Record<keyof FormState, string>> = {};
     const reqText = isEn ? 'Please fill in this required field.' : 'অনুগ্রহ করে এটি পূরণ করুন।';
 
+    const invalidDateText = isEn
+      ? 'Enter a valid date (DD-MM-YYYY).'
+      : 'সঠিক তারিখ লিখুন (দিন-মাস-সাল)।';
+
     if (!form.invitationType) errors.invitationType = reqText;
     if (!form.organizerName.trim()) errors.organizerName = reqText;
     if (!form.phone.trim()) errors.phone = reqText;
-    if (!form.startDate) errors.startDate = reqText;
-    if (!form.endDate) errors.endDate = reqText;
+    if (!form.startDate.trim()) errors.startDate = reqText;
+    else if (!dmyToIso(form.startDate)) errors.startDate = invalidDateText;
+    if (!form.endDate.trim()) errors.endDate = reqText;
+    else if (!dmyToIso(form.endDate)) errors.endDate = invalidDateText;
     if (!form.division) errors.division = reqText;
     if (!form.district) errors.district = reqText;
     if (!form.upazila) errors.upazila = reqText;
@@ -539,9 +709,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
       setEmailUrls({ gmailUrl: emailResult.gmailUrl, mailtoUrl: emailResult.mailtoUrl });
       setSubmittedData({ ...form });
       setSubmittedRef(refCode);
-      if (scrollRef.current) {
-        scrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      setShowThankYouModal(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -797,145 +965,27 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
             </div>
           </div>
 
-          {/* Form or Success View Container */}
+          {/* Form Container */}
           <div ref={scrollRef} className="p-4 sm:p-8 space-y-4 bg-[#f2f5f3] text-[#1f2937]">
-            {submittedRef && submittedData ? (
-              <div className="rounded-2xl bg-white border border-[#6ee7b7] p-6 sm:p-10 text-center space-y-6 relative overflow-hidden shadow-xl">
-                <FloatingHearts />
-                
-                <div className="relative z-20 space-y-4">
-                  <div className="w-16 h-16 bg-[#dcfce7] text-[#15803d] rounded-full flex items-center justify-center mx-auto shadow-inner">
-                    <CheckCircle2 className="w-9 h-9" />
-                  </div>
-
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#064E3B] font-bornomala">
-                      ধন্যবাদ : {submittedData.organizerName}
-                    </h2>
-                    <p className="font-arabic text-2xl sm:text-3xl text-[#047857] mt-2 font-bold" dir="rtl">
-                      جزاك الله خيرا
-                    </p>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
-                    {isEn
-                      ? 'Your invitation request has been received. Our team will contact you soon per schedule, InshaAllah.'
-                      : 'আপনার দাওয়াতের আবেদনটি গৃহীত হয়েছে। সময়সূচি অনুযায়ী টিম শীঘ্রই যোগাযোগ করবে ইনশাআল্লাহ।'}
-                  </p>
-
-                  <div className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 font-mono text-sm sm:text-base font-bold shadow-xs">
-                    <Hash className="w-4 h-4 text-emerald-700" />
-                    <span>{submittedRef}</span>
-                    <button
-                      type="button"
-                      onClick={handleCopyRef}
-                      className="p-1 rounded bg-emerald-200/60 hover:bg-emerald-200 text-emerald-900 transition-colors cursor-pointer"
-                      title={isEn ? 'Copy reference code' : 'কপি করুন'}
-                    >
-                      {copiedRef ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    </button>
-                  </div>
-
-                  <div className={cardClass}>
-                    <div className={sectionHeaderClass}>
-                      <FileText className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
-                      <span>{isEn ? 'Application Summary' : 'জমাকৃত আবেদনের সারসংক্ষেপ'}</span>
-                    </div>
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-left">
-                      <div>
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <Tag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Invitation Type' : 'দাওয়াতের ধরন'}</span>
-                        </dt>
-                        <dd className="font-semibold text-[#064E3B] mt-0.5">{submittedData.invitationType}</dd>
-                      </div>
-                      <div>
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Applicant' : 'আবেদনকারীর নাম'}</span>
-                        </dt>
-                        <dd className="font-semibold mt-0.5">
-                          {submittedData.organizerName}
-                          {submittedData.organizerRole ? ` (${submittedData.organizerRole})` : ''}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Mobile' : 'মোবাইল নম্বর'}</span>
-                        </dt>
-                        <dd className="font-semibold mt-0.5">{submittedData.phone}</dd>
-                      </div>
-                      <div>
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <Landmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Institution' : 'প্রতিষ্ঠান / মসজিদ'}</span>
-                        </dt>
-                        <dd className="font-semibold mt-0.5">{submittedData.institutionName}</dd>
-                      </div>
-                      <div>
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <UserCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Chief Organizer' : 'প্রধান আয়োজক'}</span>
-                        </dt>
-                        <dd className="font-semibold mt-0.5">
-                          {submittedData.chiefOrganizerName} ({submittedData.chiefOrganizerPhone})
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Proposed Dates' : 'প্রস্তাবিত তারিখ'}</span>
-                        </dt>
-                        <dd className="font-semibold mt-0.5">
-                          {submittedData.startDate} — {submittedData.endDate}
-                        </dd>
-                      </div>
-                      <div className="sm:col-span-2">
-                        <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                          <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isEn ? 'Address' : 'ঠিকানা'}</span>
-                        </dt>
-                        <dd className="font-semibold mt-0.5">
-                          {submittedData.division}, {submittedData.district}
-                          {submittedData.upazila ? `, ${submittedData.upazila}` : ''} — {submittedData.detailedAddress}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => window.print()}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#047857] bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#064E3B] text-xs sm:text-sm font-bold cursor-pointer shadow-xs transition-colors"
-                    >
-                      <Printer className="w-4 h-4" />
-                      <span>{isEn ? 'Print / Save PDF' : 'প্রিন্ট / PDF সংরক্ষণ'}</span>
-                    </button>
-                    {emailUrls && (
-                      <button
-                        type="button"
-                        onClick={() => triggerSmartEmailOpen(emailUrls.mailtoUrl, emailUrls.gmailUrl)}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#6ee7b7] bg-white hover:bg-[#ecfdf5] text-[#064E3B] text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
-                      >
-                        <Mail className="w-4 h-4" />
-                        <span>{isEn ? 'Send Extra Copy via Gmail' : 'অতিরিক্ত কপি জিমেইলে দেখুন'}</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={onBackToHome}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#042F2E] hover:from-[#042F2E] hover:to-[#064E3B] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-md"
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>{isEn ? 'Done / Return to Home' : 'সম্পন্ন ও মূল পাতায় ফিরুন'}</span>
-                    </button>
-                  </div>
+            {submittedRef && submittedData && !showThankYouModal && (
+              <div className="rounded-xl bg-emerald-50 border border-emerald-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#064E3B] shadow-xs">
+                <div className="flex items-center gap-2 font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" />
+                  <span>
+                    {isEn ? `Application submitted (${submittedRef})` : `আপনার আবেদন গৃহীত হয়েছে (${submittedRef})`}
+                  </span>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setShowThankYouModal(true)}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#064E3B] hover:bg-[#047857] text-white font-bold text-xs transition-colors cursor-pointer"
+                >
+                  {isEn ? 'View Thank You Card' : 'ধন্যবাদ কার্ড দেখুন'}
+                </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            )}
+
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 {errorMsg && (
                   <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 flex items-start gap-2.5 text-red-700 text-xs sm:text-sm font-semibold shadow-xs">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -1085,10 +1135,11 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                           {isEn ? 'Start Date' : 'শুরু বা নির্দিষ্ট তারিখ'} {requiredStar}
                         </span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInputDMY
                         value={form.startDate}
-                        onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+                        onChange={(nextVal) => setForm({ ...form, startDate: nextVal })}
+                        placeholder={isEn ? 'DD-MM-YYYY' : 'দিন-মাস-সাল'}
+                        pickerTitle={isEn ? 'Choose date from calendar' : 'ক্যালেন্ডার থেকে তারিখ নির্বাচন করুন'}
                         className={getFieldClass(sec[3].input, 'startDate')}
                       />
                       {renderFieldError('startDate')}
@@ -1100,10 +1151,12 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                           {isEn ? 'End Date' : 'শেষ তারিখ (একদিনের হলে একই দিন দিন)'} {requiredStar}
                         </span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInputDMY
                         value={form.endDate}
-                        onChange={(e) => setForm({ ...form, endDate: e.target.value })}
+                        onChange={(nextVal) => setForm({ ...form, endDate: nextVal })}
+                        placeholder={isEn ? 'DD-MM-YYYY' : 'দিন-মাস-সাল'}
+                        minIso={dmyToIso(form.startDate) || undefined}
+                        pickerTitle={isEn ? 'Choose date from calendar' : 'ক্যালেন্ডার থেকে তারিখ নির্বাচন করুন'}
                         className={getFieldClass(sec[3].input, 'endDate')}
                       />
                       {renderFieldError('endDate')}
@@ -1724,11 +1777,166 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                   </button>
                 </div>
               </form>
-            )}
           </div>
         </div>
       </div>
     </div>
+
+    {submittedRef && submittedData && showThankYouModal && (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-xs overflow-y-auto print:hidden animate-in fade-in duration-200"
+        role="dialog"
+        aria-modal="true"
+        onClick={() => setShowThankYouModal(false)}
+      >
+        <FloatingHearts />
+
+        <div
+          className="relative z-[61] my-auto w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border border-[#6ee7b7] p-6 sm:p-10 text-center space-y-6 shadow-[0_24px_60px_-12px_rgba(6,78,59,0.55)] animate-celebration-pop"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            onClick={() => setShowThankYouModal(false)}
+            className="absolute top-3.5 right-3.5 p-2 rounded-full text-slate-500 hover:text-[#064E3B] hover:bg-emerald-50 transition-colors cursor-pointer z-30"
+            aria-label={isEn ? 'Close' : 'বন্ধ করুন'}
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <div className="relative z-20 space-y-4">
+            <div className="w-16 h-16 bg-[#dcfce7] text-[#15803d] rounded-full flex items-center justify-center mx-auto shadow-inner">
+              <CheckCircle2 className="w-9 h-9" />
+            </div>
+
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#064E3B] font-bornomala">
+                ধন্যবাদ : {submittedData.organizerName}
+              </h2>
+              <p className="font-arabic text-2xl sm:text-3xl text-[#047857] mt-2 font-bold" dir="rtl">
+                جزاك الله خيرا
+              </p>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
+              {isEn
+                ? 'Your invitation request has been received. Our team will contact you soon per schedule, InshaAllah.'
+                : 'আপনার দাওয়াতের আবেদনটি গৃহীত হয়েছে। সময়সূচি অনুযায়ী টিম শীঘ্রই যোগাযোগ করবে ইনশাআল্লাহ।'}
+            </p>
+
+            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 font-mono text-sm sm:text-base font-bold shadow-xs">
+              <Hash className="w-4 h-4 text-emerald-700" />
+              <span>{submittedRef}</span>
+              <button
+                type="button"
+                onClick={handleCopyRef}
+                className="p-1 rounded bg-emerald-200/60 hover:bg-emerald-200 text-emerald-900 transition-colors cursor-pointer"
+                title={isEn ? 'Copy reference code' : 'কপি করুন'}
+              >
+                {copiedRef ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              </button>
+            </div>
+
+            <div className={cardClass}>
+              <div className={sectionHeaderClass}>
+                <FileText className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
+                <span>{isEn ? 'Application Summary' : 'জমাকৃত আবেদনের সারসংক্ষেপ'}</span>
+              </div>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-left">
+                <div>
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <Tag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Invitation Type' : 'দাওয়াতের ধরন'}</span>
+                  </dt>
+                  <dd className="font-semibold text-[#064E3B] mt-0.5">{submittedData.invitationType}</dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Applicant' : 'আবেদনকারীর নাম'}</span>
+                  </dt>
+                  <dd className="font-semibold mt-0.5">
+                    {submittedData.organizerName}
+                    {submittedData.organizerRole ? ` (${submittedData.organizerRole})` : ''}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Mobile' : 'মোবাইল নম্বর'}</span>
+                  </dt>
+                  <dd className="font-semibold mt-0.5">{submittedData.phone}</dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <Landmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Institution' : 'প্রতিষ্ঠান / মসজিদ'}</span>
+                  </dt>
+                  <dd className="font-semibold mt-0.5">{submittedData.institutionName}</dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <UserCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Chief Organizer' : 'প্রধান আয়োজক'}</span>
+                  </dt>
+                  <dd className="font-semibold mt-0.5">
+                    {submittedData.chiefOrganizerName} ({submittedData.chiefOrganizerPhone})
+                  </dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Proposed Dates' : 'প্রস্তাবিত তারিখ'}</span>
+                  </dt>
+                  <dd className="font-semibold mt-0.5">
+                    {submittedData.startDate} — {submittedData.endDate}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Address' : 'ঠিকানা'}</span>
+                  </dt>
+                  <dd className="font-semibold mt-0.5">
+                    {submittedData.division}, {submittedData.district}
+                    {submittedData.upazila ? `, ${submittedData.upazila}` : ''} — {submittedData.detailedAddress}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#047857] bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#064E3B] text-xs sm:text-sm font-bold cursor-pointer shadow-xs transition-colors"
+              >
+                <Printer className="w-4 h-4" />
+                <span>{isEn ? 'Print / Save PDF' : 'প্রিন্ট / PDF সংরক্ষণ'}</span>
+              </button>
+              {emailUrls && (
+                <button
+                  type="button"
+                  onClick={() => triggerSmartEmailOpen(emailUrls.mailtoUrl, emailUrls.gmailUrl)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#6ee7b7] bg-white hover:bg-[#ecfdf5] text-[#064E3B] text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>{isEn ? 'Send Extra Copy via Gmail' : 'অতিরিক্ত কপি জিমেইলে দেখুন'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onBackToHome}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#042F2E] hover:from-[#042F2E] hover:to-[#064E3B] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-md"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{isEn ? 'Done / Return to Home' : 'সম্পন্ন ও মূল পাতায় ফিরুন'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
 
     {submittedRef && submittedData && (
       <div className="hidden print:block bg-white text-slate-900 font-bornomala w-full">

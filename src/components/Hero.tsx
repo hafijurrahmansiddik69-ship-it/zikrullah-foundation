@@ -329,13 +329,13 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             type="button"
             onClick={onNavigateToAbout}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#fbbf24] via-[#f59e0b] to-[#b45309] hover:brightness-110 active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(245,158,11,0.45)] border border-amber-300/50 transition-all cursor-pointer whitespace-nowrap group shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#10b981] via-[#059669] to-[#047857] hover:brightness-110 active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(16,185,129,0.45)] border border-emerald-300/50 transition-all cursor-pointer whitespace-nowrap group shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-100 group-hover:scale-110 transition-transform shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-100 group-hover:scale-110 transition-transform shrink-0" />
             <span className="tracking-wide">
               {isEn ? 'Learn About Us' : 'আমাদের সম্পর্কে জানুন'}
             </span>
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-100 group-hover:translate-x-1 transition-transform shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-100 group-hover:translate-x-1 transition-transform shrink-0" />
           </button>
 
           {/* Button 3: "প্রতিষ্ঠাতা ও চেয়ারম্যান" Full Page */}
