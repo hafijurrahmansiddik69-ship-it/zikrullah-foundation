@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       id="footer"
-      className="relative overflow-hidden text-emerald-100/90 pt-12 sm:pt-16 pb-8 border-t border-emerald-950 bg-gradient-to-br from-[#022a1d] via-[#043927] to-[#012217]"
+      className="relative overflow-hidden text-emerald-100/90 pt-12 sm:pt-16 pb-20 sm:pb-10 border-t border-emerald-950 bg-gradient-to-br from-[#022a1d] via-[#043927] to-[#012217]"
     >
       {/* Background Artwork: Full Uncropped Image Anchored Bottom-Right + 90% Page-Matched Emerald Frosted Blur */}
       <div className="absolute inset-0 z-0 pointer-events-none flex items-end justify-end overflow-hidden">
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({
               {t.footer.desc}
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <button
                 onClick={onOpenDonation}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#087443] hover:bg-[#045332] text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
@@ -97,6 +97,51 @@ export const Footer: React.FC<FooterProps> = ({
                 <Heart className="w-3.5 h-3.5 fill-white" />
                 <span>{t.common.donateNow}</span>
               </button>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://www.facebook.com/share/1A41uDodnE/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/85 text-white hover:bg-white hover:text-[#043927] active:scale-95 transition-all"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://youtube.com/@zikrullahfoundation?si=nr4wlsRQLGqhFlad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/85 text-white hover:bg-white hover:text-[#043927] active:scale-95 transition-all"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="5" width="20" height="14" rx="4" />
+                    <polygon points="10 9 15 12 10 15 10 9" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </ScrollReveal>
 

@@ -42,12 +42,10 @@ export const QuickEngagementBar: React.FC<QuickEngagementBarProps> = ({
         onClick={onOpenNeedyInfo}
         className={`inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] hover:from-[#1e293b] hover:to-[#0f172a] text-white rounded-full ${btnPadding} font-semibold shadow-[0_4px_14px_rgba(14,165,233,0.26)] border-2 border-cyan-400/80 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group`}
       >
-        <span className="relative inline-flex items-center justify-center shrink-0">
-          <HandHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-          <span className="absolute -top-1 -right-1 flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500" />
-          </span>
+        <span className="relative inline-flex items-center justify-center w-5 h-5 shrink-0" aria-hidden="true">
+          <span className="absolute inset-0 rounded-full bg-amber-300/40 animate-ping" />
+          <span className="absolute -inset-0.5 rounded-full bg-amber-400/25 blur-xs animate-pulse" />
+          <HandHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 animate-icon-twinkle relative z-10" />
         </span>
         <span>{isEn ? 'Share Needy Info' : 'আপনার গ্রামের অসহায় মানুষের তথ্য দিন'}</span>
       </button>

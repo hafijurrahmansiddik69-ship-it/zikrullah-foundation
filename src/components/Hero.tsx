@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section 
       id="home" 
-      className="relative flex flex-col items-center justify-start overflow-hidden bg-[#030805] text-white pt-7 sm:pt-10 pb-8 sm:pb-10"
+      className="relative flex flex-col items-center justify-start overflow-hidden bg-[#030805] text-white pt-3 sm:pt-4 pb-8 sm:pb-12"
     >
       {/* 1. Background Layer: User's Cloudinary Image + Bangladesh Map & Bogura Light Rays Animation */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
@@ -217,6 +217,73 @@ export const Hero: React.FC<HeroProps> = ({
 
       {/* Main Foreground Content */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 flex flex-col items-center text-center">
+
+        {/* Transparent Top Action Strip Directly Over Map Background (No background color, no × icon) */}
+        <div className="w-full flex items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-7">
+          {/* Left Side: Label + Official Colorful Facebook & YouTube Logos */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="text-[11px] sm:text-xs font-bold text-white tracking-wide whitespace-nowrap truncate drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+              {isEn ? 'Official Socials:' : 'অফিশিয়াল পেজ ও চ্যানেল:'}
+            </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href="https://www.facebook.com/share/1A41uDodnE/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:scale-110 active:scale-95 transition-transform shadow-sm"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-7 h-7 sm:w-8 sm:h-8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                  <path
+                    d="M15.12 13.38l.53-3.45h-3.31V7.69c0-.94.46-1.86 1.94-1.86h1.5V2.89s-1.36-.23-2.66-.23c-2.72 0-4.49 1.65-4.49 4.63v2.64H5.6v3.45h3.03v8.34a12.1 12.1 0 0 0 3.71 0v-8.34h2.78z"
+                    fill="#FFFFFF"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="https://youtube.com/@zikrullahfoundation?si=nr4wlsRQLGqhFlad"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="inline-flex items-center justify-center w-8 h-6 sm:w-9 sm:h-7 hover:scale-110 active:scale-95 transition-transform"
+              >
+                <svg
+                  viewBox="0 0 28 20"
+                  className="w-8 h-6 sm:w-9 sm:h-7 drop-shadow-sm"
+                  aria-hidden="true"
+                >
+                  <rect x="0" y="0" width="28" height="20" rx="5" fill="#FF0000" />
+                  <polygon points="11,5.5 11,14.5 19,10" fill="#FFFFFF" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Side: Red Call Button with Line Break & Spaced Number */}
+          <div className="flex items-center justify-end shrink-0">
+            <a
+              href="tel:01620500920"
+              className="inline-flex flex-col items-center justify-center px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-md border border-red-400/50 transition-colors text-center leading-tight whitespace-nowrap"
+            >
+              <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-xs font-bold text-white">
+                <PhoneCall className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white shrink-0" aria-hidden="true" />
+                <span className={isEn ? 'font-bold' : 'font-solaiman font-bold'}>
+                  {isEn ? 'Call Us' : 'কল করুন'}
+                </span>
+              </span>
+              <span className="font-sans font-extrabold text-[11px] sm:text-xs tracking-wide text-white mt-0.5">
+                016 20 500 920
+              </span>
+            </a>
+          </div>
+        </div>
         
         {/* Top Header: Foundation Name & Slogan (Reveals smoothly right after Bogura map & light rays) */}
         <div className="max-w-3xl mx-auto mb-3 sm:mb-4">
@@ -237,7 +304,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* 2. Exact Section Sequence Buttons: "প্রতিষ্ঠার প্রেক্ষাপট" -> "আমাদের সম্পর্কে জানুন" -> "চেয়ারম্যান পরিচিতি" */}
-        <div className="hero-reveal-zoom hero-delay-1350 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 mb-7 sm:mb-10 px-1 sm:px-2 font-bornomala w-full max-w-full">
+        <div className="hero-reveal-zoom hero-delay-1350 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-8 sm:mb-11 px-1 sm:px-2 font-bornomala w-full max-w-full">
           
           {/* Button 1: "প্রতিষ্ঠার প্রেক্ষাপট" */}
           <button
@@ -249,34 +316,34 @@ export const Hero: React.FC<HeroProps> = ({
                 setIsContextModalOpen(true);
               }
             }}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#00c6ff] to-[#0072ff] hover:from-[#00b4ea] hover:to-[#005ece] active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(0,198,255,0.45)] border-2 border-cyan-200 transition-all cursor-pointer whitespace-nowrap group shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#0284c7] hover:brightness-110 active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(37,99,235,0.45)] border border-blue-300/40 transition-all cursor-pointer whitespace-nowrap group shrink-0"
           >
             <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:rotate-6 transition-transform shrink-0" />
             <span className="tracking-wide">
               {isEn ? 'Background of Establishment' : 'প্রতিষ্ঠার প্রেক্ষাপট'}
             </span>
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-100 animate-pulse shrink-0" />
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-100 shrink-0" />
           </button>
 
           {/* Button 2: "আমাদের সম্পর্কে জানুন" */}
           <button
             type="button"
             onClick={onNavigateToAbout}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-slate-900 font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(16,185,129,0.25)] border-2 border-emerald-500/80 transition-all cursor-pointer whitespace-nowrap group shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#fbbf24] via-[#f59e0b] to-[#b45309] hover:brightness-110 active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(245,158,11,0.45)] border border-amber-300/50 transition-all cursor-pointer whitespace-nowrap group shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 group-hover:scale-110 transition-transform shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-100 group-hover:scale-110 transition-transform shrink-0" />
             <span className="tracking-wide">
               {isEn ? 'Learn About Us' : 'আমাদের সম্পর্কে জানুন'}
             </span>
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 group-hover:translate-x-1 transition-transform shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-100 group-hover:translate-x-1 transition-transform shrink-0" />
           </button>
 
-          {/* Button 3: "প্রতিষ্ঠাতা ও চেয়ারম্যান" Full Page (Matching "আমাদের সম্পর্কে জানুন" white/emerald colors) */}
+          {/* Button 3: "প্রতিষ্ঠাতা ও চেয়ারম্যান" Full Page */}
           {onNavigateToFounder && (
             <button
               type="button"
               onClick={onNavigateToFounder}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-slate-900 font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(16,185,129,0.25)] border-2 border-emerald-500/80 transition-all cursor-pointer whitespace-nowrap group shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white hover:bg-emerald-50 active:scale-95 text-slate-900 font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(255,255,255,0.3)] border border-emerald-200 transition-all cursor-pointer whitespace-nowrap group shrink-0"
             >
               <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 group-hover:scale-110 transition-transform shrink-0" />
               <span className="tracking-wide">
@@ -304,8 +371,8 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          {/* 10 Minute School Exact Style: Smooth rounded squircles & spacious gaps */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-5 md:gap-6 justify-items-center max-w-4xl mx-auto w-full">
+          {/* 10 Minute School Inspired Dark Sleek Card Grid: 2 Rows x 3 Cards per Row */}
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-5 md:gap-6 justify-items-center max-w-4xl mx-auto w-full">
             {sixCoreCards.map((card, idx) => {
               const config = CARD_CONFIGS[idx] || CARD_CONFIGS[0];
               const Icon = config.icon;
@@ -323,23 +390,23 @@ export const Hero: React.FC<HeroProps> = ({
                 >
                   <div
                     onClick={() => setSelectedCardIndex(idx)}
-                    className={`w-full max-w-[210px] bg-[#0c121d]/90 backdrop-blur-md border-2 ${config.cardBorderClass} rounded-[20px] sm:rounded-[26px] p-2 sm:p-3 shadow-lg transition-all duration-300 cursor-pointer flex flex-col items-center hover:-translate-y-2 ${config.cardHoverShadow} active:scale-95 group`}
+                    className={`w-full max-w-[230px] bg-[#0f131d]/95 backdrop-blur-md border-2 ${config.cardBorderClass} rounded-[20px] sm:rounded-[26px] p-1.5 sm:p-2.5 shadow-lg transition-all duration-300 cursor-pointer flex flex-col items-center hover:-translate-y-2 ${config.cardHoverShadow} active:scale-95 group`}
                   >
-                    {/* Inner Colorful Rounded Squircle Box (10 Minute School app icon style) */}
-                    <div className={`w-full rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 min-h-[64px] sm:min-h-[96px] flex flex-col justify-center items-center bg-gradient-to-br ${config.gradientClass} shadow-inner group-hover:scale-[1.02] transition-transform`}>
+                    {/* Inner Colorful Rounded Squircle Box */}
+                    <div className={`w-full rounded-xl sm:rounded-[18px] py-2.5 sm:py-4 px-1.5 sm:px-2 min-h-[68px] sm:min-h-[100px] flex flex-col justify-center items-center bg-gradient-to-br ${config.gradientClass} shadow-inner group-hover:scale-[1.02] transition-transform`}>
                       <span className="text-white font-extrabold text-[10px] sm:text-xs mb-0.5 text-center drop-shadow-md leading-tight px-0.5 font-serif-bn line-clamp-1">
                         {card.badge}
                       </span>
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white drop-shadow-md mt-0.5" />
+                      <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-white drop-shadow-md mt-0.5" />
                     </div>
 
-                    {/* Card Title & Subtitle Below */}
+                    {/* Card Title Underneath */}
                     <div className="py-1.5 sm:py-2.5 px-0.5 w-full flex flex-col items-center justify-center text-center">
-                      <h3 className="font-bold text-[11px] sm:text-[14px] text-white leading-tight font-serif-bn line-clamp-1">
+                      <h3 className="font-bold text-[11px] sm:text-[15px] text-white leading-tight font-serif-bn">
                         {card.title}
                       </h3>
                       {'subtitle' in card && card.subtitle && (
-                        <span className="text-[8.5px] sm:text-xs text-amber-300/90 font-medium tracking-tight mt-0.5 sm:mt-1 leading-snug line-clamp-1 font-solaiman hidden xs:block">
+                        <span className="hidden sm:block text-[11px] sm:text-xs text-amber-300/90 font-medium tracking-tight mt-1 leading-snug line-clamp-2 font-solaiman">
                           {card.subtitle}
                         </span>
                       )}
@@ -350,46 +417,44 @@ export const Hero: React.FC<HeroProps> = ({
             })}
           </div>
 
-          {/* 7th Project: শরী‘আহ সম্মত যাকাত তহবিল (Pill CTA Button right below 6 cards like 10MS) */}
+          {/* 7th Project: শরী‘আহ ভিত্তিক যাকাত তহবিল */}
           {zakatCard && (
-            <div className="mt-4 sm:mt-6 flex justify-center">
+            <div className="mt-5 sm:mt-7 flex justify-center">
               <button
                 type="button"
                 onClick={() => setSelectedCardIndex(6)}
-                className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#fbbf24] via-[#f59e0b] to-[#b45309] hover:from-[#f59e0b] hover:to-[#92400e] text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-950/40 border-2 border-amber-300/90 active:scale-95 transition-all cursor-pointer font-serif-bn whitespace-nowrap group"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#fbbf24] via-[#f59e0b] to-[#b45309] hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-[0_8px_24px_rgba(245,158,11,0.35)] border border-amber-300/50 active:scale-95 transition-all cursor-pointer font-serif-bn whitespace-nowrap group"
               >
-                <Coins className="w-4 h-4 text-slate-950 shrink-0 group-hover:rotate-12 transition-transform" />
+                <Coins className="w-4 h-4 text-amber-100 shrink-0 group-hover:rotate-12 transition-transform" />
                 <span>{isEn ? 'Shariah Compliant Zakat Fund' : 'শরী‘আহ ভিত্তিক যাকাত তহবিল'}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-950 shrink-0 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-amber-100 shrink-0 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           )}
 
-          {/* 4. Directly Underneath the 7 Activity Icons: The 3 Action Buttons in their Original Colors */}
-          <div className="w-full max-w-4xl mx-auto mt-7 sm:mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 font-solaiman">
+          {/* 4. Directly Underneath the 7 Activity Cards: Glowing Action Buttons */}
+          <div className="w-full max-w-4xl mx-auto mt-6 sm:mt-8 pb-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 font-solaiman">
             
-            {/* 1. "স্বেচ্ছাসেবক হিসেবে যোগ দিন" (Rich Emerald Green) */}
+            {/* 1. "স্বেচ্ছাসেবক হিসেবে যোগ দিন" (Deep Emerald Green) */}
             <button
               type="button"
               onClick={onOpenVolunteer}
-              className="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#064e3b] hover:from-[#086a51] hover:to-[#086a51] text-white rounded-full px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold shadow-[0_0_18px_rgba(6,78,59,0.5)] border-2 border-emerald-300/80 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group"
+              className="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#087443] to-[#045332] hover:brightness-110 text-white rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold shadow-[0_0_16px_rgba(8,116,67,0.4)] border border-emerald-400/40 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group"
             >
               <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-emerald-200 group-hover:scale-110 transition-transform" />
               <span>{isEn ? 'Join as Volunteer' : 'স্বেচ্ছাসেবক হিসেবে যোগ দিন'}</span>
             </button>
 
-            {/* 2. "আপনার গ্রামের অসহায় মানুষের তথ্য দিন" (Deep Navy Blue) */}
+            {/* 2. "আপনার গ্রামের অসহায় মানুষের তথ্য দিন" (Royal Navy Blue) */}
             <button
               type="button"
               onClick={onOpenNeedyInfo}
-              className="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] hover:from-[#1e293b] hover:to-[#0f172a] text-white rounded-full px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold shadow-[0_0_18px_rgba(14,165,233,0.4)] border-2 border-cyan-400/80 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group"
+              className="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#1e3a8a] to-[#1d4ed8] hover:brightness-110 text-white rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold shadow-[0_0_16px_rgba(37,99,235,0.4)] border border-blue-300/40 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group"
             >
-              <span className="relative inline-flex items-center justify-center shrink-0">
-                <HandHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                <span className="absolute -top-1 -right-1 flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500" />
-                </span>
+              <span className="relative inline-flex items-center justify-center w-5 h-5 shrink-0" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-amber-300/40 animate-ping" />
+                <span className="absolute -inset-0.5 rounded-full bg-amber-400/25 blur-xs animate-pulse" />
+                <HandHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 animate-icon-twinkle relative z-10" />
               </span>
               <span>{isEn ? 'Share Needy Info' : 'আপনার গ্রামের অসহায় মানুষের তথ্য দিন'}</span>
             </button>
@@ -398,7 +463,7 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={onOpenContactModal}
-              className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-slate-100 text-slate-900 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold shadow-[0_0_18px_rgba(16,185,129,0.25)] border-2 border-emerald-500/80 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group"
+              className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-emerald-50 text-slate-900 rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold shadow-[0_0_16px_rgba(255,255,255,0.28)] border border-emerald-200 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 group"
             >
               <PhoneCall className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-emerald-700 group-hover:rotate-12 transition-transform" />
               <span>{isEn ? 'Direct Contact' : 'সরাসরি যোগাযোগ করুন'}</span>

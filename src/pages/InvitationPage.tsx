@@ -46,9 +46,13 @@ import {
   Award,
   Scale,
   Printer,
+  LocateFixed,
+  ClipboardPaste,
+  ExternalLink,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { adminDataService } from '../services/adminDataService';
+import { BANGLADESH_LOCATIONS } from '../data/bangladeshLocations';
 import {
   RECIPIENT_EMAIL,
   getDynamicInvitationHeaderTitle,
@@ -116,7 +120,7 @@ const INITIAL_FORM: FormState = {
   startDate: '',
   endDate: '',
   division: 'রাজশাহী বিভাগ',
-  district: 'বগুড়া',
+  district: 'বগুড়া',
   upazila: '',
   detailedAddress: '',
   googleMapLink: '',
@@ -219,7 +223,10 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
   const [emailUrls, setEmailUrls] = useState<{ gmailUrl: string; mailtoUrl: string } | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [locatingMap, setLocatingMap] = useState(false);
+  const [mapHelperMsg, setMapHelperMsg] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const mapInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -233,53 +240,72 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     { value: 'সেমিনার আলোচনা', labelBn: 'সেমিনার আলোচনা', labelEn: 'Seminar Discussion' },
   ];
 
-  const divisionOptions = [
-    'রাজশাহী বিভাগ',
-    'ঢাকা বিভাগ',
-    'রংপুর বিভাগ',
-    'চট্টগ্রাম বিভাগ',
-    'সিলেট বিভাগ',
-    'খুলনা বিভাগ',
-    'বরিশাল বিভাগ',
-    'ময়মনসিংহ বিভাগ',
-  ];
+  const divisionOptions = BANGLADESH_LOCATIONS.map((d) => d.name);
+  const selectedDivisionObj =
+    BANGLADESH_LOCATIONS.find((d) => d.name === form.division) || BANGLADESH_LOCATIONS[0];
+  const districtOptions = selectedDivisionObj.districts.map((dist) => dist.name);
+  const selectedDistrictObj =
+    selectedDivisionObj.districts.find((dist) => dist.name === form.district) ||
+    selectedDivisionObj.districts[0];
+  const upazilaOptions = selectedDistrictObj ? selectedDistrictObj.upazilas : [];
 
-  const districtOptions = [
-    'বগুড়া',
-    'জয়পুরহাট',
-    'নওগাঁ',
-    'নাটোর',
-    'পাবনা',
-    'সিরাজগঞ্জ',
-    'চাঁপাইনবাবগঞ্জ',
-    'রাজশাহী',
-    'গাইবান্ধা',
-    'রংপুর',
-    'দিনাজপুর',
-    'ঢাকা',
-    'গাজীপুর',
-    'নারায়ণগঞ্জ',
-    'কুমিল্লা',
-    'চট্টগ্রাম',
-    'সিলেট',
-    'খুলনা',
-    'বরিশাল',
-    'ময়মনসিংহ',
-    'অন্যান্য জেলা',
-  ];
+  const handleUseCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      setMapHelperMsg(
+        isEn
+          ? 'Geolocation is not supported by your browser.'
+          : 'আপনার ব্রাউজারে অটো লোকেশন সাপোর্ট করে না; গুগল ম্যাপ থেকে লিংক কপি করে পেস্ট করুন।'
+      );
+      return;
+    }
+    setLocatingMap(true);
+    setMapHelperMsg(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+        setForm((prev) => ({ ...prev, googleMapLink: mapsUrl }));
+        setLocatingMap(false);
+        setMapHelperMsg(
+          isEn
+            ? 'Current location link added!'
+            : 'আপনার বর্তমান লোকেশন লিংক যুক্ত হয়েছে!'
+        );
+      },
+      () => {
+        setLocatingMap(false);
+        setMapHelperMsg(
+          isEn
+            ? 'Location permission denied. Please open Google Maps, copy the link, and paste it here.'
+            : 'লোকেশন পারমিশন পাওয়া যায়নি। গুগল ম্যাপ খুলে লোকেশন কপি করে এখানে পেস্ট করুন।'
+        );
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
 
-  const upazilaOptions = [
-    'শিবগঞ্জ (গুজিয়া / মোকামতলা)',
-    'বগুড়া সদর',
-    'কাহালু',
-    'শেরপুর',
-    'দুপচাঁচিয়া',
-    'সোনাতলা',
-    'সারিয়াকান্দি',
-    'আদমদীঘি',
-    'নন্দীগ্রাম',
-    'অন্যান্য উপজেলা/থানা',
-  ];
+  const handlePasteMapLink = async () => {
+    setMapHelperMsg(null);
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        const text = (await navigator.clipboard.readText()).trim();
+        if (text) {
+          setForm((prev) => ({ ...prev, googleMapLink: text }));
+          setMapHelperMsg(isEn ? 'Link pasted!' : 'লিংক পেস্ট হয়েছে!');
+          return;
+        }
+      }
+    } catch {
+      // Fallback to focusing the input
+    }
+    mapInputRef.current?.focus();
+    setMapHelperMsg(
+      isEn
+        ? 'Tap and hold inside the box above to paste your copied link.'
+        : 'ওপরের বক্সে চেপে ধরে কপি করা লোকেশন লিংকটি পেস্ট (Paste) করুন।'
+    );
+  };
 
   const backgroundOptions = [
     { value: 'কওমি মাদ্রাসা', labelBn: 'কওমি মাদ্রাসা', labelEn: 'Qawmi Madrasah' },
@@ -446,10 +472,19 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
       .filter(Boolean)
       .join(' | ');
 
+    const hadiyaAmountSummary =
+      form.hadiyaProvided === 'না'
+        ? isEn
+          ? "No problem at all, Insha'Allah I will come to your program at my own expense."
+          : 'কোনো সমস্যা নেই, নিজ খরচেই আপনার প্রোগ্রামে আসবো ইনশাআল্লাহ।'
+        : form.hadiyaAmount.trim()
+        ? `পরিমাণ: ${form.hadiyaAmount.trim()} টাকা`
+        : '';
+
     const hadiyaParts =
       [
         form.hadiyaProvided ? `হাদিয়া দেওয়া হবে কি?: ${form.hadiyaProvided}` : '',
-        form.hadiyaAmount.trim() ? `পরিমাণ: ${form.hadiyaAmount.trim()} টাকা` : '',
+        hadiyaAmountSummary,
         form.crestProvided ? `স্মারক/ক্রেস্ট প্রদান করা হবে কি?: ${form.crestProvided}` : '',
         form.transportManagement ? `যাতায়াত: ${form.transportManagement}` : '',
       ]
@@ -1114,7 +1149,17 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                       </label>
                       <select
                         value={form.division}
-                        onChange={(e) => setForm({ ...form, division: e.target.value })}
+                        onChange={(e) => {
+                          const nextDivName = e.target.value;
+                          const divObj = BANGLADESH_LOCATIONS.find((d) => d.name === nextDivName);
+                          const firstDist = divObj?.districts[0]?.name || '';
+                          setForm({
+                            ...form,
+                            division: nextDivName,
+                            district: firstDist,
+                            upazila: '',
+                          });
+                        }}
                         className={getFieldClass(sec[4].input, 'division')}
                       >
                         {divisionOptions.map((div) => (
@@ -1130,7 +1175,9 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                       </label>
                       <select
                         value={form.district}
-                        onChange={(e) => setForm({ ...form, district: e.target.value })}
+                        onChange={(e) =>
+                          setForm({ ...form, district: e.target.value, upazila: '' })
+                        }
                         className={getFieldClass(sec[4].input, 'district')}
                       >
                         {districtOptions.map((dis) => (
@@ -1168,7 +1215,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                         type="text"
                         value={form.detailedAddress}
                         onChange={(e) => setForm({ ...form, detailedAddress: e.target.value })}
-                        placeholder={isEn ? 'e.g. Mokamtala Bazar Central Jame Mosque' : 'যেমন: গুজিয়া বাজার কেন্দ্রীয় জামে মসজিদ ও ঈদগাহ মাঠ'}
+                        placeholder={isEn ? 'e.g. Mahasthan Central Jame Mosque' : 'যেমন: মহাস্থান কেন্দ্রীয় জামে মসজিদ'}
                         className={getFieldClass(sec[4].input, 'detailedAddress')}
                       />
                       {renderFieldError('detailedAddress')}
@@ -1176,15 +1223,61 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                     <div data-field-name="googleMapLink">
                       <label className={labelClass}>
                         <Link2 className={sec[4].fieldIcon} aria-hidden="true" />
-                        <span>{isEn ? 'Google Maps Link' : 'গুগল ম্যাপ লোকেশন লিংক'} <span className={optionalSpanClass}>({isEn ? 'Optional' : 'ঐচ্ছিক'})</span></span>
+                        <span>{isEn ? 'Google Maps & Location Link' : 'গুগল ম্যাপ ও লোকেশন লিংক'} <span className={optionalSpanClass}>({isEn ? 'Optional' : 'ঐচ্ছিক'})</span></span>
                       </label>
                       <input
-                        type="url"
+                        ref={mapInputRef}
+                        type="text"
                         value={form.googleMapLink}
                         onChange={(e) => setForm({ ...form, googleMapLink: e.target.value })}
-                        placeholder="https://maps.app.goo.gl/..."
+                        placeholder={
+                          isEn
+                            ? 'Paste Google Maps link or tap Use Current Location below'
+                            : 'গুগল ম্যাপ থেকে কপি করা লিংক এখানে পেস্ট করুন অথবা নিচের বাটনে চাপুন'
+                        }
                         className={sec[4].input}
                       />
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleUseCurrentLocation}
+                          disabled={locatingMap}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#0f766e] hover:bg-[#115e59] text-white text-[11.5px] font-semibold transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
+                        >
+                          <LocateFixed className="w-3.5 h-3.5 shrink-0" />
+                          <span>
+                            {locatingMap
+                              ? isEn
+                                ? 'Getting Location...'
+                                : 'লোকেশন নেওয়া হচ্ছে...'
+                              : isEn
+                              ? 'Use My Current Location'
+                              : 'বর্তমান লোকেশন যুক্ত করুন'}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handlePasteMapLink}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white hover:bg-teal-50 text-[#0f766e] border border-[#2dd4bf] text-[11.5px] font-semibold transition-colors cursor-pointer shadow-2xs"
+                        >
+                          <ClipboardPaste className="w-3.5 h-3.5 shrink-0" />
+                          <span>{isEn ? 'Paste Link' : 'ক্লিপবোর্ড থেকে পেস্ট'}</span>
+                        </button>
+                        <a
+                          href="https://maps.google.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white hover:bg-teal-50 text-slate-700 border border-slate-300 text-[11.5px] font-semibold transition-colors shadow-2xs"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#0f766e]" />
+                          <span>{isEn ? 'Open Google Maps' : 'গুগল ম্যাপ খুলুন'}</span>
+                        </a>
+                      </div>
+                      {mapHelperMsg && (
+                        <p className="mt-1.5 text-[11.5px] font-medium text-[#0f766e]">
+                          {mapHelperMsg}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1208,13 +1301,13 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                     <div data-field-name="institutionName">
                       <label className={labelClass}>
                         <Landmark className={sec[5].fieldIcon} aria-hidden="true" />
-                        <span>{isEn ? 'Institution / Committee Name' : 'মসজিদ বা সংস্থার নাম'} {requiredStar}</span>
+                        <span>{isEn ? 'Mosque / Madrasah / Institution Name' : 'মসজিদ / মাদ্রাসা / প্রতিষ্ঠানের নাম'} {requiredStar}</span>
                       </label>
                       <input
                         type="text"
                         value={form.institutionName}
                         onChange={(e) => setForm({ ...form, institutionName: e.target.value })}
-                        placeholder={isEn ? 'e.g. Gujia Central Jame Masjid Committee' : 'যেমন: গুজিয়া কেন্দ্রীয় জামে মসজিদ কমিটি'}
+                        placeholder={isEn ? 'e.g. Bogura Central Jame Mosque' : 'যেমন: বগুড়া কেন্দ্রীয় জামে মসজিদ'}
                         className={getFieldClass(sec[5].input, 'institutionName')}
                       />
                       {renderFieldError('institutionName')}
@@ -1460,27 +1553,52 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                       </label>
                       <select
                         value={form.hadiyaProvided}
-                        onChange={(e) => setForm({ ...form, hadiyaProvided: e.target.value })}
+                        onChange={(e) => {
+                          const nextVal = e.target.value;
+                          setForm({
+                            ...form,
+                            hadiyaProvided: nextVal,
+                            hadiyaAmount: nextVal === 'না' ? '' : nextVal === 'হ্যাঁ' ? form.hadiyaAmount : '',
+                          });
+                        }}
                         className={sec[8].input}
                       >
                         <option value="">{isEn ? '-- Select --' : '-- নির্বাচন করুন --'}</option>
                         <option value="হ্যাঁ">{isEn ? 'Yes' : 'হ্যাঁ'}</option>
                         <option value="না">{isEn ? 'No' : 'না'}</option>
-                        <option value="আলোচনা সাপেক্ষে">{isEn ? 'Negotiable / Discussable' : 'আলোচনা সাপেক্ষে'}</option>
                       </select>
                     </div>
                     <div>
                       <label className={labelClass}>
                         <Wallet className={sec[8].fieldIcon} aria-hidden="true" />
-                        <span>{isEn ? 'Estimated Amount (BDT)' : 'পরিমাণ বা বিবরণ'} <span className={optionalSpanClass}>(ঐচ্ছিক)</span></span>
+                        <span>{isEn ? 'Estimated Amount (BDT)' : 'পরিমাণ বা বিবরণ'} <span className={optionalSpanClass}>({isEn ? 'Optional' : 'ঐচ্ছিক'})</span></span>
                       </label>
-                      <input
-                        type="text"
-                        value={form.hadiyaAmount}
-                        onChange={(e) => setForm({ ...form, hadiyaAmount: e.target.value })}
-                        placeholder="যেমন: আলোচনা সাপেক্ষে"
-                        className={sec[8].input}
-                      />
+                      {form.hadiyaProvided === 'না' ? (
+                        <textarea
+                          readOnly
+                          rows={2}
+                          value={
+                            isEn
+                              ? "No problem at all, Insha'Allah I will come to your program at my own expense."
+                              : 'কোনো সমস্যা নেই, নিজ খরচেই আপনার প্রোগ্রামে আসবো ইনশাআল্লাহ।'
+                          }
+                          className={`${sec[8].input} resize-none font-medium text-[#065f46] bg-emerald-50/70`}
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          value={form.hadiyaAmount}
+                          onChange={(e) => setForm({ ...form, hadiyaAmount: e.target.value })}
+                          placeholder={
+                            form.hadiyaProvided === 'হ্যাঁ'
+                              ? isEn
+                                ? '( e.g. 30-50 thousand )'
+                                : '( যেমন : ৩০-৫০ হাজার )'
+                              : ''
+                          }
+                          className={sec[8].input}
+                        />
+                      )}
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1526,7 +1644,6 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                       >
                         <option value="">{isEn ? '-- Select --' : '-- নির্বাচন করুন --'}</option>
                         <option value="সম্পূর্ণ নিরাপদ ও সুব্যবস্থা রয়েছে">{isEn ? 'Full security & arrangement' : 'সম্পূর্ণ নিরাপদ ও সুব্যবস্থা রয়েছে'}</option>
-                        <option value="আলোচনা সাপেক্ষে">{isEn ? 'Discussable' : 'আলোচনা সাপেক্ষে'}</option>
                       </select>
                     </div>
                   </div>
@@ -1588,15 +1705,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                 </div>
 
                 {/* Submit Action Button */}
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={onBackToHome}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                  >
-                    <span>{isEn ? 'Cancel / Back' : 'বাতিল করুন'}</span>
-                  </button>
-
+                <div className="pt-2 flex justify-center">
                   <button
                     type="submit"
                     disabled={isSubmitting}

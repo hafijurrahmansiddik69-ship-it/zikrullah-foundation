@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Menu, X, Phone, Mail, MapPin, Globe, User, ChevronRight, HandHeart, PhoneCall } from 'lucide-react';
+import { Heart, Menu, X, Globe, User, ChevronRight } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -66,44 +66,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      {/* Top Utility Bar */}
-      <div className="bg-[#003d27] text-emerald-100 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-emerald-900/50">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
-          {/* Location / Slogan */}
-          <div className="flex items-center gap-2 sm:gap-4 truncate">
-            <span className="flex items-center gap-1 text-emerald-200 truncate">
-              <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" />
-              <span className="truncate">{t.common.address}</span>
-            </span>
-            <span className="hidden md:inline text-emerald-300/60">•</span>
-            <span className="hidden md:inline-flex items-center text-emerald-300 font-solaiman text-[12px] tracking-wide">
-              {t.common.slogan}
-            </span>
-          </div>
-
-          {/* Contact Details & Desktop Language Switcher */}
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0 font-sans">
-            <a
-              href={`mailto:${FOUNDATION_INFO.email}`}
-              className="text-white hover:text-emerald-200 transition-colors hidden sm:flex items-center gap-1.5 font-medium"
-              style={{ color: '#FFFFFF' }}
-            >
-              <Mail className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{FOUNDATION_INFO.email}</span>
-            </a>
-            <span className="hidden sm:inline text-white/50">•</span>
-            <a
-              href={`tel:${FOUNDATION_INFO.phone.replace(/\s+/g, '')}`}
-              className="text-white hover:text-emerald-200 transition-colors flex items-center gap-1 font-bold tracking-wide"
-              style={{ color: '#FFFFFF' }}
-            >
-              <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" />
-              <span>{FOUNDATION_INFO.phone}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-xs sm:shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">

@@ -124,7 +124,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   ];
 
   return (
-    <section id="services" className="py-12 sm:py-16 bg-gradient-to-b from-[#f8faf9] via-white to-[#f4f8f6] relative overflow-x-clip">
+    <section id="services" className="py-14 sm:py-20 bg-[#f8faf9] relative overflow-x-clip">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* 2 Main Columns: Mission & Vision */}
@@ -132,9 +132,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           
           {/* Column 1: আমাদের লক্ষ্য (Mission) - বাম থেকে */}
           <ScrollReveal direction="left" className="flex">
-            <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-emerald-100 shadow-xl shadow-emerald-950/5 flex flex-col justify-between relative overflow-hidden group hover:border-emerald-300 transition-all duration-300">
-            {/* Ambient Corner Glow */}
-            <div className="absolute top-0 right-0 w-36 h-36 bg-emerald-50 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none" />
+            <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-300 hover:shadow-md transition-all duration-300">
 
             <div>
               {/* Header Badge */}
@@ -258,9 +256,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
           {/* Column 2: আমাদের উদ্দেশ্য (Vision) - ডান দিক থেকে */}
           <ScrollReveal direction="right" delay={150} className="flex">
-            <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-emerald-100 shadow-xl shadow-emerald-950/5 flex flex-col justify-between relative overflow-hidden group hover:border-emerald-300 transition-all duration-300">
-            {/* Ambient Corner Glow */}
-            <div className="absolute top-0 right-0 w-36 h-36 bg-amber-50 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none" />
+            <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-emerald-300 hover:shadow-md transition-all duration-300">
 
             <div>
               {/* Header Badge */}

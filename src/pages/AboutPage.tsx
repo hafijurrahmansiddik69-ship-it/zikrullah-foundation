@@ -624,7 +624,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       />
                     </div>
                     <a
-                      href="https://www.facebook.com"
+                      href="https://www.facebook.com/share/1J1hJZCqgv/"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}

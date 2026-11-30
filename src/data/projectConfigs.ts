@@ -43,26 +43,26 @@ export interface CardConfig {
 }
 
 export const CARD_CONFIGS: CardConfig[] = [
-  // 1. Food Relief, Winter Clothes & Shelter (Rich Navy Blue & Food/Clothing Icon)
+  // 1. Food Relief, Winter Clothes & Shelter (Humanitarian Aid — Vivid Blue)
   {
     id: 'food',
     targetCategoryId: 'food-relief',
     icon: FoodClothingIcon,
-    gradientClass: 'from-[#0a1c3d] via-[#103163] to-[#1b4e8c]',
-    cardBorderClass: 'border-[#38bdf8]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(16,49,99,0.55)]',
-    accentText: 'text-[#38bdf8]',
+    gradientClass: 'from-[#3b82f6] via-[#2563eb] to-[#1d4ed8]',
+    cardBorderClass: 'border-blue-400/80 hover:border-blue-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(37,99,235,0.38)]',
+    accentText: 'text-blue-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1792763626/ylatsvcdpurnpitu1hnt.jpg'
   },
-  // 2. Free Healthcare & Medical Aid
+  // 2. Free Healthcare & Medical Aid (Golden Yellow matching Zakat Fund)
   {
     id: 'medical',
     targetCategoryId: 'healthcare-medical-camp',
     icon: HeartPulse,
-    gradientClass: 'from-[#00c6ff] to-[#0072ff]',
-    cardBorderClass: 'border-[#00c6ff]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(0,198,255,0.4)]',
-    accentText: 'text-[#00c6ff]',
+    gradientClass: 'from-[#fbbf24] via-[#f59e0b] to-[#b45309]',
+    cardBorderClass: 'border-amber-400/80 hover:border-amber-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(245,158,11,0.34)]',
+    accentText: 'text-amber-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1795427347/pgxdhulptqjdlab3oxlm.jpg'
   },
   // 3. Blood Donation
@@ -71,53 +71,53 @@ export const CARD_CONFIGS: CardConfig[] = [
     targetCategoryId: 'healthcare-medical-camp',
     icon: Heart,
     gradientClass: 'from-[#ff416c] to-[#ff4b2b]',
-    cardBorderClass: 'border-[#ff416c]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(255,65,108,0.4)]',
-    accentText: 'text-[#ff416c]',
+    cardBorderClass: 'border-rose-400/75 hover:border-rose-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(255,65,108,0.34)]',
+    accentText: 'text-rose-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1795525277/owgbychmvbskzhvigort.jpg'
   },
-  // 4. Education Aid (Color matched to water-trees emerald green as requested)
+  // 4. Education Aid (Rich Deep Navy Blue)
   {
     id: 'education',
     targetCategoryId: 'education-support',
     icon: GraduationCap,
-    gradientClass: 'from-[#11998e] to-[#38ef7d]',
-    cardBorderClass: 'border-[#38ef7d]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(56,239,125,0.4)]',
-    accentText: 'text-[#38ef7d]',
+    gradientClass: 'from-[#0a1e4d] via-[#0f2d73] to-[#1e3a8a]',
+    cardBorderClass: 'border-blue-400/80 hover:border-blue-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(30,58,138,0.48)]',
+    accentText: 'text-blue-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1792763851/uhoy2dhdewkxkbqpf6hs.jpg'
   },
-  // 5. Self-Reliance & Youth Employment
+  // 5. Self-Reliance & Youth Employment (Glossy Radiant Purple)
   {
     id: 'self-reliance',
     targetCategoryId: 'youth-training',
     icon: Briefcase,
-    gradientClass: 'from-[#6b21a8] to-[#3b82f6]',
-    cardBorderClass: 'border-[#a855f7]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(168,85,247,0.4)]',
-    accentText: 'text-[#a855f7]',
+    gradientClass: 'from-[#d946ef] via-[#a855f7] to-[#7c3aed]',
+    cardBorderClass: 'border-fuchsia-400/85 hover:border-fuchsia-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_32px_rgba(217,70,239,0.5)]',
+    accentText: 'text-fuchsia-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1792763774/zwnrunrscvxecmhnm1zk.jpg'
   },
-  // 6. Tube-wells & Tree Plantation (Sadaqah Jariyah)
+  // 6. Tube-wells & Tree Plantation (Vibrant Eye-Catching Emerald Green)
   {
     id: 'water-trees',
     targetCategoryId: 'tubewell-tree-plantation',
     icon: Sprout,
-    gradientClass: 'from-[#11998e] to-[#38ef7d]',
-    cardBorderClass: 'border-[#38ef7d]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(56,239,125,0.4)]',
-    accentText: 'text-[#38ef7d]',
+    gradientClass: 'from-[#059669] via-[#10b981] to-[#38ef7d]',
+    cardBorderClass: 'border-emerald-400/85 hover:border-emerald-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_30px_rgba(56,239,125,0.44)]',
+    accentText: 'text-emerald-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1792764025/zlscwxoft986d0ud4wi7.jpg'
   },
-  // 7. Zakat Fund (Shariah Compliant)
+  // 7. Zakat Fund
   {
     id: 'zakat',
     targetCategoryId: 'zakat-fund',
     icon: Coins,
     gradientClass: 'from-[#fbbf24] via-[#f59e0b] to-[#b45309]',
-    cardBorderClass: 'border-[#f59e0b]',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(245,158,11,0.45)]',
-    accentText: 'text-[#fbbf24]',
+    cardBorderClass: 'border-amber-400/80 hover:border-amber-300',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(245,158,11,0.34)]',
+    accentText: 'text-amber-400',
     bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1795524168/kv3u8czrksvfos92nnwo.jpg'
   }
 ];

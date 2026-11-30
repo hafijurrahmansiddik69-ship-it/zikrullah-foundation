@@ -234,7 +234,7 @@ function MainApp() {
             />
 
             {/* Bottom Home Pre-Footer Action Band: Easy Access to All 3 Popups */}
-            <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f3f8f5] to-[#e6f2ec] border-t border-emerald-100">
+            <section className="pt-12 pb-20 sm:py-16 bg-[#f4f8f6] border-t border-emerald-100">
               <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold border border-emerald-200 mb-3">
                   {isEn ? 'Get Involved With Us' : 'সহযোগিতা ও যোগাযোগ'}
