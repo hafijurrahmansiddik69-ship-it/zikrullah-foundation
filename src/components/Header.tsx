@@ -13,7 +13,7 @@ interface HeaderProps {
   onNavigateToAbout?: () => void;
   onNavigateToFounder?: () => void;
   onNavigateHome?: (hash?: string) => void;
-  currentPage?: 'home' | 'about' | 'founder';
+  currentPage?: 'home' | 'about' | 'founder' | 'invitation';
 }
 
 export const Header: React.FC<HeaderProps> = ({

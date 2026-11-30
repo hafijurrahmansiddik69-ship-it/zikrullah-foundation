@@ -62,14 +62,20 @@ export const ChairmanProfileSection: React.FC<ChairmanProfileSectionProps> = ({
             {/* Clean White/Light Box Directly Below Name & Subtitle with Exact Bio Text */}
             <div className="w-full max-w-3xl rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-7 text-left shadow-2xs">
               <p className="font-bornomala text-sm sm:text-base text-[#0F172A] leading-[1.85]">
-                {isEn
-                  ? 'Born in Shibganj, Bogura, Hafizur Rahman Siddik (Bogura) has been dedicated to serving helpless and poor people since childhood. Currently, he is studying as a Talib-e-Ilm; alongside his studies, he serves as the Founder & Chairman of Zikrullah Foundation and strives to convey messages of welfare through regular Jumu’ah Khutbahs and Mahfil speeches.'
-                  : 'বগুড়ার শিবগঞ্জে জন্ম নেওয়া হাফিজুর রহমান সিদ্দিক (বগুড়া) শৈশব থেকেই অসহায় ও দরিদ্র মানুষের সেবায় নিবেদিত। বর্তমানে তিনি একজন তলিবে ইলম হিসেবে অধ্যয়নরত আছেন; পাশাপাশি জিকরুল্লাহ ফাউন্ডেশন-এর প্রতিষ্ঠাতা ও চেয়ারম্যান হিসেবে দায়িত্ব পালন করছেন এবং নিয়মিত জুমার খুতবা ও মাহফিলে বয়ানের মাধ্যমে সমাজে কল্যাণের বাণী পৌঁছে দেওয়ার সর্বোচ্চ চেষ্টা করছেন।'}
+                {isEn ? (
+                  <>
+                    <strong className="font-bold">Hafizur Rahman Siddik</strong> is a student of sacred knowledge (Talib al-'Ilm) devoted since childhood to selfless humanitarian service and tireless Islamic outreach (Da'wah). Alongside serving as the Founder and Chairman of Zikrullah Foundation, he regularly delivers Friday sermons (Khutbah) and speaks at Mahfils and gatherings to illuminate hearts with the message of goodness.
+                  </>
+                ) : (
+                  <>
+                    ছোটবেলা থেকেই নিঃস্বার্থভাবে আর্তমানবতার সেবা ও দ্বীনের দাওয়াতে নিরলসভাবে নিবেদিত এক তলিবে ইলম <strong className="font-bold">হাফিজুর রহমান সিদ্দিক</strong>। জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হিসেবে দায়িত্ব পালনের পাশাপাশি তিনি নিয়মিত জুমার খুতবা ও মাহফিলের আলোচনায় মানুষের হৃদয়ে কল্যাণের আলো জ্বালাতে কাজ করে যাচ্ছেন।
+                  </>
+                )}
               </p>
-              <p className="font-bornomala text-sm sm:text-base font-semibold text-[#064E3B] mt-2.5">
+              <p className="font-bornomala text-sm sm:text-base text-[#064E3B] mt-2.5">
                 {isEn
-                  ? "Humble request for everyone’s prayers (du'a) for him 🤲"
-                  : 'তাঁর জন্য সকলের কাছে দোয়ার আবেদন 🤲'}
+                  ? 'We humbly request your prayers for his well-being and divine acceptance.'
+                  : 'তাঁর কল্যাণ ও কবুলিয়াতের জন্য দোয়া কামনা করছি।'}
               </p>
             </div>
 

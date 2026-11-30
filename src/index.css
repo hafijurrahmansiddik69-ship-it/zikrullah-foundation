@@ -742,3 +742,18 @@ body.lang-en .font-bornomala {
   }
 }
 
+@keyframes floatUp {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.6);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-160px) translateX(12px) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-320px) translateX(-12px) scale(0.7);
+    opacity: 0;
+  }
+}
+

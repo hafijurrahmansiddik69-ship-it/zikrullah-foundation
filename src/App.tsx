@@ -12,7 +12,7 @@ import { VolunteerModal } from './components/VolunteerModal';
 import { NeedyInfoModal } from './components/NeedyInfoModal';
 import { DirectContactModal } from './components/DirectContactModal';
 import { MediaGalleryModal } from './components/MediaGalleryModal';
-import { OfficialInvitationModal } from './components/OfficialInvitationModal';
+import { InvitationPage } from './pages/InvitationPage';
 import { EstablishmentContextModal } from './components/EstablishmentContextModal';
 import { AboutPage } from './pages/AboutPage';
 import { FounderProfilePage } from './pages/FounderProfilePage';
@@ -22,7 +22,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 
 function MainApp() {
   const { isEn } = useLanguage();
-  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'founder'>(() => {
+  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'founder' | 'invitation'>(() => {
     if (typeof window !== 'undefined') {
       try {
         const hash = window.location.hash;
@@ -38,6 +38,9 @@ function MainApp() {
         if (hash === '#about-page' || path === '/about' || path === '/about/' || path === '/about-page') {
           return 'about';
         }
+        if (hash === '#invitation-page' || path === '/invitation' || path === '/invitation/') {
+          return 'invitation';
+        }
       } catch {
         // fallback to home
       }
@@ -48,12 +51,12 @@ function MainApp() {
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [donationCategory, setDonationCategory] = useState<string>('general-sadaqah');
   const [donationAmount, setDonationAmount] = useState<number>(1000);
+  const [previousPage, setPreviousPage] = useState<'home' | 'about' | 'founder'>('home');
 
   const [isVolunteerOpen, setIsVolunteerOpen] = useState(false);
   const [isNeedyInfoOpen, setIsNeedyInfoOpen] = useState(false);
   const [isDirectContactOpen, setIsDirectContactOpen] = useState(false);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-  const [isInvitationModalOpen, setIsInvitationModalOpen] = useState(false);
   const [isContextModalOpen, setIsContextModalOpen] = useState(false);
 
   useEffect(() => {
@@ -76,6 +79,13 @@ function MainApp() {
           path === '/about-page'
         ) {
           setCurrentPage('about');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (
+          hash === '#invitation-page' ||
+          path === '/invitation' ||
+          path === '/invitation/'
+        ) {
+          setCurrentPage('invitation');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           setCurrentPage('home');
@@ -100,7 +110,8 @@ function MainApp() {
         window.location.hash &&
         window.location.hash !== '#' &&
         window.location.hash !== '#about-page' &&
-        window.location.hash !== '#founder-profile'
+        window.location.hash !== '#founder-profile' &&
+        window.location.hash !== '#invitation-page'
       ) {
         const cleanHash = window.location.hash.replace('#', '');
         setTimeout(() => {
@@ -115,13 +126,19 @@ function MainApp() {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
-  const navigateTo = (page: 'home' | 'about' | 'founder', targetHash?: string) => {
+  const navigateTo = (page: 'home' | 'about' | 'founder' | 'invitation', targetHash?: string) => {
+    if (page !== 'invitation' && currentPage !== 'invitation') {
+      setPreviousPage(currentPage as 'home' | 'about' | 'founder');
+    }
     setCurrentPage(page);
     if (page === 'founder') {
       window.location.hash = 'founder-profile';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (page === 'about') {
       window.location.hash = 'about-page';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (page === 'invitation') {
+      window.location.hash = 'invitation-page';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       if (targetHash) {
@@ -160,10 +177,16 @@ function MainApp() {
       />
 
       <main className="flex-1 overflow-x-clip">
-        {currentPage === 'founder' ? (
+        {currentPage === 'invitation' ? (
+          <InvitationPage
+            onBackToHome={() => navigateTo('home')}
+            onBackToFounder={() => navigateTo(previousPage === 'founder' ? 'founder' : 'home')}
+            fromPage={previousPage}
+          />
+        ) : currentPage === 'founder' ? (
           <FounderProfilePage
             onBackToHome={() => navigateTo('home')}
-            onOpenInvitationModal={() => setIsInvitationModalOpen(true)}
+            onOpenInvitationModal={() => navigateTo('invitation')}
             onNavigateToAbout={() => navigateTo('about')}
           />
         ) : currentPage === 'about' ? (
@@ -253,10 +276,10 @@ function MainApp() {
 
       {/* Floating Quick Support / Founder Invitation Corner Trigger */}
       <div className="floating-cta no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30">
-        {currentPage === 'founder' ? (
+        {currentPage === 'founder' || currentPage === 'invitation' ? (
           <button
             type="button"
-            onClick={() => setIsInvitationModalOpen(true)}
+            onClick={() => navigateTo('invitation')}
             className="flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-[#047857] via-[#059669] to-[#10b981] hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-900/40 transition-all cursor-pointer border-2 border-white whitespace-nowrap"
             aria-label={isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}
           >
@@ -306,12 +329,6 @@ function MainApp() {
       <MediaGalleryModal
         isOpen={isGalleryOpen}
         onClose={() => setIsGalleryOpen(false)}
-      />
-
-      {/* Founder Official Invitation Popup Modal */}
-      <OfficialInvitationModal
-        isOpen={isInvitationModalOpen}
-        onClose={() => setIsInvitationModalOpen(false)}
       />
 
       {/* Establishment Context Popup Modal */}

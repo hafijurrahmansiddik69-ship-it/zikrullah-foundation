@@ -202,7 +202,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
             <h1 className="font-serif-bn font-bold text-2xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-[1.2] mb-2 text-center text-balance [text-shadow:0_2px_6px_rgba(0,0,0,0.6)]">
               {isEn ? FOUNDATION_INFO.englishName : FOUNDATION_INFO.name}
-              <span className="block text-amber-400 font-solaiman text-base sm:text-xl lg:text-2xl mt-1.5 sm:mt-2 font-semibold tracking-wide text-center [text-shadow:0_2px_6px_rgba(0,0,0,0.6)]">
+              <span className="block text-white font-solaiman text-base sm:text-xl lg:text-2xl mt-1.5 sm:mt-2 font-semibold tracking-wide text-center [text-shadow:0_2px_6px_rgba(0,0,0,0.6)]">
                 {t.common.slogan}
               </span>
             </h1>

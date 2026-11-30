@@ -126,30 +126,30 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
   const pillars = [
     {
       icon: Compass,
-      titleBn: 'দায়ী ইল্লাল্লাহ ও সমাজ সংস্কার',
-      titleEn: "Da'ee Ilallah & Social Reform",
+      titleBn: 'দায়ী ইল্লাল্লাহ ও দ্বীনি খেদমত',
+      titleEn: "Da'ee Ilallah & Islamic Service",
       descBn:
-        'কুরআন ও সহীহ সুন্নাহর আলোকে সমাজে মানবিক মূল্যবোধ জাগ্রত করা, কুসংস্কার দূর করা এবং পারস্পরিক ভ্রাতৃত্ব প্রতিষ্ঠায় নিরলস দাওয়াতি তৎপরতা।',
+        'কুরআন ও সহীহ সুন্নাহর আলোকে সাধারণ মানুষের মাঝে দ্বীনি চেতনা জাগ্রত করা এবং খেদমতের মানসিকতা নিয়ে দ্বীনের দাওয়াতে নিয়োজিত থাকা।',
       descEn:
-        "Continuous da'wah rooted in the Qur'an and authentic Sunnah to nurture social harmony, integrity, and community welfare.",
+        "Striving in da'wah and community service rooted in the Qur'an and authentic Sunnah with sincerity and humility.",
     },
     {
       icon: Mic,
       titleBn: 'জুমার খতিব ও মাহফিল আলোচক',
       titleEn: "Jumu'ah Khateeb & Mahfil Speaker",
       descBn:
-        'সমকালীন প্রেক্ষাপটে সহজবোধ্য, দলীলভিত্তিক ও হৃদয়স্পর্শী জুমার খুতবা এবং তাফসির-মাহফিলের মাধ্যমে সর্বস্তরের মানুষের মাঝে বিশুদ্ধ দ্বীনি চেতনা পৌঁছে দেওয়া।',
+        'সহজবোধ্য, দলীলভিত্তিক ও হৃদয়গ্রাহী জুমার খুতবা এবং মাহফিলের বয়ানের মাধ্যমে মানুষের দ্বারে দ্বারে ইসলামের সুমহান বাণী পৌঁছে দেওয়ার ক্ষুদ্র প্রচেষ্টা।',
       descEn:
-        "Clear, evidence-based Jumu'ah Khutbahs and Keynote Mahfil addresses connecting timeless Islamic principles to contemporary life.",
+        "Delivering clear, heart-touching Jumu'ah sermons and Mahfil talks grounded in sacred knowledge to inspire hearts toward goodness.",
     },
     {
       icon: PenTool,
-      titleBn: 'তরুণ প্রজন্ম, গবেষণা ও লেখালেখি',
-      titleEn: 'Youth Guidance, Research & Writing',
+      titleBn: 'তরুণ প্রজন্ম ও ইলমী চর্চা',
+      titleEn: 'Youth Guidance & Scholarly Pursuit',
       descBn:
-        'তরুণ সমাজের নৈতিক অবক্ষয় রোধ, আধুনিক চ্যালেঞ্জের ইসলামী সমাধান অন্বেষণ এবং প্রামাণিক গবেষণা ও চিন্তামূলক রচনার মাধ্যমে আদর্শ প্রজন্ম গড়ে তোলা।',
+        'তালিবে ইলম হিসেবে অধ্যয়নের পাশাপাশি তরুণ সমাজের নৈতিক উন্নয়ন এবং ইলমী ও চিন্তামূলক রচনার মাধ্যমে আদর্শ প্রজন্ম গঠনে সহযোগিতা করা।',
       descEn:
-        'Focused youth moral mentorship, analytical research, and thoughtful writing guiding young minds toward constructive purpose.',
+        'Pursuing sacred knowledge while encouraging young minds toward high moral values, constructive learning, and purpose.',
     },
   ];
 
@@ -201,14 +201,20 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
             {/* Clean Light Box Directly Below Name & Subtitle with Exact Bio Text */}
             <div className="w-full max-w-3xl rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-7 text-left shadow-2xs">
               <p className="font-bornomala text-sm sm:text-base text-[#0F172A] leading-[1.85]">
-                {isEn
-                  ? 'Born in Shibganj, Bogura, Hafizur Rahman Siddik (Bogura) has been dedicated to serving helpless and poor people since childhood. Currently, he is studying as a Talib-e-Ilm; alongside his studies, he serves as the Founder & Chairman of Zikrullah Foundation and strives to convey messages of welfare through regular Jumu’ah Khutbahs and Mahfil speeches.'
-                  : 'বগুড়ার শিবগঞ্জে জন্ম নেওয়া হাফিজুর রহমান সিদ্দিক (বগুড়া) শৈশব থেকেই অসহায় ও দরিদ্র মানুষের সেবায় নিবেদিত। বর্তমানে তিনি একজন তলিবে ইলম হিসেবে অধ্যয়নরত আছেন; পাশাপাশি জিকরুল্লাহ ফাউন্ডেশন-এর প্রতিষ্ঠাতা ও চেয়ারম্যান হিসেবে দায়িত্ব পালন করছেন এবং নিয়মিত জুমার খুতবা ও মাহফিলে বয়ানের মাধ্যমে সমাজে কল্যাণের বাণী পৌঁছে দেওয়ার সর্বোচ্চ চেষ্টা করছেন।'}
+                {isEn ? (
+                  <>
+                    <strong className="font-bold">Hafizur Rahman Siddik</strong> is a student of sacred knowledge (Talib al-'Ilm) devoted since childhood to selfless humanitarian service and tireless Islamic outreach (Da'wah). Alongside serving as the Founder and Chairman of Zikrullah Foundation, he regularly delivers Friday sermons (Khutbah) and speaks at Mahfils and gatherings to illuminate hearts with the message of goodness.
+                  </>
+                ) : (
+                  <>
+                    ছোটবেলা থেকেই নিঃস্বার্থভাবে আর্তমানবতার সেবা ও দ্বীনের দাওয়াতে নিরলসভাবে নিবেদিত এক তলিবে ইলম <strong className="font-bold">হাফিজুর রহমান সিদ্দিক</strong>। জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হিসেবে দায়িত্ব পালনের পাশাপাশি তিনি নিয়মিত জুমার খুতবা ও মাহফিলের আলোচনায় মানুষের হৃদয়ে কল্যাণের আলো জ্বালাতে কাজ করে যাচ্ছেন।
+                  </>
+                )}
               </p>
-              <p className="font-bornomala text-sm sm:text-base font-semibold text-[#064E3B] mt-2.5">
+              <p className="font-bornomala text-sm sm:text-base text-[#064E3B] mt-2.5">
                 {isEn
-                  ? "Humble request for everyone’s prayers (du'a) for him 🤲"
-                  : 'তাঁর জন্য সকলের কাছে দোয়ার আবেদন 🤲'}
+                  ? 'We humbly request your prayers for his well-being and divine acceptance.'
+                  : 'তাঁর কল্যাণ ও কবুলিয়াতের জন্য দোয়া কামনা করছি।'}
               </p>
             </div>
 
@@ -243,8 +249,8 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
             </div>
             <h2 className="font-bornomala font-bold text-2xl sm:text-3xl text-[#0F172A] leading-snug">
               {isEn
-                ? 'A Dedicated Voice for Authentic Knowledge, Youth Guidance & Social Reform'
-                : 'বিশুদ্ধ ইলম, মানবকল্যাণ ও সমাজ সংস্কারের এক নিবেদিত পথচলা'}
+                ? 'A Dedicated Journey in Authentic Knowledge & Serving Humanity'
+                : 'বিশুদ্ধ ইলম ও মানবকল্যাণে নিবেদিত পথচলা'}
             </h2>
           </div>
 
@@ -277,15 +283,29 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
         <ScrollReveal direction="up">
           <div className="rounded-3xl bg-white border border-emerald-200 border-l-4 border-l-[#064E3B] shadow-md p-7 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-xs uppercase tracking-[0.14em] text-[#064E3B] font-bold">
+              <div className="font-bornomala text-sm sm:text-base md:text-lg tracking-wide text-[#064E3B] font-bold">
                 {isEn
                   ? "Mahfil & Jumu'ah Invitation"
                   : 'মাহফিল, জুমার খুতবা ও বিশেষ সেমিনারের দাওয়াত'}
               </div>
               <h3 className="font-bornomala font-bold text-2xl sm:text-3xl text-[#0F172A] leading-snug">
-                {isEn
-                  ? 'You Can Invite Hafizur Rahman to Your Mosque, Mahfil or Islamic Seminar!'
-                  : 'আপনার মসজিদ, মাহফিল বা ইসলামী সেমিনারে হাফিজুর রহমানকে দাওয়াত জানাতে পারেন!'}
+                {isEn ? (
+                  <>
+                    You Can Invite{' '}
+                    <span className="inline-block bg-emerald-50 text-[#047857] px-2.5 py-0.5 rounded-lg border border-emerald-200 font-extrabold">
+                      Hafizur Rahman
+                    </span>{' '}
+                    to Your Mosque, Mahfil or Islamic Seminar!
+                  </>
+                ) : (
+                  <>
+                    আপনার মসজিদ, মাহফিল বা ইসলামী সেমিনারে{' '}
+                    <span className="inline-block bg-emerald-50 text-[#047857] px-2.5 py-0.5 rounded-lg border border-emerald-200 font-extrabold">
+                      হাফিজুর রহমানকে
+                    </span>{' '}
+                    দাওয়াত জানাতে পারেন!
+                  </>
+                )}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {isEn

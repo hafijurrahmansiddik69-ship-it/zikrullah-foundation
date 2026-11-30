@@ -142,7 +142,7 @@ export const WazVideoSection: React.FC<WazVideoSectionProps> = ({ embedded = fal
           <div key={category.numberEn} className="space-y-5">
             {/* Category Heading */}
             <div className="flex items-center gap-2.5 border-b border-emerald-200/80 pb-3">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#064E3B] text-[#D4AF37] font-bornomala font-bold text-sm shrink-0">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#064E3B] text-white font-bornomala font-bold text-sm shrink-0">
                 {isEn ? category.numberEn : category.numberBn}
               </span>
               <h3 className="font-bornomala font-bold text-lg sm:text-2xl text-[#0F172A]">
@@ -193,7 +193,7 @@ export const WazVideoSection: React.FC<WazVideoSectionProps> = ({ embedded = fal
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10 group-hover:via-black/35 transition-colors" />
 
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <span className="w-16 h-16 rounded-full bg-[#064E3B]/95 group-hover:bg-[#064E3B] border-2 border-[#D4AF37] text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                              <span className="w-16 h-16 rounded-full bg-[#064E3B]/95 group-hover:bg-[#064E3B] border-2 border-white text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
                                 <Play className="w-7 h-7 fill-current ml-1" />
                               </span>
                             </div>
