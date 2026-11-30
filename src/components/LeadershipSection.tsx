@@ -26,7 +26,7 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { ScrollReveal, RevealDelay, RevealDirection } from './ScrollReveal';
 
-type CommitteeModalTheme = 'green' | 'blue' | 'yellow';
+type CommitteeModalTheme = 'green' | 'blue' | 'purple';
 
 const THEME_CONFIG: Record<
   CommitteeModalTheme,
@@ -43,37 +43,37 @@ const THEME_CONFIG: Record<
   }
 > = {
   green: {
-    gradientClass: 'from-[#11998e] to-[#38ef7d]',
-    cardBorderClass: 'border-emerald-400',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(16,185,129,0.28)]',
+    gradientClass: 'from-[#064E3B] via-[#047857] to-[#059669]',
+    cardBorderClass: 'border-emerald-600',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(4,120,87,0.35)]',
     accentText: 'text-[#047857]',
-    modalTopBarClass: 'bg-gradient-to-r from-[#11998e] to-[#38ef7d]',
-    modalCardBorderClass: 'border-emerald-500/35 hover:border-[#38ef7d]/70',
-    modalRoleTextClass: 'text-[#38ef7d]',
+    modalTopBarClass: 'bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669]',
+    modalCardBorderClass: 'border-emerald-500/35 hover:border-emerald-400/75',
+    modalRoleTextClass: 'text-emerald-400',
     modalIconTextClass: 'text-emerald-400',
-    badgeBgClass: 'bg-emerald-500/15 text-[#38ef7d] border-emerald-400/35',
+    badgeBgClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
   },
   blue: {
-    gradientClass: 'from-[#00c6ff] to-[#0072ff]',
-    cardBorderClass: 'border-sky-400',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(14,165,233,0.28)]',
-    accentText: 'text-[#0369a1]',
-    modalTopBarClass: 'bg-gradient-to-r from-[#00c6ff] to-[#0072ff]',
-    modalCardBorderClass: 'border-cyan-400/35 hover:border-[#00c6ff]/70',
-    modalRoleTextClass: 'text-[#38bdf8]',
-    modalIconTextClass: 'text-cyan-400',
-    badgeBgClass: 'bg-cyan-500/15 text-[#38bdf8] border-cyan-400/35',
+    gradientClass: 'from-[#3b82f6] via-[#2563eb] to-[#1d4ed8]',
+    cardBorderClass: 'border-blue-400',
+    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(37,99,235,0.38)]',
+    accentText: 'text-[#1d4ed8]',
+    modalTopBarClass: 'bg-gradient-to-r from-[#3b82f6] via-[#2563eb] to-[#1d4ed8]',
+    modalCardBorderClass: 'border-blue-400/35 hover:border-blue-400/75',
+    modalRoleTextClass: 'text-blue-400',
+    modalIconTextClass: 'text-blue-400',
+    badgeBgClass: 'bg-blue-500/15 text-blue-300 border-blue-400/35',
   },
-  yellow: {
-    gradientClass: 'from-[#fbbf24] via-[#f59e0b] to-[#b45309]',
-    cardBorderClass: 'border-amber-400',
-    cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(245,158,11,0.3)]',
-    accentText: 'text-[#b45309]',
-    modalTopBarClass: 'bg-gradient-to-r from-[#fbbf24] via-[#f59e0b] to-[#b45309]',
-    modalCardBorderClass: 'border-amber-400/35 hover:border-[#fbbf24]/70',
-    modalRoleTextClass: 'text-[#fbbf24]',
-    modalIconTextClass: 'text-amber-400',
-    badgeBgClass: 'bg-amber-500/15 text-[#fbbf24] border-amber-400/35',
+  purple: {
+    gradientClass: 'from-[#d946ef] via-[#a855f7] to-[#7c3aed]',
+    cardBorderClass: 'border-fuchsia-400',
+    cardHoverShadow: 'hover:shadow-[0_12px_32px_rgba(217,70,239,0.45)]',
+    accentText: 'text-[#7c3aed]',
+    modalTopBarClass: 'bg-gradient-to-r from-[#d946ef] via-[#a855f7] to-[#7c3aed]',
+    modalCardBorderClass: 'border-fuchsia-400/35 hover:border-fuchsia-400/75',
+    modalRoleTextClass: 'text-fuchsia-400',
+    modalIconTextClass: 'text-purple-400',
+    badgeBgClass: 'bg-purple-500/15 text-fuchsia-300 border-fuchsia-400/35',
   },
 };
 
@@ -120,17 +120,17 @@ const MemberAvatar: React.FC<MemberAvatarProps> = ({ member, displayName }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="relative shrink-0 w-14 h-14 sm:w-20 sm:h-20 rounded-full p-[2.5px] bg-gradient-to-br from-[#10b981] via-[#087443] to-[#045332] shadow-md shadow-emerald-950/30 ring-2 ring-emerald-400/35 group-hover:scale-105 transition-transform duration-300">
+    <div className="relative shrink-0 w-14 h-14 sm:w-20 sm:h-20 rounded-full border-[1.5px] border-white/95 shadow-[0_0_10px_rgba(255,255,255,0.2)] bg-[#141b2d] overflow-hidden group-hover:scale-105 transition-transform duration-300">
       {member.image && !imgFailed ? (
         <img
           src={member.image}
           alt={displayName}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="w-full h-full rounded-full object-cover object-top bg-emerald-950 border-2 border-[#0f1422]"
+          className="w-full h-full rounded-full object-cover object-top"
         />
       ) : (
-        <div className="w-full h-full rounded-full bg-white border-2 border-[#0f1422] flex items-center justify-center p-1.5 overflow-hidden shadow-inner">
+        <div className="w-full h-full rounded-full bg-white flex items-center justify-center p-1.5 overflow-hidden">
           <img
             src={FOUNDATION_INFO.logoUrl}
             alt="Zikrullah Foundation Logo"
@@ -250,9 +250,11 @@ const CommitteeMembersModal: React.FC<CommitteeModalProps> = ({
               <h3 className="font-serif-bn font-bold text-lg sm:text-2xl text-white leading-tight drop-shadow-sm truncate">
                 {title}
               </h3>
-              <p className="font-solaiman text-xs sm:text-sm text-white/90 truncate">
-                {subtitle}
-              </p>
+              {subtitle && (
+                <p className="font-solaiman text-xs sm:text-sm text-white/90 truncate">
+                  {subtitle}
+                </p>
+              )}
             </div>
           </div>
 
@@ -356,18 +358,18 @@ export const LeadershipCommitteeGrid: React.FC = () => {
       gridColsClass: 'grid-cols-3',
     },
     {
-      id: 'yellow',
+      id: 'purple',
       badgeBn: `${toBnDigits(honCount)} জন`,
       badgeEn: `${honCount} Members`,
       titleBn: 'সম্মানিত সদস্যবৃন্দ',
       titleEn: 'Honorable Members',
-      subtitleBn: 'মাসিক খেদমতে শরীক',
-      subtitleEn: 'Monthly Khidmat',
-      modalSubBn: 'প্রতি মাসে নিয়মিত খেদমতে শরীক হওয়া সম্মানিত সদস্যবৃন্দ',
-      modalSubEn: 'Honored contributors participating in monthly Khidmat',
+      subtitleBn: '',
+      subtitleEn: '',
+      modalSubBn: '',
+      modalSubEn: '',
       icon: Award,
       members: HONORABLE_MEMBERS,
-      gridColsClass: 'grid-cols-2 sm:grid-cols-4',
+      gridColsClass: 'grid-cols-3',
     },
   ];
 
@@ -396,7 +398,7 @@ export const LeadershipCommitteeGrid: React.FC = () => {
                   onClick={() => setActiveModal(card.id)}
                   className={`w-full max-w-[230px] bg-white border-2 ${themeStyle.cardBorderClass} rounded-[20px] sm:rounded-[26px] p-2 sm:p-3 shadow-md transition-all duration-300 cursor-pointer flex flex-col items-center hover:-translate-y-2 ${themeStyle.cardHoverShadow} active:scale-95 group text-center`}
                 >
-                  {/* Inner Colorful Rounded Squircle Box (Green, Blue, Yellow) */}
+                  {/* Inner Colorful Rounded Squircle Box (Deep Green, Food-Relief Blue, Self-Reliance Purple) */}
                   <div
                     className={`w-full rounded-xl sm:rounded-2xl py-2.5 sm:py-4 px-1 min-h-[68px] sm:min-h-[100px] flex flex-col justify-center items-center bg-gradient-to-br ${themeStyle.gradientClass} shadow-inner group-hover:scale-[1.02] transition-transform`}
                   >
@@ -411,9 +413,11 @@ export const LeadershipCommitteeGrid: React.FC = () => {
                     <h3 className="font-bold text-[11px] sm:text-[15px] text-slate-900 leading-tight font-serif-bn">
                       {isEn ? card.titleEn : card.titleBn}
                     </h3>
-                    <span className={`text-[9px] sm:text-xs font-semibold tracking-tight mt-0.5 sm:mt-1 leading-snug font-solaiman ${themeStyle.accentText}`}>
-                      {isEn ? card.subtitleEn : card.subtitleBn}
-                    </span>
+                    {(isEn ? card.subtitleEn : card.subtitleBn) && (
+                      <span className={`text-[9px] sm:text-xs font-semibold tracking-tight mt-0.5 sm:mt-1 leading-snug font-solaiman ${themeStyle.accentText}`}>
+                        {isEn ? card.subtitleEn : card.subtitleBn}
+                      </span>
+                    )}
                   </div>
                 </button>
               </ScrollReveal>
