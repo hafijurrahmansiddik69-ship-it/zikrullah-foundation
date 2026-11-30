@@ -33,14 +33,56 @@ import { QuickEngagementBar } from '../components/QuickEngagementBar';
 
 interface AboutPageProps {
   onBackToHome: () => void;
+  onNavigateToFounder?: () => void;
   onOpenVolunteer: () => void;
   onOpenNeedyInfo?: () => void;
   onOpenContactModal?: () => void;
   onOpenDonation: (category?: string) => void;
 }
 
+const playGentleChime = () => {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 gentle harmonic triad
+
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+
+      gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.055 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + 0.42);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now + idx * 0.055);
+      osc.stop(now + idx * 0.055 + 0.45);
+    });
+
+    setTimeout(() => {
+      ctx.close().catch(() => {});
+    }, 650);
+  } catch {
+    // Safely ignore if audio is restricted or unsupported
+  }
+};
+
 export const AboutPage: React.FC<AboutPageProps> = ({ 
-  onBackToHome, 
+  onBackToHome,
+  onNavigateToFounder,
   onOpenVolunteer,
   onOpenNeedyInfo,
   onOpenContactModal,
@@ -51,6 +93,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   const [openMissionIndex, setOpenMissionIndex] = useState<number | null>(null);
   const [openVisionIndex, setOpenVisionIndex] = useState<number | null>(null);
   const [isFounderMessageOpen, setIsFounderMessageOpen] = useState(false);
+  const [isNavigatingToFounder, setIsNavigatingToFounder] = useState(false);
+
+  const handleOpenFounderProfile = () => {
+    if (isNavigatingToFounder) return;
+    playGentleChime();
+    setIsNavigatingToFounder(true);
+    setTimeout(() => {
+      onNavigateToFounder?.();
+      setIsNavigatingToFounder(false);
+    }, 380);
+  };
 
   const missionPoints = [
     {
@@ -536,7 +589,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="space-y-6">
             {/* Single Unified Professional Message Card (Click to reveal full message) */}
             <ScrollReveal direction="zoom">
-              <div className="relative overflow-hidden bg-gradient-to-b from-white via-[#fafdfb] to-[#f4f8f5] rounded-2xl sm:rounded-[36px] p-5 sm:p-10 lg:p-12 border border-emerald-100 shadow-xl shadow-emerald-950/5">
+              {isNavigatingToFounder && (
+                <div
+                  className="fixed inset-0 z-50 bg-white/80 backdrop-blur-xs pointer-events-none animate-page-flight-veil"
+                  aria-hidden="true"
+                />
+              )}
+              <div
+                className={`relative overflow-hidden bg-gradient-to-b from-white via-[#fafdfb] to-[#f4f8f5] rounded-2xl sm:rounded-[36px] p-3 sm:p-10 lg:p-12 border border-emerald-100 shadow-xl shadow-emerald-950/5 transition-all ${
+                  isNavigatingToFounder ? 'animate-page-flip-flight' : ''
+                }`}
+              >
               
               {/* Background Watermark Quote Symbol */}
               <div className="absolute top-4 right-14 sm:right-20 text-emerald-900/[0.04] text-7xl sm:text-9xl font-serif select-none pointer-events-none leading-none">
@@ -546,46 +609,72 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               {/* 1. Header: Founder Photo, Identity & Badges + Corner Blinking Indicator Light */}
               <div
                 onClick={() => setIsFounderMessageOpen((prev) => !prev)}
-                className={`flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 relative z-10 text-center sm:text-left cursor-pointer select-none group ${
-                  isFounderMessageOpen ? 'pb-6 sm:pb-8 border-b border-emerald-100/80' : ''
+                className={`flex flex-row items-start gap-2.5 sm:gap-6 relative z-10 text-left cursor-pointer select-none group ${
+                  isFounderMessageOpen ? 'pb-5 sm:pb-8 border-b border-emerald-100/80' : ''
                 }`}
               >
-                {/* Photo with Emerald Ring & Social Badge */}
-                <div className="relative shrink-0">
-                  <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-emerald-600 shadow-xl ring-4 ring-emerald-100/90 bg-slate-100">
-                    <img
-                      src="https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg"
-                      alt="Hafizur Rahman Siddik (Bogura)"
-                      className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
-                    />
+                {/* Photo with Emerald Ring & Social Badge + Chairman Profile Button Beneath */}
+                <div className="flex flex-col items-center shrink-0 gap-2 sm:gap-3.5">
+                  <div className="relative">
+                    <div className="w-[68px] h-[68px] sm:w-32 sm:h-32 rounded-full overflow-hidden border-[3px] sm:border-4 border-emerald-600 shadow-xl ring-[3px] sm:ring-4 ring-emerald-100/90 bg-slate-100">
+                      <img
+                        src="https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg"
+                        alt="Hafizur Rahman Siddik (Bogura)"
+                        className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <a
+                      href="https://www.facebook.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label="Facebook Profile"
+                      className="absolute bottom-0 right-0 w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-[#1877f2] text-white flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors font-bold text-[10px] sm:text-xs border-2 border-white"
+                      title="Facebook"
+                    >
+                      f
+                    </a>
                   </div>
-                  <a
-                    href="https://www.facebook.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label="Facebook Profile"
-                    className="absolute bottom-0 right-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1877f2] text-white flex items-center justify-center shadow-md hover:bg-blue-700 transition-colors font-bold text-xs border-2 border-white"
-                    title="Facebook"
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenFounderProfile();
+                    }}
+                    className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669] hover:brightness-110 active:scale-95 text-white font-semibold text-[9.5px] sm:text-[13px] shadow-md shadow-emerald-950/20 border border-emerald-400/40 transition-all cursor-pointer whitespace-nowrap group/profile"
                   >
-                    f
-                  </a>
+                    <span>{isEn ? 'Chairman Profile' : 'চেয়ারম্যান পরিচিতি'}</span>
+                    <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 group-hover/profile:translate-x-0.5 transition-transform" />
+                  </button>
                 </div>
 
                 {/* Identity Info */}
                 <div className="flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-2 font-solaiman">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                    <span>{isEn ? "Founder & Chairman's Message" : 'প্রতিষ্ঠাতা ও চেয়ারম্যানের বার্তা'}</span>
-                  </div>
-                  <h3 className={`font-bold text-slate-900 text-xl sm:text-3xl lg:text-4xl tracking-wide mb-2 ${isEn ? 'font-armwrestler' : 'font-serif-bn'}`}>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsFounderMessageOpen((prev) => !prev);
+                    }}
+                    className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-0.5 sm:py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300/80 text-emerald-900 text-[8px] min-[390px]:text-[9px] sm:text-[15px] font-bold tracking-normal mb-1.5 sm:mb-2.5 mr-6 sm:mr-0 font-solaiman shadow-2xs transition-colors cursor-pointer text-left leading-snug whitespace-nowrap max-w-full"
+                  >
+                    <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                    <span>
+                      {isEn
+                        ? "Read Founder & Chairman's Message →"
+                        : 'প্রতিষ্ঠাতা ও চেয়ারম্যানের বার্তা পড়ুন →'}
+                    </span>
+                  </button>
+                  <h3 className={`font-bold text-slate-900 text-[11.5px] min-[390px]:text-[13px] sm:text-2xl lg:text-3xl leading-snug tracking-wide mb-1 sm:mb-2.5 whitespace-nowrap ${isEn ? 'font-armwrestler' : 'font-serif-bn'}`}>
                     {isEn ? 'Hafizur Rahman Siddik (Bogura)' : 'হাফিজুর রহমান সিদ্দিক (বগুড়া)'}
                   </h3>
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5">
-                    <span className="px-3.5 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold tracking-wider uppercase shadow-2xs font-solaiman">
+                  <div className="flex flex-nowrap items-center justify-start gap-1 sm:gap-2 whitespace-nowrap">
+                    <span className="text-[9px] min-[390px]:text-[10px] sm:text-sm text-[#064E3B] font-bold font-solaiman">
                       {isEn ? 'Founder & Chairman' : 'প্রতিষ্ঠাতা ও চেয়ারম্যান'}
                     </span>
-                    <span className="text-xs sm:text-sm text-slate-600 font-solaiman font-semibold">
+                    <span className="text-slate-400 text-[8px] sm:text-xs" aria-hidden="true">•</span>
+                    <span className="text-[9px] min-[390px]:text-[10px] sm:text-sm text-slate-600 font-solaiman font-semibold">
                       {isEn ? 'Zikrullah Foundation' : 'জিকরুল্লাহ ফাউন্ডেশন'}
                     </span>
                   </div>
@@ -600,21 +689,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     e.stopPropagation();
                     setIsFounderMessageOpen((prev) => !prev);
                   }}
-                  className={`absolute top-0 right-0 sm:relative sm:top-auto sm:right-auto shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  className={`absolute top-0 right-0 sm:relative sm:top-auto sm:right-auto shrink-0 w-6 h-6 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                     isFounderMessageOpen
                       ? 'bg-emerald-100 text-emerald-800'
                       : 'bg-slate-50 text-slate-600 group-hover:bg-emerald-50 group-hover:text-emerald-700'
                   }`}
                 >
                   <ChevronDown
-                    className={`w-4 h-4 sm:w-[18px] sm:h-[18px] transition-transform duration-300 ${
+                    className={`w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] transition-transform duration-300 ${
                       isFounderMessageOpen ? 'rotate-180' : 'rotate-0'
                     }`}
                   />
                   {!isFounderMessageOpen && (
-                    <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true">
+                    <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex h-2.5 w-2.5 sm:h-4 sm:w-4" aria-hidden="true">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90" />
-                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-emerald-500 shadow-[0_0_10px_2px_rgba(16,185,129,0.8)] ring-2 ring-white" />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-4 sm:w-4 bg-emerald-500 shadow-[0_0_10px_2px_rgba(16,185,129,0.8)] ring-2 ring-white" />
                     </span>
                   )}
                 </button>

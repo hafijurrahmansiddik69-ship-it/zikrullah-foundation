@@ -130,8 +130,8 @@ export const WazVideoSection: React.FC<WazVideoSectionProps> = ({ embedded = fal
         </h2>
         <p className="font-bornomala text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
           {isEn
-            ? 'Qur’an and Sunnah-grounded discourses, Friday sermons, and intellectual seminars by Hafizur Rahman Siddik (Bogura).'
-            : "কুরআন ও সহীহ সুন্নাহর আলোকে দলীলভিত্তিক তাফসির, জুমু'আর খুতবা এবং সমকালীন সেমিনার আলোচনা — হাফিজুর রহমান সিদ্দিক (বগুড়া)।"}
+            ? 'Qur’an and Sunnah-grounded discourses, Friday sermons, and contemporary intellectual seminars.'
+            : "কুরআন ও সহীহ সুন্নাহর আলোকে দলীলভিত্তিক তাফসির, জুমু'আর খুতবা এবং সমকালীন সেমিনার আলোচনা।"}
         </p>
         <div className="mt-2 mx-auto w-20 h-0.5 bg-[#D4AF37]" />
       </ScrollReveal>

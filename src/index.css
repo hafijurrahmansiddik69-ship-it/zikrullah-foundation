@@ -685,7 +685,8 @@ body.lang-en .font-bornomala {
 /* Clean Print & Save-as-PDF Styles: Hide Email/Site Chrome & Print Only Designed Card */
 @media print {
   @page {
-    margin: 12mm;
+    size: A4;
+    margin: 10mm 12mm;
   }
 
   html,
@@ -694,8 +695,15 @@ body.lang-en .font-bornomala {
     color: #0f172a !important;
     overflow: visible !important;
     height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
   header,
@@ -757,3 +765,35 @@ body.lang-en .font-bornomala {
   }
 }
 
+@keyframes pageFlipFlightOut {
+  0% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translateY(0) scale(1);
+  }
+  45% {
+    opacity: 0.92;
+    transform: perspective(1200px) rotateY(-10deg) translateY(-10px) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-24deg) translateY(-26px) scale(0.95);
+  }
+}
+
+.animate-page-flip-flight {
+  transform-origin: center center;
+  animation: pageFlipFlightOut 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pageFlightVeil {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-page-flight-veil {
+  animation: pageFlightVeil 0.36s ease-out forwards;
+}

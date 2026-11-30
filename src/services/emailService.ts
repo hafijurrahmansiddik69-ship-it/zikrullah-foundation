@@ -173,17 +173,17 @@ function buildHtmlTableSection(title: string, rows: Array<[string, string]>): st
   const rowsHtml = rows
     .map(
       ([label, value]) => `
-        <tr>
-          <td style="padding: 10px 14px; border: 1px solid #94a3b8; background-color: #f8fafc; color: #334155; font-weight: 400; width: 40%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
-          <td style="padding: 10px 14px; border: 1px solid #94a3b8; background-color: #ffffff; color: #0f172a; vertical-align: top; word-break: break-word;"><b>${escapeHtml(value)}</b></td>
+        <tr style="page-break-inside: avoid; break-inside: avoid;">
+          <td style="padding: 8px 12px; border: 1px solid #cbd5e1; background-color: #f8fafc; color: #334155; font-weight: 500; width: 36%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
+          <td style="padding: 8px 12px; border: 1px solid #cbd5e1; background-color: #ffffff; color: #0f172a; vertical-align: top; word-break: break-word;"><b>${escapeHtml(value)}</b></td>
         </tr>`
     )
     .join('');
 
   return `
-    <div style="margin: 18px 0; page-break-inside: avoid;">
-      <div style="font-size: 14px; font-weight: 700; color: #064e3b; margin-bottom: 8px; border-left: 4px solid #064e3b; padding-left: 8px;">${escapeHtml(title)}</div>
-      <table cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1.5px solid #64748b; font-size: 14px; line-height: 1.55;">
+    <div style="margin: 12px 0;">
+      <div style="font-size: 13.5px; font-weight: 700; color: #064e3b; margin-bottom: 6px; border-left: 4px solid #064e3b; padding-left: 8px; page-break-after: avoid; break-after: avoid;">${escapeHtml(title)}</div>
+      <table cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; font-size: 13px; line-height: 1.5; page-break-inside: auto; break-inside: auto;">
         <tbody>${rowsHtml}
         </tbody>
       </table>
@@ -1030,10 +1030,50 @@ export interface FounderInvitationData {
   travelHospitalityAssurance: string;
   hadiyaConfirmation: string;
   agreedToTerms: boolean;
+  applicantName?: string;
+  applicantPhone?: string;
+  applicantAddress?: string;
   chiefOrganizerInfo?: string;
   majlisDetails?: string;
   adminAndVolunteerInfo?: string;
   religiousAndSocialContext?: string;
+}
+
+export function getDynamicInvitationHeaderTitle(invitationType: string): string {
+  const type = (invitationType || '').trim();
+  if (!type) return 'দাওয়াতের আবেদন';
+  if (type.includes('খুতবা')) return 'জুমার খুতবার দাওয়াতের আবেদন';
+  if (type.includes('তাফসির') || type.includes('তাফসীর')) return 'তাফসীরের দাওয়াতের আবেদন';
+  if (type.includes('মাহফিল')) return 'মাহফিলের দাওয়াতের আবেদন';
+  return `${type}-এর দাওয়াতের আবেদন`;
+}
+
+function getCleanInvitationIntroParts(data: FounderInvitationData): {
+  applicantName: string;
+  applicantPhone: string;
+  applicantAddress: string;
+} {
+  const applicantName =
+    data.applicantName?.trim() ||
+    data.organizerNameAndRole.split('—')[0].replace(/\(.*?\)/g, '').trim() ||
+    data.organizerNameAndRole;
+
+  const applicantPhone =
+    data.applicantPhone?.trim() ||
+    data.phone.split('|')[0].trim() ||
+    data.phone;
+
+  const applicantAddress =
+    data.applicantAddress?.trim() ||
+    data.venueAddressAndDistance
+      .replace(/\|?\s*ম্যাপ লিংক:.*$/i, '')
+      .replace(/বিভাগ:\s*|জেলা:\s*|উপজেলা\/থানা:\s*|বিস্তারিত ঠিকানা:\s*/g, '')
+      .split('|')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(', ');
+
+  return { applicantName, applicantPhone, applicantAddress };
 }
 
 export function generateFounderInvitationEmailHtml(
@@ -1042,6 +1082,8 @@ export function generateFounderInvitationEmailHtml(
 ): string {
   const recipientEmail = RECIPIENT_EMAIL;
   const timeText = submissionTime || formatBengaliDateTimeWithAmPm(new Date());
+  const dynamicTitle = getDynamicInvitationHeaderTitle(data.invitationType);
+  const { applicantName, applicantPhone, applicantAddress } = getCleanInvitationIntroParts(data);
 
   const rows: Array<[string, string]> = [
     ['রেফারেন্স কোড', data.referenceCode],
@@ -1071,28 +1113,46 @@ export function generateFounderInvitationEmailHtml(
   rows.push(['নীতিমালা ও শর্তাবলি সম্মতি', data.agreedToTerms ? 'হ্যাঁ, সম্মতি প্রদান করা হয়েছে' : 'অসম্মত']);
   rows.push(['আবেদনের সময়', timeText]);
 
-  const inviteTable = buildHtmlTableSection('[ দাওয়াত আবেদনের বিস্তারিত বিবরণ ]', rows);
+  const rowsHtml = rows
+    .map(
+      ([label, value], index) => `
+        <tr style="page-break-inside: avoid; break-inside: avoid; background-color: ${index % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+          <td style="padding: 7px 11px; border: 1px solid #cbd5e1; background-color: #f1f5f9; color: #334155; font-weight: 600; width: 35%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
+          <td style="padding: 7px 11px; border: 1px solid #cbd5e1; color: #0f172a; vertical-align: top; word-break: break-word;">${escapeHtml(value)}</td>
+        </tr>`
+    )
+    .join('');
 
   return `
-<div style="margin: 0; padding: 0;">
+<div style="margin: 0; padding: 0; background-color: #ffffff;">
 <style>
   @media print {
-    @page { margin: 12mm; }
-    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A4; margin: 10mm 12mm; }
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .no-print, .gmail_attr, .gmail_quote_container { display: none !important; }
-    .zf-print-card { max-width: 680px !important; width: 100% !important; margin: 0 auto !important; box-shadow: none !important; }
+    .zf-print-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    .zf-print-table { width: 100% !important; page-break-inside: auto !important; break-inside: auto !important; }
+    .zf-print-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
   }
 </style>
-<div class="zf-print-card" style="font-family: 'Noto Sans Bengali', Arial, sans-serif; max-width: 680px; margin: 0 auto; color: #0f172a; line-height: 1.6; background-color: #ffffff; border: 1.5px solid #94a3b8;">
-  <div style="padding: 18px 20px; background-color: #064E3B; color: #ffffff; border-bottom: 3px solid #D4AF37; text-align: center;">
-    <div style="font-size: 19px; font-weight: 700; text-align: center;">জিকরুল্লাহ ফাউন্ডেশন — দাওয়াত আবেদন পত্র</div>
-    <div style="font-size: 13px; color: #fde68a; margin-top: 4px; text-align: center;">হাফিজুর রহমান সিদ্দিক (বগুড়া) — প্রতিষ্ঠাতা ও চেয়ারম্যান • রেফারেন্স: ${escapeHtml(data.referenceCode)}</div>
+<div class="zf-print-card" style="font-family: 'Noto Sans Bengali', Arial, sans-serif; max-width: 720px; margin: 0 auto; color: #0f172a; line-height: 1.5; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
+  <div style="padding: 15px 18px; background-color: #064E3B; color: #ffffff; border-bottom: 3px solid #D4AF37; text-align: center;">
+    <div style="font-size: 20px; font-weight: 700; line-height: 1.35; text-align: center;">${escapeHtml(dynamicTitle)}</div>
+    <div style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; text-align: center;">জিকরুল্লাহ ফাউন্ডেশন &bull; রেজিস্ট্রেশন কোড: <b style="color: #fde68a;">${escapeHtml(data.referenceCode)}</b></div>
   </div>
-  <div style="padding: 20px; background-color: #ffffff;">
-    <p style="margin: 0 0 14px 0; font-size: 14px;">সম্মানিত কার্যালয়,<br/>জিকরুল্লাহ ফাউন্ডেশনের ওয়েবসাইট থেকে একটি নতুন দাওয়াত আবেদন জমা হয়েছে:</p>
-    ${inviteTable}
-    <div style="margin-top: 20px; padding-top: 12px; border-top: 1px dashed #94a3b8; font-size: 13px; color: #475569;">
-      আবেদনকারী: <b>${escapeHtml(data.organizerNameAndRole)}</b> • Official Email: ${escapeHtml(recipientEmail)} • Website: https://www.zikrullahfoundation.com
+  <div style="padding: 14px 18px; background-color: #ffffff;">
+    <p style="margin: 0 0 12px 0; padding: 10px 13px; background-color: #f8fafc; border-left: 3.5px solid #064E3B; border-radius: 4px; font-size: 13.5px; line-height: 1.65; color: #1e293b;">
+      আমি <b>${escapeHtml(applicantName)}</b>, ${escapeHtml(applicantAddress)} থেকে, মোবাইল <b>${escapeHtml(applicantPhone)}</b>, <b>${escapeHtml(data.invitationType)}</b>-এর জন্য আবেদন করছি। অনুগ্রহ করে আমাদের দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
+    </p>
+    <div style="font-size: 13px; font-weight: 700; color: #064E3B; margin: 0 0 6px 0; border-left: 3.5px solid #064E3B; padding-left: 8px; page-break-after: avoid; break-after: avoid;">
+      দাওয়াত আবেদনের বিস্তারিত বিবরণ
+    </div>
+    <table class="zf-print-table" cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; font-size: 12.5px; line-height: 1.48; page-break-inside: auto; break-inside: auto;">
+      <tbody>${rowsHtml}
+      </tbody>
+    </table>
+    <div style="margin-top: 14px; padding: 9px 12px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 11.5px; color: #334155; text-align: center; page-break-inside: avoid; break-inside: avoid;">
+      ইমেইল: <b>${escapeHtml(recipientEmail)}</b> &nbsp;|&nbsp; ওয়েবসাইট: <b>www.zikrullahfoundation.com</b>
     </div>
   </div>
 </div>
@@ -1107,14 +1167,16 @@ export function generateFounderInvitationEmailContent(data: FounderInvitationDat
 } {
   const recipientEmail = RECIPIENT_EMAIL;
   const submissionTime = formatBengaliDateTimeWithAmPm(new Date());
-  const subject = `[দাওয়াতের আবেদন ${data.referenceCode}] ${data.invitationType} — ${data.institutionName}`;
+  const dynamicTitle = getDynamicInvitationHeaderTitle(data.invitationType);
+  const { applicantName, applicantPhone, applicantAddress } = getCleanInvitationIntroParts(data);
+  const subject = `[${dynamicTitle} • ${data.referenceCode}] ${data.institutionName}`;
 
   const bodyLines = [
-    'বিসমিল্লাহির রাহমানির রাহীম',
-    'জিকরুল্লাহ ফাউন্ডেশন — দাওয়াত আবেদন পত্র',
-    'হাফিজুর রহমান সিদ্দিক (বগুড়া) — প্রতিষ্ঠাতা ও চেয়ারম্যান',
-    `রেফারেন্স কোড: ${data.referenceCode}`,
+    dynamicTitle,
+    `জিকরুল্লাহ ফাউন্ডেশন • রেজিস্ট্রেশন কোড: ${data.referenceCode}`,
     '========================================',
+    '',
+    `আমি ${applicantName}, ${applicantAddress} থেকে, মোবাইল ${applicantPhone}, ${data.invitationType}-এর জন্য আবেদন করছি। অনুগ্রহ করে আমাদের দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।`,
     '',
     `১. দাওয়াতের ধরন: ${data.invitationType}`,
     `২. আবেদনকারীর নাম ও পদবি: ${data.organizerNameAndRole}`,
@@ -1132,7 +1194,8 @@ export function generateFounderInvitationEmailContent(data: FounderInvitationDat
     `১৪. নীতিমালা ও শর্তাবলি সম্মতি: ${data.agreedToTerms ? 'হ্যাঁ, সম্মত' : 'না'}`,
     '',
     `আবেদনের সময়: ${submissionTime}`,
-    'ওয়েবসাইট: https://www.zikrullahfoundation.com',
+    `ইমেইল: ${recipientEmail}`,
+    'ওয়েবসাইট: www.zikrullahfoundation.com',
   ].filter(Boolean);
 
   const body = bodyLines.join('\n');

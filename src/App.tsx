@@ -51,7 +51,6 @@ function MainApp() {
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [donationCategory, setDonationCategory] = useState<string>('general-sadaqah');
   const [donationAmount, setDonationAmount] = useState<number>(1000);
-  const [previousPage, setPreviousPage] = useState<'home' | 'about' | 'founder'>('home');
 
   const [isVolunteerOpen, setIsVolunteerOpen] = useState(false);
   const [isNeedyInfoOpen, setIsNeedyInfoOpen] = useState(false);
@@ -127,9 +126,6 @@ function MainApp() {
   }, []);
 
   const navigateTo = (page: 'home' | 'about' | 'founder' | 'invitation', targetHash?: string) => {
-    if (page !== 'invitation' && currentPage !== 'invitation') {
-      setPreviousPage(currentPage as 'home' | 'about' | 'founder');
-    }
     setCurrentPage(page);
     if (page === 'founder') {
       window.location.hash = 'founder-profile';
@@ -180,8 +176,7 @@ function MainApp() {
         {currentPage === 'invitation' ? (
           <InvitationPage
             onBackToHome={() => navigateTo('home')}
-            onBackToFounder={() => navigateTo(previousPage === 'founder' ? 'founder' : 'home')}
-            fromPage={previousPage}
+            onNavigateToFounder={() => navigateTo('founder')}
           />
         ) : currentPage === 'founder' ? (
           <FounderProfilePage
@@ -192,6 +187,7 @@ function MainApp() {
         ) : currentPage === 'about' ? (
           <AboutPage
             onBackToHome={() => navigateTo('home')}
+            onNavigateToFounder={() => navigateTo('founder')}
             onOpenVolunteer={() => setIsVolunteerOpen(true)}
             onOpenNeedyInfo={() => setIsNeedyInfoOpen(true)}
             onOpenContactModal={() => setIsDirectContactOpen(true)}
@@ -275,29 +271,31 @@ function MainApp() {
       />
 
       {/* Floating Quick Support / Founder Invitation Corner Trigger */}
-      <div className="floating-cta no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30">
-        {currentPage === 'founder' || currentPage === 'invitation' ? (
-          <button
-            type="button"
-            onClick={() => navigateTo('invitation')}
-            className="flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-[#047857] via-[#059669] to-[#10b981] hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-900/40 transition-all cursor-pointer border-2 border-white whitespace-nowrap"
-            aria-label={isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}
-          >
-            <Mic className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-            <span>{isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}</span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => handleOpenDonation()}
-            className="flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#087443] hover:bg-[#045332] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-950/30 transition-all cursor-pointer border-2 border-white whitespace-nowrap"
-            aria-label={isEn ? 'Join Khidmat' : 'খেদমতে শরীক হোন'}
-          >
-            <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
-            <span>{isEn ? 'Join Khidmat' : 'খেদমতে শরীক হোন'}</span>
-          </button>
-        )}
-      </div>
+      {currentPage !== 'invitation' && (
+        <div className="floating-cta no-print fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30">
+          {currentPage === 'founder' ? (
+            <button
+              type="button"
+              onClick={() => navigateTo('invitation')}
+              className="flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-[#047857] via-[#059669] to-[#10b981] hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-900/40 transition-all cursor-pointer border-2 border-white whitespace-nowrap"
+              aria-label={isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}
+            >
+              <Mic className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              <span>{isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => handleOpenDonation()}
+              className="flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#087443] hover:bg-[#045332] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-950/30 transition-all cursor-pointer border-2 border-white whitespace-nowrap"
+              aria-label={isEn ? 'Join Khidmat' : 'খেদমতে শরীক হোন'}
+            >
+              <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
+              <span>{isEn ? 'Join Khidmat' : 'খেদমতে শরীক হোন'}</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Donation Flow Modal */}
       <DonationModal

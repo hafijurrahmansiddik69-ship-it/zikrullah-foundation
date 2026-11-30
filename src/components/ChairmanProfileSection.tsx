@@ -60,8 +60,8 @@ export const ChairmanProfileSection: React.FC<ChairmanProfileSectionProps> = ({
             </div>
 
             {/* Clean White/Light Box Directly Below Name & Subtitle with Exact Bio Text */}
-            <div className="w-full max-w-3xl rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-7 text-left shadow-2xs">
-              <p className="font-bornomala text-sm sm:text-base text-[#0F172A] leading-[1.85]">
+            <div className="w-full max-w-3xl rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-7 shadow-2xs">
+              <p className="font-bornomala text-sm sm:text-base text-[#0F172A] leading-[1.85] text-justify">
                 {isEn ? (
                   <>
                     <strong className="font-bold">Hafizur Rahman Siddik</strong> is a student of sacred knowledge (Talib al-'Ilm) devoted since childhood to selfless humanitarian service and tireless Islamic outreach (Da'wah). Alongside serving as the Founder and Chairman of Zikrullah Foundation, he regularly delivers Friday sermons (Khutbah) and speaks at Mahfils and gatherings to illuminate hearts with the message of goodness.
@@ -72,7 +72,7 @@ export const ChairmanProfileSection: React.FC<ChairmanProfileSectionProps> = ({
                   </>
                 )}
               </p>
-              <p className="font-bornomala text-sm sm:text-base text-[#064E3B] mt-2.5">
+              <p className="font-bornomala text-sm sm:text-base text-[#064E3B] mt-3 text-center">
                 {isEn
                   ? 'We humbly request your prayers for his well-being and divine acceptance.'
                   : 'তাঁর কল্যাণ ও কবুলিয়াতের জন্য দোয়া কামনা করছি।'}

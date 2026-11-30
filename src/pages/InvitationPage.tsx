@@ -45,19 +45,20 @@ import {
   Wallet,
   Award,
   Scale,
+  Printer,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { adminDataService } from '../services/adminDataService';
 import {
   RECIPIENT_EMAIL,
+  getDynamicInvitationHeaderTitle,
   sendFounderInvitationEmail,
   triggerSmartEmailOpen,
 } from '../services/emailService';
 
 interface InvitationPageProps {
   onBackToHome: () => void;
-  onBackToFounder?: () => void;
-  fromPage?: 'home' | 'about' | 'founder';
+  onNavigateToFounder: () => void;
 }
 
 interface FormState {
@@ -207,8 +208,7 @@ function getNextInvitationSerial(invitationType: string): string {
 
 export const InvitationPage: React.FC<InvitationPageProps> = ({
   onBackToHome,
-  onBackToFounder,
-  fromPage,
+  onNavigateToFounder,
 }) => {
   const { isEn } = useLanguage();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
@@ -472,6 +472,14 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
         hadiyaConfirmation: hadiyaParts,
       });
 
+      const cleanApplicantAddress = [
+        form.detailedAddress.trim(),
+        form.upazila.trim(),
+        form.district.trim(),
+      ]
+        .filter(Boolean)
+        .join(', ');
+
       const emailResult = await sendFounderInvitationEmail({
         referenceCode: refCode,
         organizerNameAndRole: combinedOrganizer,
@@ -484,6 +492,9 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
         travelHospitalityAssurance: travelParts,
         hadiyaConfirmation: hadiyaParts,
         agreedToTerms: form.agreedToTerms,
+        applicantName: form.organizerName.trim(),
+        applicantPhone: form.phone.trim(),
+        applicantAddress: cleanApplicantAddress,
         chiefOrganizerInfo: `${form.chiefOrganizerName} (${form.chiefOrganizerPhone})`,
         majlisDetails: majlisDetailsParts || undefined,
         adminAndVolunteerInfo: adminParts || undefined,
@@ -632,30 +643,82 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     },
   };
 
+  const printableRows: Array<[string, string]> =
+    submittedRef && submittedData
+      ? [
+          ['রেজিস্ট্রেশন কোড', submittedRef],
+          ['দাওয়াতের ধরন', submittedData.invitationType],
+          [
+            'আবেদনকারীর নাম ও পদবি',
+            `${submittedData.organizerName.trim()}${submittedData.organizerRole.trim() ? ` (${submittedData.organizerRole.trim()})` : ''}`,
+          ],
+          ['যোগাযোগ মোবাইল নম্বর', submittedData.phone.trim()],
+          [
+            'প্রস্তাবিত তারিখ ও সময় বিন্যাস',
+            [
+              `${submittedData.startDate} থেকে ${submittedData.endDate}`,
+              submittedData.lectureTimingFormat.trim(),
+            ]
+              .filter(Boolean)
+              .join(' | '),
+          ],
+          [
+            'প্রোগ্রামের স্থান ও পূর্ণ ঠিকানা',
+            [
+              submittedData.detailedAddress.trim(),
+              submittedData.upazila.trim(),
+              submittedData.district.trim(),
+              submittedData.division.trim(),
+            ]
+              .filter(Boolean)
+              .join(', '),
+          ],
+          ['মসজিদ / মাদরাসা / প্রতিষ্ঠান', submittedData.institutionName.trim()],
+          [
+            'প্রধান আয়োজকের তথ্য',
+            `${submittedData.chiefOrganizerName.trim()} (${submittedData.chiefOrganizerPhone.trim()})`,
+          ],
+          ['প্রত্যাশিত জনসমাগম', submittedData.expectedAudience.trim()],
+          ...(submittedData.discussionTopic.trim()
+            ? [['আলোচনার বিষয়', submittedData.discussionTopic.trim()] as [string, string]]
+            : []),
+          ...(submittedData.transportManagement.trim()
+            ? [['যাতায়াত ও প্রোটোকল', submittedData.transportManagement.trim()] as [string, string]]
+            : []),
+          ...(submittedData.hadiyaProvided
+            ? [
+                [
+                  'হাদিয়া ও সম্মাননা',
+                  [
+                    `হাদিয়া: ${submittedData.hadiyaProvided}`,
+                    submittedData.hadiyaAmount.trim()
+                      ? `পরিমাণ: ${submittedData.hadiyaAmount.trim()} টাকা`
+                      : '',
+                    submittedData.crestProvided ? `ক্রেস্ট/স্মারক: ${submittedData.crestProvided}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' | '),
+                ] as [string, string],
+              ]
+            : []),
+          ['শর্তাবলি সম্মতি', submittedData.agreedToTerms ? 'হ্যাঁ, সম্মতি প্রদান করা হয়েছে' : 'অসম্মত'],
+        ]
+      : [];
+
   return (
-    <div className="min-h-screen bg-[#f2f5f3] py-8 sm:py-12 px-3 sm:px-6">
+    <>
+    <div className="min-h-screen bg-[#f2f5f3] py-8 sm:py-12 px-3 sm:px-6 print:hidden">
       <div className="max-w-3xl mx-auto space-y-6">
         
-        {/* Back Navigation Buttons */}
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {fromPage === 'founder' && onBackToFounder && (
-            <button
-              type="button"
-              onClick={onBackToFounder}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-emerald-200 text-[#064E3B] hover:bg-emerald-50 font-semibold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>{isEn ? 'Back to Founder Chairman Profile' : 'প্রতিষ্ঠাতা চেয়ারম্যান পরিচিতিতে ফিরে যান'}</span>
-            </button>
-          )}
-
+        {/* Single Clean Link/Button to Founder & Chairman Profile */}
+        <div>
           <button
             type="button"
-            onClick={onBackToHome}
+            onClick={onNavigateToFounder}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-emerald-200 text-[#064E3B] hover:bg-emerald-50 font-semibold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
           >
-            <Home className="w-4 h-4" />
-            <span>{isEn ? 'Return to Main Page' : 'প্রধান পাতায় ফিরে যান'}</span>
+            <ArrowLeft className="w-4 h-4" />
+            <span>{isEn ? 'Founder & Chairman Profile' : 'প্রতিষ্ঠাতা ও চেয়ারম্যান পরিচিতি'}</span>
           </button>
         </div>
 
@@ -806,7 +869,15 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                     </dl>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#047857] bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#064E3B] text-xs sm:text-sm font-bold cursor-pointer shadow-xs transition-colors"
+                    >
+                      <Printer className="w-4 h-4" />
+                      <span>{isEn ? 'Print / Save PDF' : 'প্রিন্ট / PDF সংরক্ষণ'}</span>
+                    </button>
                     {emailUrls && (
                       <button
                         type="button"
@@ -1549,5 +1620,66 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
         </div>
       </div>
     </div>
+
+    {submittedRef && submittedData && (
+      <div className="hidden print:block bg-white text-slate-900 font-bornomala w-full">
+        <div className="w-full border border-slate-300 rounded-lg overflow-hidden">
+          <div className="bg-[#064E3B] text-white px-5 py-4 border-b-[3px] border-[#D4AF37] text-center">
+            <h1 className="text-[20px] font-bold leading-snug text-white">
+              {getDynamicInvitationHeaderTitle(submittedData.invitationType)}
+            </h1>
+            <p className="text-[12.5px] text-slate-200 mt-1">
+              জিকরুল্লাহ ফাউন্ডেশন • রেজিস্ট্রেশন কোড:{' '}
+              <strong className="text-[#fde68a] font-bold">{submittedRef}</strong>
+            </p>
+          </div>
+
+          <div className="p-4 space-y-3 bg-white">
+            <p className="px-3.5 py-2.5 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[13px] leading-relaxed text-slate-800">
+              আমি <strong>{submittedData.organizerName.trim()}</strong>,{' '}
+              {[
+                submittedData.detailedAddress.trim(),
+                submittedData.upazila.trim(),
+                submittedData.district.trim(),
+              ]
+                .filter(Boolean)
+                .join(', ')}{' '}
+              থেকে, মোবাইল <strong>{submittedData.phone.trim()}</strong>,{' '}
+              <strong>{submittedData.invitationType}</strong>-এর জন্য আবেদন করছি। অনুগ্রহ করে আমাদের
+              দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
+            </p>
+
+            <div>
+              <div className="text-[13px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1.5">
+                দাওয়াত আবেদনের বিস্তারিত বিবরণ
+              </div>
+              <table className="w-full border-collapse border border-slate-300 text-[12.5px] leading-snug">
+                <tbody>
+                  {printableRows.map(([label, value], idx) => (
+                    <tr
+                      key={label}
+                      className={`break-inside-avoid ${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
+                    >
+                      <td className="p-2 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[35%] align-top">
+                        {label}
+                      </td>
+                      <td className="p-2 border border-slate-300 text-slate-900 align-top">
+                        {value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded text-[11.5px] text-slate-700 text-center break-inside-avoid">
+              ইমেইল: <strong>{RECIPIENT_EMAIL}</strong> &nbsp;|&nbsp; ওয়েবসাইট:{' '}
+              <strong>www.zikrullahfoundation.com</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   );
 };
