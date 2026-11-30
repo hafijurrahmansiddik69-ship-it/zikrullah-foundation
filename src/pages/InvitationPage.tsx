@@ -44,7 +44,6 @@ import {
   Banknote,
   Wallet,
   Award,
-  Scale,
   Printer,
   LocateFixed,
   ClipboardPaste,
@@ -167,36 +166,36 @@ interface FloatingHeartConfig {
   rot: string;
 }
 
-// 5 colors (Green, Blue, Red, Yellow, Purple) rising continuously like a live stream
+// Red, Blue, and Green hearts rising smoothly from bottom to top across mobile & desktop
 const INVITATION_FLOATING_HEARTS: FloatingHeartConfig[] = [
-  { id: 1, left: '4%', size: 22, color: '#10b981', delay: '0s', duration: '3.4s', swayX: '18px', rot: '14deg' },
-  { id: 2, left: '10%', size: 18, color: '#2563eb', delay: '0.25s', duration: '3.7s', swayX: '-16px', rot: '-12deg' },
-  { id: 3, left: '16%', size: 26, color: '#ff2d55', delay: '0.1s', duration: '3.3s', swayX: '22px', rot: '16deg' },
-  { id: 4, left: '22%', size: 19, color: '#facc15', delay: '0.45s', duration: '3.9s', swayX: '-20px', rot: '-14deg' },
-  { id: 5, left: '29%', size: 24, color: '#a855f7', delay: '0.18s', duration: '3.5s', swayX: '16px', rot: '10deg' },
-  { id: 6, left: '36%', size: 20, color: '#22c55e', delay: '0.6s', duration: '3.4s', swayX: '-18px', rot: '-15deg' },
-  { id: 7, left: '43%', size: 27, color: '#38bdf8', delay: '0.05s', duration: '3.8s', swayX: '22px', rot: '12deg' },
-  { id: 8, left: '50%', size: 18, color: '#ef4444', delay: '0.35s', duration: '3.3s', swayX: '-22px', rot: '-10deg' },
-  { id: 9, left: '57%', size: 25, color: '#f59e0b', delay: '0.2s', duration: '3.8s', swayX: '18px', rot: '15deg' },
-  { id: 10, left: '64%', size: 21, color: '#d946ef', delay: '0.52s', duration: '3.5s', swayX: '-20px', rot: '-14deg' },
-  { id: 11, left: '71%', size: 26, color: '#10b981', delay: '0.14s', duration: '3.3s', swayX: '16px', rot: '12deg' },
-  { id: 12, left: '78%', size: 20, color: '#2563eb', delay: '0.42s', duration: '3.9s', swayX: '-18px', rot: '-12deg' },
-  { id: 13, left: '85%', size: 24, color: '#ff2d55', delay: '0.28s', duration: '3.6s', swayX: '20px', rot: '14deg' },
-  { id: 14, left: '92%', size: 19, color: '#facc15', delay: '0.08s', duration: '3.7s', swayX: '-16px', rot: '-12deg' },
-  { id: 15, left: '8%', size: 20, color: '#a855f7', delay: '1.1s', duration: '4.1s', swayX: '20px', rot: '13deg' },
-  { id: 16, left: '19%', size: 23, color: '#22c55e', delay: '1.4s', duration: '3.8s', swayX: '-16px', rot: '-12deg' },
-  { id: 17, left: '32%', size: 17, color: '#38bdf8', delay: '1.7s', duration: '4.0s', swayX: '20px', rot: '10deg' },
-  { id: 18, left: '46%', size: 24, color: '#ef4444', delay: '1.25s', duration: '3.9s', swayX: '-22px', rot: '-15deg' },
-  { id: 19, left: '60%', size: 19, color: '#f59e0b', delay: '1.55s', duration: '4.2s', swayX: '18px', rot: '12deg' },
-  { id: 20, left: '74%', size: 23, color: '#d946ef', delay: '1.2s', duration: '3.7s', swayX: '-20px', rot: '-14deg' },
-  { id: 21, left: '88%', size: 21, color: '#10b981', delay: '1.65s', duration: '4.0s', swayX: '16px', rot: '11deg' },
-  { id: 22, left: '14%', size: 17, color: '#2563eb', delay: '2.1s', duration: '4.3s', swayX: '15px', rot: '10deg' },
-  { id: 23, left: '39%', size: 22, color: '#ff2d55', delay: '2.35s', duration: '3.9s', swayX: '-18px', rot: '-12deg' },
-  { id: 24, left: '54%', size: 18, color: '#facc15', delay: '2.05s', duration: '4.1s', swayX: '20px', rot: '14deg' },
-  { id: 25, left: '68%', size: 24, color: '#a855f7', delay: '2.45s', duration: '3.8s', swayX: '-16px', rot: '-10deg' },
-  { id: 26, left: '81%', size: 19, color: '#22c55e', delay: '2.2s', duration: '4.2s', swayX: '18px', rot: '13deg' },
-  { id: 27, left: '26%', size: 21, color: '#38bdf8', delay: '2.75s', duration: '3.9s', swayX: '-18px', rot: '-11deg' },
-  { id: 28, left: '90%', size: 22, color: '#ef4444', delay: '2.6s', duration: '4.0s', swayX: '-14px', rot: '-13deg' },
+  { id: 1, left: '4%', size: 22, color: '#ef4444', delay: '0s', duration: '3.4s', swayX: '16px', rot: '12deg' },
+  { id: 2, left: '10%', size: 19, color: '#2563eb', delay: '0.18s', duration: '3.7s', swayX: '-14px', rot: '-10deg' },
+  { id: 3, left: '17%', size: 25, color: '#10b981', delay: '0.06s', duration: '3.3s', swayX: '18px', rot: '14deg' },
+  { id: 4, left: '24%', size: 20, color: '#ff2d55', delay: '0.42s', duration: '3.8s', swayX: '-16px', rot: '-12deg' },
+  { id: 5, left: '31%', size: 24, color: '#3b82f6', delay: '0.14s', duration: '3.5s', swayX: '14px', rot: '10deg' },
+  { id: 6, left: '38%', size: 21, color: '#22c55e', delay: '0.55s', duration: '3.4s', swayX: '-16px', rot: '-14deg' },
+  { id: 7, left: '45%', size: 26, color: '#ef4444', delay: '0.04s', duration: '3.7s', swayX: '20px', rot: '12deg' },
+  { id: 8, left: '52%', size: 19, color: '#0ea5e9', delay: '0.32s', duration: '3.3s', swayX: '-18px', rot: '-10deg' },
+  { id: 9, left: '59%', size: 24, color: '#10b981', delay: '0.2s', duration: '3.6s', swayX: '16px', rot: '14deg' },
+  { id: 10, left: '66%', size: 21, color: '#ff2d55', delay: '0.48s', duration: '3.5s', swayX: '-18px', rot: '-12deg' },
+  { id: 11, left: '73%', size: 25, color: '#2563eb', delay: '0.12s', duration: '3.4s', swayX: '15px', rot: '11deg' },
+  { id: 12, left: '80%', size: 20, color: '#22c55e', delay: '0.38s', duration: '3.8s', swayX: '-16px', rot: '-12deg' },
+  { id: 13, left: '87%', size: 24, color: '#ef4444', delay: '0.24s', duration: '3.6s', swayX: '18px', rot: '13deg' },
+  { id: 14, left: '93%', size: 19, color: '#3b82f6', delay: '0.08s', duration: '3.7s', swayX: '-14px', rot: '-11deg' },
+  { id: 15, left: '7%', size: 20, color: '#10b981', delay: '1.05s', duration: '4.0s', swayX: '18px', rot: '12deg' },
+  { id: 16, left: '19%', size: 23, color: '#ef4444', delay: '1.35s', duration: '3.8s', swayX: '-15px', rot: '-12deg' },
+  { id: 17, left: '33%', size: 18, color: '#0ea5e9', delay: '1.65s', duration: '3.9s', swayX: '18px', rot: '10deg' },
+  { id: 18, left: '47%', size: 23, color: '#22c55e', delay: '1.2s', duration: '3.8s', swayX: '-18px', rot: '-14deg' },
+  { id: 19, left: '61%', size: 20, color: '#ff2d55', delay: '1.5s', duration: '4.1s', swayX: '16px', rot: '12deg' },
+  { id: 20, left: '75%', size: 22, color: '#2563eb', delay: '1.15s', duration: '3.7s', swayX: '-18px', rot: '-13deg' },
+  { id: 21, left: '89%', size: 21, color: '#10b981', delay: '1.6s', duration: '3.9s', swayX: '15px', rot: '11deg' },
+  { id: 22, left: '14%', size: 18, color: '#3b82f6', delay: '2.05s', duration: '4.2s', swayX: '14px', rot: '10deg' },
+  { id: 23, left: '40%', size: 22, color: '#ef4444', delay: '2.3s', duration: '3.8s', swayX: '-16px', rot: '-12deg' },
+  { id: 24, left: '55%', size: 19, color: '#22c55e', delay: '2.0s', duration: '4.0s', swayX: '18px', rot: '13deg' },
+  { id: 25, left: '69%', size: 23, color: '#0ea5e9', delay: '2.4s', duration: '3.8s', swayX: '-15px', rot: '-10deg' },
+  { id: 26, left: '83%', size: 20, color: '#ff2d55', delay: '2.15s', duration: '4.1s', swayX: '16px', rot: '12deg' },
+  { id: 27, left: '27%', size: 21, color: '#10b981', delay: '2.65s', duration: '3.9s', swayX: '-16px', rot: '-11deg' },
+  { id: 28, left: '91%', size: 22, color: '#2563eb', delay: '2.5s', duration: '4.0s', swayX: '-14px', rot: '-12deg' },
 ];
 
 const isoToDmy = (iso: string): string => {
@@ -597,31 +596,24 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
       .join(' | ');
 
     const protocolParts = [
-      `প্রতিষ্ঠানের নাম: ${form.institutionName}`,
-      `প্রধান আয়োজক: ${form.chiefOrganizerName} (${form.chiefOrganizerPhone})`,
-      form.majlisEdition.trim() ? `মাহফিলের ক্রমিক/সংস্করণ: ${form.majlisEdition}` : '',
-      form.lastMajlisDate.trim() ? `সর্বশেষ মাহফিল: ${form.lastMajlisDate}` : '',
-      form.otherSpeakers.trim() ? `অন্যান্য বক্তা: ${form.otherSpeakers}` : '',
-      form.previousYearSpeakers.trim() ? `গত বছরের বক্তা: ${form.previousYearSpeakers}` : '',
-      form.discussionTopic.trim() ? `আলোচনার বিষয়: ${form.discussionTopic}` : '',
-      `প্রত্যাশিত জনসমাগম: ${form.expectedAudience}`,
+      `জনসমাগম: ${form.expectedAudience.trim()}`,
+      form.discussionTopic.trim() ? `বিষয়: ${form.discussionTopic.trim()}` : '',
     ]
       .filter(Boolean)
-      .join(' || ');
+      .join(' | ');
 
     const majlisDetailsParts = [
-      form.majlisEdition.trim() ? `সংস্করণ: ${form.majlisEdition}` : '',
-      form.lastMajlisDate.trim() ? `গত মাহফিল: ${form.lastMajlisDate}` : '',
-      form.otherSpeakers.trim() ? `অন্যান্য বক্তা: ${form.otherSpeakers}` : '',
-      form.discussionTopic.trim() ? `বিষয়: ${form.discussionTopic}` : '',
+      form.majlisEdition.trim() ? `সংস্করণ: ${form.majlisEdition.trim()}` : '',
+      form.lastMajlisDate.trim() ? `গত মাহফিল: ${form.lastMajlisDate.trim()}` : '',
+      form.otherSpeakers.trim() ? `অন্যান্য বক্তা: ${form.otherSpeakers.trim()}` : '',
     ]
       .filter(Boolean)
       .join(' | ');
 
     const adminParts = [
       form.adminPermission ? `প্রশাসনিক অনুমতি: ${form.adminPermission}` : '',
-      form.sufficientVolunteers ? `ভলান্টিয়ার টিম: ${form.sufficientVolunteers}` : '',
-      form.volunteerCount.trim() ? `সংখ্যা: ${form.volunteerCount}` : '',
+      form.sufficientVolunteers ? `ভলান্টিয়ার: ${form.sufficientVolunteers}` : '',
+      form.volunteerCount.trim() ? `সংখ্যা: ${form.volunteerCount.trim()}` : '',
     ]
       .filter(Boolean)
       .join(' | ');
@@ -629,37 +621,35 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     const contextParts = [
       form.religiousGroupInvolvement ? `ঘরানা: ${form.religiousGroupInvolvement}` : '',
       form.audienceBackground ? `শ্রোতাকূল: ${form.audienceBackground}` : '',
-      form.politicalGuestPresent ? `রাজনৈতিক ব্যক্তিত্ব: ${form.politicalGuestPresent}` : '',
+      form.politicalGuestPresent ? `রাজনৈতিক অতিথি: ${form.politicalGuestPresent}` : '',
       form.politicalGuestDetails.trim() ? `বিবরণ: ${form.politicalGuestDetails.trim()}` : '',
     ]
       .filter(Boolean)
       .join(' | ');
 
     const travelParts = [
-      form.transportManagement ? `যাতায়াত ও প্রোটোকল: ${form.transportManagement}` : '',
+      form.transportManagement ? `যাতায়াত: ${form.transportManagement}` : '',
       form.securityManagement ? `নিরাপত্তা: ${form.securityManagement}` : '',
     ]
       .filter(Boolean)
       .join(' | ');
 
-    const hadiyaAmountSummary =
+    const hadiyaMainText =
       form.hadiyaProvided === 'না'
-        ? isEn
-          ? "No problem at all, Insha'Allah I will come to your program at my own expense."
-          : 'কোনো সমস্যা নেই, নিজ খরচেই আপনার প্রোগ্রামে আসবো ইনশাআল্লাহ।'
-        : form.hadiyaAmount.trim()
-        ? `পরিমাণ: ${form.hadiyaAmount.trim()} টাকা`
+        ? 'হাদিয়া: না'
+        : form.hadiyaProvided === 'হ্যাঁ'
+        ? form.hadiyaAmount.trim()
+          ? `হাদিয়া: হ্যাঁ (${form.hadiyaAmount.trim()} টাকা)`
+          : 'হাদিয়া: হ্যাঁ'
         : '';
 
     const hadiyaParts =
       [
-        form.hadiyaProvided ? `হাদিয়া দেওয়া হবে কি?: ${form.hadiyaProvided}` : '',
-        hadiyaAmountSummary,
-        form.crestProvided ? `স্মারক/ক্রেস্ট প্রদান করা হবে কি?: ${form.crestProvided}` : '',
-        form.transportManagement ? `যাতায়াত: ${form.transportManagement}` : '',
+        hadiyaMainText,
+        form.crestProvided === 'হ্যাঁ' ? 'ক্রেস্ট: হ্যাঁ' : '',
       ]
         .filter(Boolean)
-        .join(' | ') || 'উল্লেখ করা হয়নি';
+        .join(' | ') || 'হাদিয়া: উল্লেখ নেই';
 
     try {
       adminDataService.addInvitation({
@@ -733,7 +723,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     return (
       <div
         role="alert"
-        className="mt-1.5 inline-flex items-center gap-1.5 rounded-[6px] bg-[#dc2626] text-white px-2.5 py-1 text-[11.5px] font-semibold shadow-[0_3px_10px_rgba(220,38,38,0.28)] animate-in fade-in slide-in-from-top-1 duration-150 relative"
+        className="mt-1.5 inline-flex items-center gap-1.5 rounded-[6px] bg-[#dc2626] border border-white/70 text-white px-2.5 py-1 text-[11.5px] font-semibold shadow-[0_3px_10px_rgba(0,0,0,0.28)] animate-in fade-in slide-in-from-top-1 duration-150 relative"
       >
         <span className="absolute -top-1 left-3 w-2 h-2 bg-[#dc2626] rotate-45" aria-hidden="true" />
         <AlertCircle className="w-3.5 h-3.5 shrink-0 text-white relative z-10" aria-hidden="true" />
@@ -835,38 +825,49 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
       input: `${baseInputClass} focus:border-[#047857] focus:ring-3 focus:ring-[#047857]/15`,
     },
     9: {
-      card: 'bg-[#fee2e2] border border-[#f87171] border-t-[4px] border-t-[#b91c1c] rounded-[10px] p-3.5 sm:p-4 shadow-[0_2px_8px_rgba(185,28,28,0.12)]',
-      header: 'flex items-center gap-2 text-[15px] font-bold text-[#7f1d1d] pb-2 mb-2.5 border-b border-[#fecaca]',
-      badge: 'w-[22px] h-[22px] rounded-full bg-gradient-to-br from-[#dc2626] to-[#991b1b] text-white border border-white/50 text-[12px] font-bold inline-flex items-center justify-center shrink-0 shadow-xs',
-      titleIcon: 'w-4 h-4 shrink-0 text-[#b91c1c]',
-      fieldIcon: 'w-3.5 h-3.5 shrink-0 text-[#b91c1c]',
-      info: 'bg-white/85 border border-[#f87171] text-[#991b1b] text-[12px] px-2.5 py-2 rounded-[6px] mb-3 flex items-start gap-2',
-      infoIcon: 'w-4 h-4 shrink-0 mt-0.5 text-[#dc2626]',
-      input: `${baseInputClass} focus:border-[#dc2626] focus:ring-3 focus:ring-[#dc2626]/15`,
+      card: 'bg-[#F3E8FF] border border-[#6B21A8] border-t-[4px] border-t-[#6B21A8] rounded-[10px] p-3.5 sm:p-4 shadow-[0_2px_10px_rgba(107,33,168,0.12)] text-[#1f2937]',
+      header: 'flex items-center gap-2 text-[15.5px] sm:text-[16.5px] font-bold text-[#6B21A8] pb-2 mb-3 border-b border-[#D8B4FE]',
+      badge: 'w-[22px] h-[22px] rounded-full bg-gradient-to-br from-[#7e22ce] to-[#6B21A8] text-white text-[12px] font-bold inline-flex items-center justify-center shrink-0 shadow-xs',
+      titleIcon: 'w-4 h-4 shrink-0 text-[#6B21A8]',
+      fieldIcon: 'w-3.5 h-3.5 shrink-0 text-[#6B21A8]',
+      info: 'bg-white/85 border border-[#6B21A8]/30 text-[#6B21A8] text-[12px] px-2.5 py-2 rounded-[6px] mb-3 flex items-start gap-2',
+      infoIcon: 'w-4 h-4 shrink-0 mt-0.5 text-[#7e22ce]',
+      input: `${baseInputClass} focus:border-[#6B21A8] focus:ring-3 focus:ring-[#6B21A8]/15`,
     },
   };
+
+  const printableHadiyaSummary =
+    submittedData
+      ? submittedData.hadiyaProvided === 'না'
+        ? `হাদিয়া: না${submittedData.crestProvided === 'হ্যাঁ' ? ' | ক্রেস্ট: হ্যাঁ' : ''}`
+        : submittedData.hadiyaProvided === 'হ্যাঁ'
+        ? `${
+            submittedData.hadiyaAmount.trim()
+              ? `হাদিয়া: হ্যাঁ (${submittedData.hadiyaAmount.trim()} টাকা)`
+              : 'হাদিয়া: হ্যাঁ'
+          }${submittedData.crestProvided === 'হ্যাঁ' ? ' | ক্রেস্ট: হ্যাঁ' : ''}`
+        : ''
+      : '';
 
   const printableRows: Array<[string, string]> =
     submittedRef && submittedData
       ? [
-          ['রেজিস্ট্রেশন কোড', submittedRef],
+          ['আবেদনকারী', `${submittedData.organizerName.trim()}${submittedData.organizerRole.trim() ? ` (${submittedData.organizerRole.trim()})` : ''} • ${submittedData.phone.trim()}`],
           ['দাওয়াতের ধরন', submittedData.invitationType],
           [
-            'আবেদনকারীর নাম ও পদবি',
-            `${submittedData.organizerName.trim()}${submittedData.organizerRole.trim() ? ` (${submittedData.organizerRole.trim()})` : ''}`,
-          ],
-          ['যোগাযোগ মোবাইল নম্বর', submittedData.phone.trim()],
-          [
-            'প্রস্তাবিত তারিখ ও সময় বিন্যাস',
+            'তারিখ ও সময়',
             [
-              `${submittedData.startDate} থেকে ${submittedData.endDate}`,
+              submittedData.endDate && submittedData.endDate !== submittedData.startDate
+                ? `${submittedData.startDate} থেকে ${submittedData.endDate}`
+                : submittedData.startDate,
               submittedData.lectureTimingFormat.trim(),
             ]
               .filter(Boolean)
               .join(' | '),
           ],
+          ['প্রতিষ্ঠান', submittedData.institutionName.trim()],
           [
-            'প্রোগ্রামের স্থান ও পূর্ণ ঠিকানা',
+            'স্থান ও ঠিকানা',
             [
               submittedData.detailedAddress.trim(),
               submittedData.upazila.trim(),
@@ -876,35 +877,17 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
               .filter(Boolean)
               .join(', '),
           ],
-          ['মসজিদ / মাদরাসা / প্রতিষ্ঠান', submittedData.institutionName.trim()],
-          [
-            'প্রধান আয়োজকের তথ্য',
-            `${submittedData.chiefOrganizerName.trim()} (${submittedData.chiefOrganizerPhone.trim()})`,
-          ],
-          ['প্রত্যাশিত জনসমাগম', submittedData.expectedAudience.trim()],
+          ['প্রধান আয়োজক', `${submittedData.chiefOrganizerName.trim()} (${submittedData.chiefOrganizerPhone.trim()})`],
+          ['জনসমাগম', submittedData.expectedAudience.trim()],
           ...(submittedData.discussionTopic.trim()
-            ? [['আলোচনার বিষয়', submittedData.discussionTopic.trim()] as [string, string]]
+            ? [['বিষয়', submittedData.discussionTopic.trim()] as [string, string]]
             : []),
           ...(submittedData.transportManagement.trim()
-            ? [['যাতায়াত ও প্রোটোকল', submittedData.transportManagement.trim()] as [string, string]]
+            ? [['যাতায়াত', submittedData.transportManagement.trim()] as [string, string]]
             : []),
-          ...(submittedData.hadiyaProvided
-            ? [
-                [
-                  'হাদিয়া ও সম্মাননা',
-                  [
-                    `হাদিয়া: ${submittedData.hadiyaProvided}`,
-                    submittedData.hadiyaAmount.trim()
-                      ? `পরিমাণ: ${submittedData.hadiyaAmount.trim()} টাকা`
-                      : '',
-                    submittedData.crestProvided ? `ক্রেস্ট/স্মারক: ${submittedData.crestProvided}` : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' | '),
-                ] as [string, string],
-              ]
+          ...(printableHadiyaSummary
+            ? [['হাদিয়া', printableHadiyaSummary] as [string, string]]
             : []),
-          ['শর্তাবলি সম্মতি', submittedData.agreedToTerms ? 'হ্যাঁ, সম্মতি প্রদান করা হয়েছে' : 'অসম্মত'],
         ]
       : [];
 
@@ -1702,55 +1685,46 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                   </div>
                 </div>
 
-                {/* 9. Important Terms & Conditions */}
+                {/* 9. Special Request */}
                 <div className={sec[9].card}>
                   <div className={sec[9].header}>
                     <span className={sec[9].badge}>{isEn ? '9' : '৯'}</span>
-                    <Scale className={sec[9].titleIcon} aria-hidden="true" />
-                    <span>{isEn ? 'Important Terms & Conditions' : 'গুরুত্বপূর্ণ শর্তাবলি'}</span>
-                  </div>
-                  <div className={sec[9].info}>
-                    <Info className={sec[9].infoIcon} aria-hidden="true" />
-                    <span>
-                      {isEn ? 'Please read all terms carefully before submitting.' : 'আবেদনের পূর্বে নিচের শর্তাবলি ভালোভাবে পড়ে নিন।'}
-                    </span>
+                    <Info className={sec[9].titleIcon} aria-hidden="true" />
+                    <span>{isEn ? 'Special Request!' : 'বিশেষ অনুরোধ!'}</span>
                   </div>
 
-                  <div className="bg-white/90 border border-[#f87171] rounded-lg p-3.5 text-xs text-[#7f1d1d] space-y-2 mb-3 leading-relaxed">
-                    <p className="font-bold">
-                      {isEn ? 'Important Terms & Conditions:' : 'গুরুত্বপূর্ণ শর্তাবলি:'}
-                    </p>
-                    <ol className="list-decimal pl-4 space-y-1">
-                      <li>
-                        <strong>{isEn ? 'Accurate Info:' : 'সঠিক তথ্য:'}</strong> {isEn ? 'All information must be accurate; providing false info will result in cancellation.' : 'সব তথ্য নির্ভুল হতে হবে; মিথ্যা তথ্য প্রদান করলে আবেদনটি বাতিল বলে গণ্য হবে।'}
-                      </li>
-                      <li>
-                        <strong>{isEn ? 'Publicity:' : 'প্রচারণা:'}</strong> {isEn ? 'Name, poster, or loudspeaker publicity is prohibited prior to final confirmation.' : 'চূড়ান্ত সম্মতির আগে নাম, পোস্টার বা মাইকিং প্রচার নিষিদ্ধ।'}
-                      </li>
-                      <li>
-                        <strong>{isEn ? 'Transport & Protocol:' : 'যাতায়াত ও প্রোটোকল:'}</strong> {isEn ? 'Honorable transport and protocol are the responsibility of the organizing committee.' : 'সম্মানজনক যাতায়াত ও প্রোটোকল আয়োজক কমিটির দায়িত্ব।'}
-                      </li>
-                      <li>
-                        <strong>{isEn ? 'Permission & Security:' : 'অনুমতি ও নিরাপত্তা:'}</strong> {isEn ? 'Administrative permission and program security are the responsibility of the committee.' : 'প্রশাসনিক অনুমতি এবং মাহফিলের নিরাপত্তার দায়িত্ব আয়োজক কমিটির।'}
-                      </li>
-                      <li>
-                        <strong>{isEn ? 'Date & Schedule Changes:' : 'তারিখ, সময় ও পরিবর্তন:'}</strong> {isEn ? 'Consult with us prior to finalizing program dates. Natural disasters or unforeseen circumstances may warrant rescheduling.' : 'প্রোগ্রামের তারিখ ও সময় চূড়ান্ত করার পূর্বে আমাদের সাথে পরামর্শ করবেন। প্রাকৃতিক দুর্যোগ বা অনাকাঙ্ক্ষিত পরিস্থিতিতে তারিখ পরিবর্তিত হতে পারে।'}
-                      </li>
-                    </ol>
-                  </div>
+                  <ol className="list-none space-y-2 pl-0 mb-3.5 text-xs sm:text-[13.5px] text-[#1f2937] leading-relaxed">
+                    <li className="flex items-start gap-2">
+                      <span className="font-bold text-[#6B21A8] shrink-0">{isEn ? '1.' : '১.'}</span>
+                      <span>
+                        {isEn
+                          ? 'Please provide accurate information and please avoid any publicity before final confirmation!'
+                          : 'অনুগ্রহ করে সঠিক তথ্য দিন এবং চূড়ান্ত সম্মতির আগে কোনো প্রচারণা না করার অনুরোধ রইল!'}
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="font-bold text-[#6B21A8] shrink-0">{isEn ? '2.' : '২.'}</span>
+                      <span>
+                        {isEn
+                          ? 'Date, time, travel, security, and overall event arrangements will be finalized through mutual discussion and coordinated warmly if needed, InshaAllah.'
+                          : 'তারিখ, সময়, যাতায়াত, নিরাপত্তা ও আয়োজনের সামগ্রিক বিষয় পারস্পরিক আলোচনায় চূড়ান্ত হবে এবং প্রয়োজনে আন্তরিকতার সাথে সমন্বয় করা হবে, ইনশাআল্লাহ।'}
+                      </span>
+                    </li>
+                  </ol>
 
-                  <div data-field-name="agreedToTerms">
-                    <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm font-semibold text-[#7f1d1d]">
+                  <div data-field-name="agreedToTerms" className="pt-2.5 border-t border-[#D8B4FE]">
+                    <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm font-semibold text-[#6B21A8]">
                       <input
                         type="checkbox"
                         checked={form.agreedToTerms}
                         onChange={(e) => setForm({ ...form, agreedToTerms: e.target.checked })}
-                        className="mt-0.5 w-4 h-4 rounded text-[#dc2626] focus:ring-[#dc2626]"
+                        className="mt-0.5 w-4 h-4 rounded accent-[#6B21A8] text-[#6B21A8] focus:ring-[#6B21A8] cursor-pointer"
                       />
                       <span>
                         {isEn
-                          ? 'I have read and unconditionally agree to all the above terms and conditions.'
-                          : 'আমি উপরোক্ত সমস্ত শর্তাবলি পড়েছি এবং শর্তাবলিতে নিঃশর্তভাবে সম্মত আছি।'} {requiredStar}
+                          ? 'I have read the points above and agree.'
+                          : 'আমি উপরের বিষয়গুলো পড়েছি এবং একমত আছি।'}{' '}
+                        {requiredStar}
                       </span>
                     </label>
                     {renderFieldError('agreedToTerms')}
@@ -1792,7 +1766,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
         <FloatingHearts />
 
         <div
-          className="relative z-[61] my-auto w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border border-[#6ee7b7] p-6 sm:p-10 text-center space-y-6 shadow-[0_24px_60px_-12px_rgba(6,78,59,0.55)] animate-celebration-pop"
+          className="relative z-[61] my-auto w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border-2 border-[#10b981] ring-4 ring-[#34d399]/40 p-6 sm:p-10 text-center space-y-6 shadow-[0_0_26px_rgba(16,185,129,0.78),0_0_56px_rgba(52,211,153,0.48),0_22px_50px_-12px_rgba(6,78,59,0.5)] animate-celebration-pop"
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -1940,20 +1914,20 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
 
     {submittedRef && submittedData && (
       <div className="hidden print:block bg-white text-slate-900 font-bornomala w-full">
-        <div className="w-full border border-slate-300 rounded-lg overflow-hidden">
-          <div className="bg-[#064E3B] text-white px-5 py-4 border-b-[3px] border-[#D4AF37] text-center">
-            <h1 className="text-[20px] font-bold leading-snug text-white">
+        <div className="w-full border border-slate-300 rounded-lg overflow-hidden break-inside-avoid">
+          <div className="bg-[#064E3B] text-white px-4 py-2.5 border-b-[3px] border-[#D4AF37] text-center">
+            <h1 className="text-[18px] font-bold leading-snug text-white">
               {getDynamicInvitationHeaderTitle(submittedData.invitationType)}
             </h1>
-            <p className="text-[12.5px] text-slate-200 mt-1">
-              জিকরুল্লাহ ফাউন্ডেশন • রেজিস্ট্রেশন কোড:{' '}
+            <p className="text-[11.5px] text-slate-200 mt-0.5">
+              জিকরুল্লাহ ফাউন্ডেশন • কোড:{' '}
               <strong className="text-[#fde68a] font-bold">{submittedRef}</strong>
             </p>
           </div>
 
-          <div className="p-4 space-y-3 bg-white">
-            <p className="px-3.5 py-2.5 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[13px] leading-relaxed text-slate-800">
-              আমি <strong>{submittedData.organizerName.trim()}</strong>,{' '}
+          <div className="p-3 space-y-2.5 bg-white">
+            <p className="px-3 py-2 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[12px] leading-relaxed text-slate-800">
+              আমি <strong>{submittedData.organizerName.trim()}</strong> ({submittedData.phone.trim()}),{' '}
               {[
                 submittedData.detailedAddress.trim(),
                 submittedData.upazila.trim(),
@@ -1961,26 +1935,25 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
               ]
                 .filter(Boolean)
                 .join(', ')}{' '}
-              থেকে, মোবাইল <strong>{submittedData.phone.trim()}</strong>,{' '}
-              <strong>{submittedData.invitationType}</strong>-এর জন্য আবেদন করছি। অনুগ্রহ করে আমাদের
-              দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
+              থেকে <strong>{submittedData.invitationType}</strong>-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও
+              সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
             </p>
 
             <div>
-              <div className="text-[13px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1.5">
-                দাওয়াত আবেদনের বিস্তারিত বিবরণ
+              <div className="text-[12px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1">
+                আবেদনের সারসংক্ষেপ
               </div>
-              <table className="w-full border-collapse border border-slate-300 text-[12.5px] leading-snug">
+              <table className="w-full border-collapse border border-slate-300 text-[11.5px] leading-snug">
                 <tbody>
                   {printableRows.map(([label, value], idx) => (
                     <tr
                       key={label}
                       className={`break-inside-avoid ${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
                     >
-                      <td className="p-2 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[35%] align-top">
+                      <td className="px-2.5 py-1.5 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[28%] align-top">
                         {label}
                       </td>
-                      <td className="p-2 border border-slate-300 text-slate-900 align-top">
+                      <td className="px-2.5 py-1.5 border border-slate-300 text-slate-900 align-top">
                         {value}
                       </td>
                     </tr>
@@ -1989,7 +1962,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
               </table>
             </div>
 
-            <div className="mt-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded text-[11.5px] text-slate-700 text-center break-inside-avoid">
+            <div className="pt-0.5 px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded text-[10.5px] text-slate-700 text-center break-inside-avoid">
               ইমেইল: <strong>{RECIPIENT_EMAIL}</strong> &nbsp;|&nbsp; ওয়েবসাইট:{' '}
               <strong>www.zikrullahfoundation.com</strong>
             </div>
