@@ -400,6 +400,126 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  useEffect(() => {
+    const pageTitle =
+      'দাওয়াতের জন্য আবেদন ফরম | হাফিজুর রহমান সিদ্দিক (বগুড়া) - জিকরুল্লাহ ফাউন্ডেশন';
+    const pageDesc =
+      "জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হাফিজুর রহমান সিদ্দিক (বগুড়া)-কে ওয়াজ মাহফিল, তাফসীর মাহফিল, ইসলাহী বয়ান ও জুমু'আর খুতবার দাওয়াত দেওয়ার সরাসরি আবেদন ফরম।";
+    const pageUrl = 'https://www.zikrullahfoundation.com/invitation';
+    const pageImage = CHAIRMAN_PORTRAIT;
+
+    const prevTitle = document.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    const ogImgEl = document.querySelector('meta[property="og:image"]');
+    const ogImgSecEl = document.querySelector('meta[property="og:image:secure_url"]');
+    const twTitleEl = document.querySelector('meta[name="twitter:title"]');
+    const twDescEl = document.querySelector('meta[name="twitter:description"]');
+    const twImgEl = document.querySelector('meta[name="twitter:image"]');
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+
+    const prevDesc = descEl?.getAttribute('content') || '';
+    const prevOgTitle = ogTitleEl?.getAttribute('content') || '';
+    const prevOgDesc = ogDescEl?.getAttribute('content') || '';
+    const prevOgUrl = ogUrlEl?.getAttribute('content') || '';
+    const prevOgImg = ogImgEl?.getAttribute('content') || '';
+    const prevOgImgSec = ogImgSecEl?.getAttribute('content') || '';
+    const prevTwTitle = twTitleEl?.getAttribute('content') || '';
+    const prevTwDesc = twDescEl?.getAttribute('content') || '';
+    const prevTwImg = twImgEl?.getAttribute('content') || '';
+    const prevCanonical = canonicalEl?.getAttribute('href') || '';
+
+    document.title = pageTitle;
+    if (descEl) descEl.setAttribute('content', pageDesc);
+    if (ogTitleEl) ogTitleEl.setAttribute('content', pageTitle);
+    if (ogDescEl) ogDescEl.setAttribute('content', pageDesc);
+    if (ogUrlEl) ogUrlEl.setAttribute('content', pageUrl);
+    if (ogImgEl) ogImgEl.setAttribute('content', pageImage);
+    if (ogImgSecEl) ogImgSecEl.setAttribute('content', pageImage);
+    if (twTitleEl) twTitleEl.setAttribute('content', pageTitle);
+    if (twDescEl) twDescEl.setAttribute('content', pageDesc);
+    if (twImgEl) twImgEl.setAttribute('content', pageImage);
+    if (canonicalEl) canonicalEl.setAttribute('href', pageUrl);
+
+    const invitationSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': pageUrl,
+          url: pageUrl,
+          name: pageTitle,
+          description: pageDesc,
+          inLanguage: 'bn',
+          isPartOf: {
+            '@type': 'WebSite',
+            name: 'Zikrullah Foundation',
+            url: 'https://zikrullahfoundation.com/',
+          },
+          about: {
+            '@id': `${pageUrl}#person`,
+          },
+          potentialAction: {
+            '@type': 'ContactAction',
+            name: 'দাওয়াতের জন্য আবেদন',
+            target: pageUrl,
+          },
+        },
+        {
+          '@type': 'Person',
+          '@id': `${pageUrl}#person`,
+          name: 'হাফিজুর রহমান সিদ্দিক',
+          alternateName: [
+            'হাফিজুর রহমান সিদ্দিক (বগুড়া)',
+            'Hafizur Rahman Siddik (Bogura)',
+          ],
+          jobTitle: 'প্রতিষ্ঠাতা ও চেয়ারম্যান, জিকরুল্লাহ ফাউন্ডেশন',
+          affiliation: {
+            '@type': 'Organization',
+            name: 'জিকরুল্লাহ ফাউন্ডেশন',
+          },
+          homeLocation: {
+            '@type': 'Place',
+            name: 'বগুড়া',
+          },
+          image: CHAIRMAN_PORTRAIT,
+          url: pageUrl,
+          potentialAction: {
+            '@type': 'ContactAction',
+            name: 'দাওয়াতের জন্য আবেদন ফরম',
+            target: pageUrl,
+          },
+        },
+      ],
+    };
+
+    const existingJsonLd = document.getElementById('invitation-page-jsonld');
+    if (existingJsonLd) existingJsonLd.remove();
+
+    const scriptEl = document.createElement('script');
+    scriptEl.id = 'invitation-page-jsonld';
+    scriptEl.type = 'application/ld+json';
+    scriptEl.text = JSON.stringify(invitationSchema);
+    document.head.appendChild(scriptEl);
+
+    return () => {
+      document.title = prevTitle;
+      if (descEl) descEl.setAttribute('content', prevDesc);
+      if (ogTitleEl) ogTitleEl.setAttribute('content', prevOgTitle);
+      if (ogDescEl) ogDescEl.setAttribute('content', prevOgDesc);
+      if (ogUrlEl) ogUrlEl.setAttribute('content', prevOgUrl);
+      if (ogImgEl) ogImgEl.setAttribute('content', prevOgImg);
+      if (ogImgSecEl) ogImgSecEl.setAttribute('content', prevOgImgSec);
+      if (twTitleEl) twTitleEl.setAttribute('content', prevTwTitle);
+      if (twDescEl) twDescEl.setAttribute('content', prevTwDesc);
+      if (twImgEl) twImgEl.setAttribute('content', prevTwImg);
+      if (canonicalEl) canonicalEl.setAttribute('href', prevCanonical);
+      document.getElementById('invitation-page-jsonld')?.remove();
+    };
+  }, [isEn]);
+
   const invitationOptions = [
     { value: "জুমু'আর খুতবা", labelBn: "জুমু'আর খুতবা", labelEn: "Jumu'ah Khutbah" },
     { value: 'ওয়াজ মাহফিল', labelBn: 'ওয়াজ মাহফিল', labelEn: 'Waz Mahfil' },

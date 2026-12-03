@@ -22,31 +22,39 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 
 function MainApp() {
   const { isEn } = useLanguage();
-  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'founder' | 'invitation'>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const hash = window.location.hash;
-        const path = window.location.pathname.toLowerCase();
-        if (
-          hash === '#founder-profile' ||
-          path === '/founder' ||
-          path === '/founder/' ||
-          path === '/founder-profile'
-        ) {
-          return 'founder';
-        }
-        if (hash === '#about-page' || path === '/about' || path === '/about/' || path === '/about-page') {
-          return 'about';
-        }
-        if (hash === '#invitation-page' || path === '/invitation' || path === '/invitation/') {
-          return 'invitation';
-        }
-      } catch {
-        // fallback to home
+  const resolvePageFromLocation = (): 'home' | 'about' | 'founder' | 'invitation' => {
+    if (typeof window === 'undefined') return 'home';
+    try {
+      const hash = window.location.hash.toLowerCase();
+      const path = window.location.pathname.toLowerCase();
+
+      if (hash === '#invitation' || hash === '#invitation-page') {
+        return 'invitation';
       }
+      if (hash === '#founder-profile') {
+        return 'founder';
+      }
+      if (hash === '#about-page') {
+        return 'about';
+      }
+      if (path === '/invitation' || path === '/invitation/') {
+        return 'invitation';
+      }
+      if (path === '/founder' || path === '/founder/' || path === '/founder-profile') {
+        return 'founder';
+      }
+      if (path === '/about' || path === '/about/' || path === '/about-page') {
+        return 'about';
+      }
+    } catch {
+      // fallback to home
     }
     return 'home';
-  });
+  };
+
+  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'founder' | 'invitation'>(() =>
+    resolvePageFromLocation()
+  );
 
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [donationCategory, setDonationCategory] = useState<string>('general-sadaqah');
@@ -59,57 +67,37 @@ function MainApp() {
   const [isContextModalOpen, setIsContextModalOpen] = useState(false);
 
   useEffect(() => {
-    const handleHash = () => {
+    const handleRouteChange = () => {
       try {
+        const nextPage = resolvePageFromLocation();
+        setCurrentPage(nextPage);
+
         const hash = window.location.hash;
-        const path = window.location.pathname.toLowerCase();
-        if (
-          hash === '#founder-profile' ||
-          path === '/founder' ||
-          path === '/founder/' ||
-          path === '/founder-profile'
-        ) {
-          setCurrentPage('founder');
+        if (nextPage === 'founder' || nextPage === 'about' || nextPage === 'invitation') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (
-          hash === '#about-page' ||
-          path === '/about' ||
-          path === '/about/' ||
-          path === '/about-page'
-        ) {
-          setCurrentPage('about');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (
-          hash === '#invitation-page' ||
-          path === '/invitation' ||
-          path === '/invitation/'
-        ) {
-          setCurrentPage('invitation');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          setCurrentPage('home');
-          if (hash && hash !== '#' && hash !== '#home') {
-            const cleanHash = hash.replace('#', '');
-            setTimeout(() => {
-              const el = document.getElementById(cleanHash);
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-          }
+        } else if (hash && hash !== '#' && hash !== '#home') {
+          const cleanHash = hash.replace('#', '');
+          setTimeout(() => {
+            const el = document.getElementById(cleanHash);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
         }
       } catch (err) {
-        console.warn('Navigation hash handler error:', err);
+        console.warn('Navigation route handler error:', err);
       }
     };
 
-    window.addEventListener('hashchange', handleHash);
-    
-    // Check initial hash on page load
+    window.addEventListener('hashchange', handleRouteChange);
+    window.addEventListener('popstate', handleRouteChange);
+
+    // Check initial section anchor hash on home page load
     try {
       if (
         window.location.hash &&
         window.location.hash !== '#' &&
         window.location.hash !== '#about-page' &&
         window.location.hash !== '#founder-profile' &&
+        window.location.hash !== '#invitation' &&
         window.location.hash !== '#invitation-page'
       ) {
         const cleanHash = window.location.hash.replace('#', '');
@@ -122,29 +110,43 @@ function MainApp() {
       // ignore
     }
 
-    return () => window.removeEventListener('hashchange', handleHash);
+    return () => {
+      window.removeEventListener('hashchange', handleRouteChange);
+      window.removeEventListener('popstate', handleRouteChange);
+    };
   }, []);
+
+  const updateUrlSafely = (targetPathOrHash: string, fallbackHash: string) => {
+    try {
+      if (window.location.pathname + window.location.hash !== targetPathOrHash) {
+        window.history.pushState({}, '', targetPathOrHash);
+      }
+    } catch {
+      window.location.hash = fallbackHash;
+    }
+  };
 
   const navigateTo = (page: 'home' | 'about' | 'founder' | 'invitation', targetHash?: string) => {
     setCurrentPage(page);
     if (page === 'founder') {
-      window.location.hash = 'founder-profile';
+      updateUrlSafely('/#founder-profile', 'founder-profile');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (page === 'about') {
-      window.location.hash = 'about-page';
+      updateUrlSafely('/#about-page', 'about-page');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (page === 'invitation') {
-      window.location.hash = 'invitation-page';
+      updateUrlSafely('/invitation', 'invitation');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       if (targetHash) {
-        window.location.hash = targetHash;
+        const cleanHash = targetHash.startsWith('#') ? targetHash : `#${targetHash}`;
+        updateUrlSafely(`/${cleanHash}`, cleanHash.replace('#', ''));
         setTimeout(() => {
-          const el = document.getElementById(targetHash.replace('#', ''));
+          const el = document.getElementById(cleanHash.replace('#', ''));
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
       } else {
-        window.location.hash = '';
+        updateUrlSafely('/', '');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }

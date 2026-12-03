@@ -35,10 +35,24 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
-      document.title =
-        lang === 'en'
-          ? 'Zikrullah Foundation | In the Light of Qur’an & Sunnah'
-          : 'Zikrullah Foundation | জিকরুল্লাহ ফাউন্ডেশন';
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      const isDedicatedSubpage =
+        path === '/invitation' ||
+        path === '/invitation/' ||
+        hash === '#invitation' ||
+        hash === '#invitation-page' ||
+        path === '/founder' ||
+        path === '/founder/' ||
+        path === '/founder-profile' ||
+        hash === '#founder-profile';
+
+      if (!isDedicatedSubpage) {
+        document.title =
+          lang === 'en'
+            ? 'Zikrullah Foundation | In the Light of Qur’an & Sunnah'
+            : 'Zikrullah Foundation | জিকরুল্লাহ ফাউন্ডেশন';
+      }
       if (lang === 'en') {
         document.body.classList.add('lang-en');
         document.body.classList.remove('lang-bn');

@@ -83,6 +83,85 @@
       }
     }
     </script>
+    <!-- Invitation Page WebPage, ContactAction & Person Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.zikrullahfoundation.com/invitation",
+          "url": "https://www.zikrullahfoundation.com/invitation",
+          "name": "দাওয়াতের জন্য আবেদন ফরম | হাফিজুর রহমান সিদ্দিক (বগুড়া) - জিকরুল্লাহ ফাউন্ডেশন",
+          "description": "জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হাফিজুর রহমান সিদ্দিক (বগুড়া)-কে ওয়াজ মাহফিল, তাফসীর মাহফিল, ইসলাহী বয়ান ও জুমু'আর খুতবার দাওয়াত দেওয়ার সরাসরি আবেদন ফরম।",
+          "inLanguage": "bn",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Zikrullah Foundation",
+            "url": "https://zikrullahfoundation.com/"
+          },
+          "about": {
+            "@id": "https://www.zikrullahfoundation.com/invitation#person"
+          },
+          "potentialAction": {
+            "@type": "ContactAction",
+            "name": "দাওয়াতের জন্য আবেদন",
+            "target": "https://www.zikrullahfoundation.com/invitation"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.zikrullahfoundation.com/invitation#person",
+          "name": "হাফিজুর রহমান সিদ্দিক",
+          "alternateName": ["হাফিজুর রহমান সিদ্দিক (বগুড়া)", "Hafizur Rahman Siddik (Bogura)"],
+          "jobTitle": "প্রতিষ্ঠাতা ও চেয়ারম্যান, জিকরুল্লাহ ফাউন্ডেশন",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "জিকরুল্লাহ ফাউন্ডেশন"
+          },
+          "homeLocation": {
+            "@type": "Place",
+            "name": "বগুড়া"
+          },
+          "image": "https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg",
+          "url": "https://www.zikrullahfoundation.com/invitation",
+          "potentialAction": {
+            "@type": "ContactAction",
+            "name": "দাওয়াতের জন্য আবেদন ফরম",
+            "target": "https://www.zikrullahfoundation.com/invitation"
+          }
+        }
+      ]
+    }
+    </script>
+    <script>
+      // Sync /invitation SEO tags immediately before app mount
+      try {
+        var p = window.location.pathname.toLowerCase();
+        var h = window.location.hash.toLowerCase();
+        if (p === '/invitation' || p === '/invitation/' || h === '#invitation' || h === '#invitation-page') {
+          var invTitle = 'দাওয়াতের জন্য আবেদন ফরম | হাফিজুর রহমান সিদ্দিক (বগুড়া) - জিকরুল্লাহ ফাউন্ডেশন';
+          var invDesc = "জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হাফিজুর রহমান সিদ্দিক (বগুড়া)-কে ওয়াজ মাহফিল, তাফসীর মাহফিল, ইসলাহী বয়ান ও জুমু'আর খুতবার দাওয়াত দেওয়ার সরাসরি আবেদন ফরম।";
+          var invUrl = 'https://www.zikrullahfoundation.com/invitation';
+          var invImg = 'https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg';
+          document.title = invTitle;
+          var setMeta = function(sel, val) {
+            var el = document.querySelector(sel);
+            if (el) el.setAttribute(sel.indexOf('canonical') > -1 ? 'href' : 'content', val);
+          };
+          setMeta('meta[name="description"]', invDesc);
+          setMeta('meta[property="og:title"]', invTitle);
+          setMeta('meta[property="og:description"]', invDesc);
+          setMeta('meta[property="og:url"]', invUrl);
+          setMeta('meta[property="og:image"]', invImg);
+          setMeta('meta[property="og:image:secure_url"]', invImg);
+          setMeta('meta[name="twitter:title"]', invTitle);
+          setMeta('meta[name="twitter:description"]', invDesc);
+          setMeta('meta[name="twitter:image"]', invImg);
+          setMeta('link[rel="canonical"]', invUrl);
+        }
+      } catch (e) {}
+    </script>
     <script>
       // 1. Immediately clean up any stale PWA Service Workers
       try {
