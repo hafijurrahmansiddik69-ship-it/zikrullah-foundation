@@ -9,7 +9,11 @@
         try {
           var path = (window.location.pathname || '/').toLowerCase();
           var target = '/';
-          if (path.indexOf('about') > -1) {
+          if (path.indexOf('invitation') > -1) {
+            target = '/#invitation';
+          } else if (path.indexOf('founder') > -1) {
+            target = '/#founder-profile';
+          } else if (path.indexOf('about') > -1) {
             target = '/#about-page';
           } else if (path.indexOf('projects') > -1) {
             target = '/#projects';

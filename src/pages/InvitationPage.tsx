@@ -49,6 +49,7 @@ import {
   ClipboardPaste,
   ExternalLink,
   X,
+  Share2,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { adminDataService } from '../services/adminDataService';
@@ -377,6 +378,8 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
   const [copiedRef, setCopiedRef] = useState(false);
   const [locatingMap, setLocatingMap] = useState(false);
   const [mapHelperMsg, setMapHelperMsg] = useState<string | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [showShareFallback, setShowShareFallback] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const mapInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -852,6 +855,53 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const INVITATION_SHARE_URL = 'https://www.zikrullahfoundation.com/invitation';
+  const INVITATION_SHARE_TITLE =
+    'দাওয়াতের জন্য আবেদন ফরম | হাফিজুর রহমান সিদ্দিক (বগুড়া) - জিকরুল্লাহ ফাউন্ডেশন';
+  const INVITATION_SHARE_TEXT =
+    'হাফিজুর রহমান সিদ্দিক (বগুড়া) — জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যানকে দাওয়াতের জন্য আবেদন ফর্ম।';
+  const INVITATION_SHARE_COPY_TEXT = `${INVITATION_SHARE_TEXT}\n${INVITATION_SHARE_URL}`;
+
+  const copyShareUrlToClipboard = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(INVITATION_SHARE_COPY_TEXT);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = INVITATION_SHARE_COPY_TEXT;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    } catch {
+      // ignore copy restrictions
+    }
+    setShareCopied(true);
+    setShowShareFallback(true);
+    setTimeout(() => setShareCopied(false), 3000);
+  };
+
+  const handleShareApplicationForm = async () => {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: INVITATION_SHARE_TITLE,
+          text: INVITATION_SHARE_TEXT,
+          url: INVITATION_SHARE_URL,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    await copyShareUrlToClipboard();
   };
 
   const handleCopyRef = () => {
@@ -1941,6 +1991,69 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                         : 'দাওয়াতের আবেদন জমা দিন'}
                     </span>
                   </button>
+                </div>
+
+                {/* Small Right-Aligned Share Application Form Button Below Submit */}
+                <div className="mt-3 flex flex-col items-end gap-2">
+                  <button
+                    type="button"
+                    onClick={handleShareApplicationForm}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-[#047857] border border-emerald-200/90 text-xs font-semibold shadow-2xs transition-all cursor-pointer active:scale-95"
+                  >
+                    <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEn ? 'Share Application Form' : 'আবেদন ফর্ম শেয়ার করুন'}</span>
+                  </button>
+
+                  {(shareCopied || showShareFallback) && (
+                    <div
+                      aria-live="polite"
+                      className="flex flex-wrap items-center justify-end gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-2 shadow-sm text-[11.5px]"
+                    >
+                      {shareCopied && (
+                        <span className="inline-flex items-center gap-1 text-[#047857] font-bold">
+                          <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isEn ? 'Link copied' : 'লিংক কপি হয়েছে'}</span>
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={copyShareUrlToClipboard}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-[#064E3B] border border-emerald-200 font-semibold transition-colors cursor-pointer"
+                      >
+                        <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>{isEn ? 'Copy Link' : 'লিংক কপি'}</span>
+                      </button>
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(`${INVITATION_SHARE_TEXT}\n${INVITATION_SHARE_URL}`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold transition-colors"
+                      >
+                        <span>WhatsApp</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(INVITATION_SHARE_URL)}&quote=${encodeURIComponent(INVITATION_SHARE_TEXT)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#1877f2] hover:bg-[#166fe5] text-white font-semibold transition-colors"
+                      >
+                        <span>Facebook</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowShareFallback(false);
+                          setShareCopied(false);
+                        }}
+                        aria-label={isEn ? 'Close' : 'বন্ধ করুন'}
+                        className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </form>
           </div>

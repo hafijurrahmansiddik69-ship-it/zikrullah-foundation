@@ -26,7 +26,8 @@ function MainApp() {
     if (typeof window === 'undefined') return 'home';
     try {
       const hash = window.location.hash.toLowerCase();
-      const path = window.location.pathname.toLowerCase();
+      const rawPath = window.location.pathname.toLowerCase();
+      const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
 
       if (hash === '#invitation' || hash === '#invitation-page') {
         return 'invitation';
@@ -37,13 +38,13 @@ function MainApp() {
       if (hash === '#about-page') {
         return 'about';
       }
-      if (path === '/invitation' || path === '/invitation/') {
+      if (path === '/invitation') {
         return 'invitation';
       }
-      if (path === '/founder' || path === '/founder/' || path === '/founder-profile') {
+      if (path === '/founder' || path === '/founder-profile') {
         return 'founder';
       }
-      if (path === '/about' || path === '/about/' || path === '/about-page') {
+      if (path === '/about' || path === '/about-page') {
         return 'about';
       }
     } catch {
