@@ -26,10 +26,16 @@ function MainApp() {
     if (typeof window === 'undefined') return 'home';
     try {
       const hash = window.location.hash.toLowerCase();
+      const searchParams = new URLSearchParams(window.location.search);
+      const pageParam = (searchParams.get('page') || '').toLowerCase();
       const rawPath = window.location.pathname.toLowerCase();
       const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
 
-      if (hash === '#invitation' || hash === '#invitation-page') {
+      if (
+        hash === '#invitation' ||
+        hash === '#invitation-page' ||
+        hash === '#/invitation'
+      ) {
         return 'invitation';
       }
       if (hash === '#founder-profile') {
@@ -38,13 +44,23 @@ function MainApp() {
       if (hash === '#about-page') {
         return 'about';
       }
-      if (path === '/invitation') {
+      if (pageParam === 'invitation' || path === '/invitation' || path.endsWith('/invitation')) {
         return 'invitation';
       }
-      if (path === '/founder' || path === '/founder-profile') {
+      if (
+        pageParam === 'founder' ||
+        pageParam === 'founder-profile' ||
+        path === '/founder' ||
+        path === '/founder-profile'
+      ) {
         return 'founder';
       }
-      if (path === '/about' || path === '/about-page') {
+      if (
+        pageParam === 'about' ||
+        pageParam === 'about-page' ||
+        path === '/about' ||
+        path === '/about-page'
+      ) {
         return 'about';
       }
     } catch {
@@ -117,10 +133,12 @@ function MainApp() {
     };
   }, []);
 
-  const updateUrlSafely = (targetPathOrHash: string, fallbackHash: string) => {
+  const updateUrlSafely = (targetUrl: string, fallbackHash: string) => {
     try {
-      if (window.location.pathname + window.location.hash !== targetPathOrHash) {
-        window.history.pushState({}, '', targetPathOrHash);
+      const currentFullUrl =
+        window.location.pathname + window.location.search + window.location.hash;
+      if (currentFullUrl !== targetUrl) {
+        window.history.pushState({}, '', targetUrl);
       }
     } catch {
       window.location.hash = fallbackHash;
@@ -136,7 +154,7 @@ function MainApp() {
       updateUrlSafely('/#about-page', 'about-page');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (page === 'invitation') {
-      updateUrlSafely('/invitation', 'invitation');
+      updateUrlSafely('/?page=invitation', 'invitation');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       if (targetHash) {

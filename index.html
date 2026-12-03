@@ -135,11 +135,18 @@
     }
     </script>
     <script>
-      // Sync /invitation SEO tags immediately before app mount
+      // Sync /invitation or ?page=invitation SEO tags immediately before app mount
       try {
         var p = window.location.pathname.toLowerCase();
+        var s = window.location.search.toLowerCase();
         var h = window.location.hash.toLowerCase();
-        if (p === '/invitation' || p === '/invitation/' || h === '#invitation' || h === '#invitation-page') {
+        if (
+          s.indexOf('page=invitation') > -1 ||
+          p === '/invitation' ||
+          p === '/invitation/' ||
+          h === '#invitation' ||
+          h === '#invitation-page'
+        ) {
           var invTitle = 'দাওয়াতের জন্য আবেদন ফরম | হাফিজুর রহমান সিদ্দিক (বগুড়া) - জিকরুল্লাহ ফাউন্ডেশন';
           var invDesc = "জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হাফিজুর রহমান সিদ্দিক (বগুড়া)-কে ওয়াজ মাহফিল, তাফসীর মাহফিল, ইসলাহী বয়ান ও জুমু'আর খুতবার দাওয়াত দেওয়ার সরাসরি আবেদন ফরম।";
           var invUrl = 'https://www.zikrullahfoundation.com/invitation';

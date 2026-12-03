@@ -37,7 +37,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.documentElement.lang = lang;
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
+      const searchParams = new URLSearchParams(window.location.search);
+      const pageParam = (searchParams.get('page') || '').toLowerCase();
       const isDedicatedSubpage =
+        pageParam === 'invitation' ||
+        pageParam === 'founder' ||
+        pageParam === 'founder-profile' ||
         path === '/invitation' ||
         path === '/invitation/' ||
         hash === '#invitation' ||

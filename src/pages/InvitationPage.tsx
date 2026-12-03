@@ -857,7 +857,11 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     }
   };
 
-  const INVITATION_SHARE_URL = 'https://www.zikrullahfoundation.com/invitation';
+  const shareOrigin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : 'https://www.zikrullahfoundation.com';
+  const INVITATION_SHARE_URL = `${shareOrigin}/?page=invitation`;
   const INVITATION_SHARE_TITLE =
     'দাওয়াতের জন্য আবেদন ফরম | হাফিজুর রহমান সিদ্দিক (বগুড়া) - জিকরুল্লাহ ফাউন্ডেশন';
   const INVITATION_SHARE_TEXT =
