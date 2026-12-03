@@ -1120,7 +1120,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
             <p className="text-[13px] sm:text-sm text-white/95 max-w-xl mx-auto leading-relaxed">
               {isEn
                 ? 'Please complete the form below accurately for Mahfil, Jumu’ah Khutbah, and special lecture invitations.'
-                : 'অনুগ্রহ করে মাহফিল, জুমার খুতবা ও বিশেষ আলোচনার দাওয়াতের জন্য নিচের ফর্মটি নির্ভুলভাবে পূরণ করুন।'}
+                : "অনুগ্রহ করে মাহফিল, জুমু'আর খুতবা ও বিশেষ আলোচনার দাওয়াতের জন্য নিচের ফর্মটি নির্ভুলভাবে পূরণ করুন।"}
             </p>
 
             {/* Founder Badge with Exact Image & Stacked Two-Line Text Block */}
@@ -2171,18 +2171,18 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     {submittedRef && submittedData && (
       <div className="hidden print:block bg-white text-slate-900 font-bornomala w-full">
         <div className="w-full border border-slate-300 rounded-lg overflow-hidden break-inside-avoid">
-          <div className="bg-[#064E3B] text-white px-4 py-2 border-b-[3px] border-[#D4AF37] text-center">
-            <h1 className="text-[17px] font-bold leading-snug text-white">
+          <div className="bg-[#064E3B] text-white px-3.5 py-1.5 border-b-[2.5px] border-[#D4AF37] text-center">
+            <h1 className="text-[16px] font-bold leading-snug text-white">
               {getDynamicInvitationHeaderTitle(submittedData.invitationType)}
             </h1>
-            <p className="text-[11px] text-slate-200 mt-0.5">
+            <p className="text-[10.5px] text-slate-200 mt-0.5">
               জিকরুল্লাহ ফাউন্ডেশন • কোড:{' '}
               <strong className="text-[#fde68a] font-bold">{submittedRef}</strong>
             </p>
           </div>
 
-          <div className="p-2.5 space-y-2 bg-white">
-            <p className="px-2.5 py-1.5 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[11.5px] leading-snug text-slate-800">
+          <div className="p-2 space-y-1.5 bg-white">
+            <p className="px-2.5 py-1.5 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[11px] leading-snug text-slate-800">
               আমি <strong>{submittedData.organizerName.trim()}</strong> ({submittedData.phone.trim()}),{' '}
               {[
                 submittedData.detailedAddress.trim(),
@@ -2191,26 +2191,26 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
               ]
                 .filter(Boolean)
                 .join(', ')}{' '}
-              থেকে <strong>{submittedData.invitationType}</strong>
-              {submittedData.speakerRole ? ` (${submittedData.speakerRole})` : ''}-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও
-              সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
+              থেকে নিবেদন করছি। <strong>{submittedData.invitationType}</strong>
+              {submittedData.speakerRole?.trim() ? ` (${submittedData.speakerRole.trim()})` : ''} হিসেবে আপনার
+              উপস্থিতি আন্তরিকভাবে প্রত্যাশা করি; অনুগ্রহ করে দাওয়াত গ্রহণ করার জন্য বিনীত অনুরোধ করছি।
             </p>
 
             <div>
-              <div className="text-[11.5px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1">
+              <div className="text-[11px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1">
                 আবেদনের সারসংক্ষেপ
               </div>
-              <table className="w-full border-collapse border border-slate-300 text-[10.5px] leading-tight">
+              <table className="w-full border-collapse border border-slate-300 text-[10px] leading-tight">
                 <tbody>
                   {printableRows.map(([label, value], idx) => (
                     <tr
                       key={label}
                       className={`break-inside-avoid ${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
                     >
-                      <td className="px-2 py-1 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[34%] align-top">
+                      <td className="px-2 py-0.5 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[34%] align-top">
                         {label}
                       </td>
-                      <td className="px-2 py-1 border border-slate-300 text-slate-900 align-top">
+                      <td className="px-2 py-0.5 border border-slate-300 text-slate-900 align-top">
                         {value}
                       </td>
                     </tr>
@@ -2219,7 +2219,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
               </table>
             </div>
 
-            <div className="pt-0.5 px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded text-[10.5px] text-slate-700 text-center break-inside-avoid">
+            <div className="pt-0.5 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-[10px] text-slate-700 text-center break-inside-avoid">
               ইমেইল: <strong>{RECIPIENT_EMAIL}</strong> &nbsp;|&nbsp; ওয়েবসাইট:{' '}
               <strong>www.zikrullahfoundation.com</strong>
             </div>

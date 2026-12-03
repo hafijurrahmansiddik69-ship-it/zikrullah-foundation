@@ -63,7 +63,7 @@ const WAZ_CATEGORIES: WazCategory[] = [
         id: 'jumuah-aladipur-bogura',
         youtubeId: '9KnvgNPZ6YY',
         youtubeUrl: 'https://youtu.be/9KnvgNPZ6YY?si=kv9O047yQi7HhWCl',
-        titleBn: '২ বছর পর জুমার বয়ান — আলাদিপুর, শিবগঞ্জ, বগুড়া',
+        titleBn: "২ বছর পর জুমু'আর বয়ান — আলাদিপুর, শিবগঞ্জ, বগুড়া",
         titleEn: "Jumu'ah Khutbah at Aladipur, Shibganj, Bogura — Hafizur Rahman Siddik",
         subtitleBn: "জুমু'আর বয়ান · শিবগঞ্জ, বগুড়া",
         subtitleEn: "Jumu'ah Khutbah · Shibganj, Bogura",

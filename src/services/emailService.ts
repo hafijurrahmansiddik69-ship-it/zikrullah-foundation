@@ -1015,7 +1015,7 @@ export async function sendNewsletterSubscriptionEmail(
 }
 
 /* ==========================================================================
-   6. FOUNDER OFFICIAL INVITATION SUBMISSION (মাহফিল ও জুমার দাওয়াতের আবেদন)
+   6. FOUNDER OFFICIAL INVITATION SUBMISSION (মাহফিল ও জুমু'আর দাওয়াতের আবেদন)
    ========================================================================== */
 
 export interface FounderInvitationData {
@@ -1071,9 +1071,11 @@ export interface FounderInvitationData {
 export function getDynamicInvitationHeaderTitle(invitationType: string): string {
   const type = (invitationType || '').trim();
   if (!type) return 'দাওয়াতের আবেদন';
-  if (type.includes('খুতবা')) return 'জুমার খুতবার দাওয়াতের আবেদন';
-  if (type.includes('তাফসির') || type.includes('তাফসীর')) return 'তাফসীরের দাওয়াতের আবেদন';
-  if (type.includes('মাহফিল')) return 'মাহফিলের দাওয়াতের আবেদন';
+  if (type.includes('খুতবা')) return "জুমু'আর খুতবার দাওয়াতের আবেদন";
+  if (type.includes('তাফসির') || type.includes('তাফসীর')) return 'তাফসীর মাহফিলের দাওয়াতের আবেদন';
+  if (type.includes('ইসলাহী')) return 'ইসলাহী বয়ানের দাওয়াতের আবেদন';
+  if (type.includes('সেমিনার')) return 'সেমিনার আলোচনার দাওয়াতের আবেদন';
+  if (type.includes('ওয়াজ') || type.includes('ওয়াজ')) return 'ওয়াজ মাহফিলের দাওয়াতের আবেদন';
   return `${type}-এর দাওয়াতের আবেদন`;
 }
 
@@ -1265,8 +1267,8 @@ export function generateFounderInvitationEmailHtml(
     .map(
       ([label, value], index) => `
         <tr style="page-break-inside: avoid; break-inside: avoid; background-color: ${index % 2 === 0 ? '#ffffff' : '#f8fafc'};">
-          <td style="padding: 4px 9px; border: 1px solid #cbd5e1; background-color: #f1f5f9; color: #334155; font-weight: 600; width: 34%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
-          <td style="padding: 4px 9px; border: 1px solid #cbd5e1; color: #0f172a; vertical-align: top; word-break: break-word;">${escapeHtml(value)}</td>
+          <td style="padding: 2.5px 7px; border: 1px solid #cbd5e1; background-color: #f1f5f9; color: #334155; font-weight: 600; width: 34%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
+          <td style="padding: 2.5px 7px; border: 1px solid #cbd5e1; color: #0f172a; vertical-align: top; word-break: break-word;">${escapeHtml(value)}</td>
         </tr>`
     )
     .join('');
@@ -1277,31 +1279,36 @@ export function generateFounderInvitationEmailHtml(
 <div style="margin: 0; padding: 0; background-color: #ffffff;">
 <style>
   @media print {
-    @page { size: A4; margin: 9mm 11mm; }
+    @page { size: A4 portrait; margin: 6mm 8mm; }
     html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .no-print, .gmail_attr, .gmail_quote_container { display: none !important; }
     .zf-print-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; page-break-inside: avoid !important; break-inside: avoid !important; }
-    .zf-print-table { width: 100% !important; }
+    .zf-print-header { padding: 5px 10px !important; }
+    .zf-print-body { padding: 5px 8px !important; }
+    .zf-print-intro { margin: 0 0 4px 0 !important; padding: 4px 7px !important; font-size: 10px !important; line-height: 1.28 !important; }
+    .zf-print-table { width: 100% !important; font-size: 9.5px !important; line-height: 1.18 !important; }
+    .zf-print-table td { padding: 2px 6px !important; }
     .zf-print-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+    .zf-print-footer { margin-top: 4px !important; padding: 3.5px 7px !important; font-size: 9.5px !important; }
   }
 </style>
-<div class="zf-print-card" style="font-family: 'Noto Sans Bengali', Arial, sans-serif; max-width: 720px; margin: 0 auto; color: #0f172a; line-height: 1.38; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
-  <div style="padding: 10px 16px; background-color: #064E3B; color: #ffffff; border-bottom: 3px solid #D4AF37; text-align: center;">
-    <div style="font-size: 17px; font-weight: 700; line-height: 1.3; text-align: center;">${escapeHtml(dynamicTitle)}</div>
-    <div style="font-size: 11px; color: #e2e8f0; margin-top: 2px; text-align: center;">জিকরুল্লাহ ফাউন্ডেশন &bull; কোড: <b style="color: #fde68a;">${escapeHtml(data.referenceCode)}</b></div>
+<div class="zf-print-card" style="font-family: 'Noto Sans Bengali', Arial, sans-serif; max-width: 720px; margin: 0 auto; color: #0f172a; line-height: 1.25; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
+  <div class="zf-print-header" style="padding: 6px 12px; background-color: #064E3B; color: #ffffff; border-bottom: 2.5px solid #D4AF37; text-align: center;">
+    <div style="font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center;">${escapeHtml(dynamicTitle)}</div>
+    <div style="font-size: 10.5px; color: #e2e8f0; margin-top: 2px; text-align: center;">জিকরুল্লাহ ফাউন্ডেশন &bull; কোড: <b style="color: #fde68a;">${escapeHtml(data.referenceCode)}</b></div>
   </div>
-  <div style="padding: 10px 14px; background-color: #ffffff;">
-    <p style="margin: 0 0 8px 0; padding: 7px 10px; background-color: #f8fafc; border-left: 3.5px solid #064E3B; border-radius: 4px; font-size: 12px; line-height: 1.5; color: #1e293b;">
-      আমি <b>${escapeHtml(applicantName)}</b> (${escapeHtml(applicantPhone)}), ${escapeHtml(applicantAddress)} থেকে <b>${escapeHtml(data.invitationType)}</b>${roleClause}-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
+  <div class="zf-print-body" style="padding: 7px 10px; background-color: #ffffff;">
+    <p class="zf-print-intro" style="margin: 0 0 6px 0; padding: 5px 8px; background-color: #f8fafc; border-left: 3.5px solid #064E3B; border-radius: 4px; font-size: 11px; line-height: 1.35; color: #1e293b;">
+      আমি <b>${escapeHtml(applicantName)}</b> (${escapeHtml(applicantPhone)}), ${escapeHtml(applicantAddress)} থেকে নিবেদন করছি। <b>${escapeHtml(data.invitationType)}</b>${roleClause} হিসেবে আপনার উপস্থিতি আন্তরিকভাবে প্রত্যাশা করি; অনুগ্রহ করে দাওয়াত গ্রহণ করার জন্য বিনীত অনুরোধ করছি।
     </p>
-    <div style="font-size: 11.5px; font-weight: 700; color: #064E3B; margin: 0 0 5px 0; border-left: 3.5px solid #064E3B; padding-left: 7px;">
+    <div style="font-size: 11px; font-weight: 700; color: #064E3B; margin: 0 0 4px 0; border-left: 3.5px solid #064E3B; padding-left: 6px;">
       আবেদনের সারসংক্ষেপ
     </div>
-    <table class="zf-print-table" cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; font-size: 11px; line-height: 1.35;">
+    <table class="zf-print-table" cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; font-size: 10px; line-height: 1.22;">
       <tbody>${rowsHtml}
       </tbody>
     </table>
-    <div style="margin-top: 8px; padding: 6px 10px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10.5px; color: #334155; text-align: center;">
+    <div class="zf-print-footer" style="margin-top: 6px; padding: 4px 8px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 10px; color: #334155; text-align: center;">
       ইমেইল: <b>${escapeHtml(recipientEmail)}</b> &nbsp;|&nbsp; ওয়েবসাইট: <b>www.zikrullahfoundation.com</b>
     </div>
   </div>
@@ -1329,7 +1336,7 @@ export function generateFounderInvitationEmailContent(data: FounderInvitationDat
   const bodyLines = [
     `${dynamicTitle} (${data.referenceCode})`,
     '----------------------------------------',
-    `আমি ${applicantName} (${applicantPhone}), ${applicantAddress} থেকে ${data.invitationType}${roleText}-এর দাওয়াতের জন্য বিনীত অনুরোধ জানাচ্ছি।`,
+    `আমি ${applicantName} (${applicantPhone}), ${applicantAddress} থেকে নিবেদন করছি। ${data.invitationType}${roleText} হিসেবে আপনার উপস্থিতি আন্তরিকভাবে প্রত্যাশা করি; অনুগ্রহ করে দাওয়াত গ্রহণ করার জন্য বিনীত অনুরোধ করছি।`,
     '',
     ...rows.map(([label, value], idx) => `${toBnNum(idx + 1)}. ${label}: ${value}`),
     '',

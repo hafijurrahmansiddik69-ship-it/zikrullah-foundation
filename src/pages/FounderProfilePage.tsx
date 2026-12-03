@@ -135,10 +135,10 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
     },
     {
       icon: Mic,
-      titleBn: 'জুমার খতিব ও মাহফিল আলোচক',
+      titleBn: "জুমু'আর খতিব ও মাহফিল আলোচক",
       titleEn: "Jumu'ah Khateeb & Mahfil Speaker",
       descBn:
-        'সহজবোধ্য, দলীলভিত্তিক ও হৃদয়গ্রাহী জুমার খুতবা এবং মাহফিলের বয়ানের মাধ্যমে মানুষের দ্বারে দ্বারে ইসলামের সুমহান বাণী পৌঁছে দেওয়ার ক্ষুদ্র প্রচেষ্টা।',
+        "সহজবোধ্য, দলীলভিত্তিক ও হৃদয়গ্রাহী জুমু'আর খুতবা এবং মাহফিলের বয়ানের মাধ্যমে মানুষের দ্বারে দ্বারে ইসলামের সুমহান বাণী পৌঁছে দেওয়ার ক্ষুদ্র প্রচেষ্টা।",
       descEn:
         "Delivering clear, heart-touching Jumu'ah sermons and Mahfil talks grounded in sacred knowledge to inspire hearts toward goodness.",
     },
@@ -207,7 +207,7 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
                   </>
                 ) : (
                   <>
-                    ছোটবেলা থেকেই নিঃস্বার্থভাবে আর্তমানবতার সেবা ও দ্বীনের দাওয়াতে নিরলসভাবে নিবেদিত এক তলিবে ইলম <strong className="font-bold">হাফিজুর রহমান সিদ্দিক</strong>। জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হিসেবে দায়িত্ব পালনের পাশাপাশি তিনি নিয়মিত জুমার খুতবা ও মাহফিলের আলোচনায় মানুষের হৃদয়ে কল্যাণের আলো জ্বালাতে কাজ করে যাচ্ছেন।
+                    ছোটবেলা থেকেই নিঃস্বার্থভাবে আর্তমানবতার সেবা ও দ্বীনের দাওয়াতে নিরলসভাবে নিবেদিত এক তলিবে ইলম <strong className="font-bold">হাফিজুর রহমান সিদ্দিক</strong>। জিকরুল্লাহ ফাউন্ডেশনের প্রতিষ্ঠাতা ও চেয়ারম্যান হিসেবে দায়িত্ব পালনের পাশাপাশি তিনি নিয়মিত জুমু'আর খুতবা ও মাহফিলের আলোচনায় মানুষের হৃদয়ে কল্যাণের আলো জ্বালাতে কাজ করে যাচ্ছেন।
                   </>
                 )}
               </p>
@@ -286,7 +286,7 @@ export const FounderProfilePage: React.FC<FounderProfilePageProps> = ({
               <div className="font-bornomala text-sm sm:text-base md:text-lg tracking-wide text-[#064E3B] font-bold">
                 {isEn
                   ? "Mahfil & Jumu'ah Invitation"
-                  : 'মাহফিল, জুমার খুতবা ও বিশেষ সেমিনারের দাওয়াত'}
+                  : "মাহফিল, জুমু'আর খুতবা ও বিশেষ সেমিনারের দাওয়াত"}
               </div>
               <h3 className="font-bornomala font-bold text-2xl sm:text-3xl text-[#0F172A] leading-snug">
                 {isEn ? (
