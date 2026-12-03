@@ -55,6 +55,7 @@ import { adminDataService } from '../services/adminDataService';
 import { BANGLADESH_LOCATIONS } from '../data/bangladeshLocations';
 import {
   RECIPIENT_EMAIL,
+  buildInvitationSummaryRows,
   getDynamicInvitationHeaderTitle,
   sendFounderInvitationEmail,
   triggerSmartEmailOpen,
@@ -67,12 +68,14 @@ interface InvitationPageProps {
 
 interface FormState {
   invitationType: string;
+  speakerRole: string;
   organizerName: string;
   phone: string;
   email: string;
   organizerRole: string;
   startDate: string;
   endDate: string;
+  specificDate: string;
   division: string;
   district: string;
   upazila: string;
@@ -113,12 +116,14 @@ interface FormState {
 
 const INITIAL_FORM: FormState = {
   invitationType: '',
+  speakerRole: '',
   organizerName: '',
   phone: '',
   email: '',
   organizerRole: '',
   startDate: '',
   endDate: '',
+  specificDate: '',
   division: 'রাজশাহী বিভাগ',
   district: 'বগুড়া',
   upazila: '',
@@ -403,6 +408,50 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     { value: 'সেমিনার আলোচনা', labelBn: 'সেমিনার আলোচনা', labelEn: 'Seminar Discussion' },
   ];
 
+  const getSpeakerRoleOptions = (invType: string) => {
+    switch (invType) {
+      case 'ওয়াজ মাহফিল':
+        return [
+          { value: 'প্রধান বক্তা', labelBn: 'প্রধান বক্তা', labelEn: 'Chief Speaker' },
+          { value: 'দ্বিতীয় বক্তা', labelBn: 'দ্বিতীয় বক্তা', labelEn: 'Second Speaker' },
+        ];
+      case 'তাফসির মাহফিল':
+      case 'তাফসীর মাহফিল':
+        return [
+          { value: 'প্রধান মুফাসসির', labelBn: 'প্রধান মুফাসসির', labelEn: 'Chief Mufassir' },
+          { value: 'দ্বিতীয় মুফাসসির', labelBn: 'দ্বিতীয় মুফাসসির', labelEn: 'Second Mufassir' },
+        ];
+      case 'ইসলাহী বয়ান':
+        return [
+          { value: 'প্রধান আলোচক', labelBn: 'প্রধান আলোচক', labelEn: 'Chief Discussant' },
+          { value: 'দ্বিতীয় আলোচক', labelBn: 'দ্বিতীয় আলোচক', labelEn: 'Second Discussant' },
+        ];
+      case "জুমু'আর খুতবা":
+        return [
+          { value: "জুমু'আর খতিব", labelBn: "জুমু'আর খতিব", labelEn: "Jumu'ah Khatib" },
+        ];
+      case 'সেমিনার আলোচনা':
+        return [
+          { value: 'প্রধান আলোচক', labelBn: 'প্রধান আলোচক', labelEn: 'Chief Discussant' },
+          { value: 'দ্বিতীয় আলোচক', labelBn: 'দ্বিতীয় আলোচক', labelEn: 'Second Discussant' },
+        ];
+      default:
+        return [];
+    }
+  };
+
+  const getDefaultTimingForInvitation = (invType: string): string => {
+    if (invType === 'ওয়াজ মাহফিল' || invType === 'তাফসির মাহফিল' || invType === 'তাফসীর মাহফিল') {
+      return '৯টা থেকে ১০ টা পর্যন্ত';
+    }
+    if (invType === "জুমু'আর খুতবা") {
+      return '১২:৩০ থেকে ১:২০ মিনিট পর্যন্ত';
+    }
+    return '';
+  };
+
+  const speakerRoleOptions = getSpeakerRoleOptions(form.invitationType);
+
   const divisionOptions = BANGLADESH_LOCATIONS.map((d) => d.name);
   const selectedDivisionObj =
     BANGLADESH_LOCATIONS.find((d) => d.name === form.division) || BANGLADESH_LOCATIONS[0];
@@ -488,12 +537,25 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
       : 'সঠিক তারিখ লিখুন (দিন-মাস-সাল)।';
 
     if (!form.invitationType) errors.invitationType = reqText;
+    if (!form.speakerRole) errors.speakerRole = reqText;
     if (!form.organizerName.trim()) errors.organizerName = reqText;
     if (!form.phone.trim()) errors.phone = reqText;
-    if (!form.startDate.trim()) errors.startDate = reqText;
-    else if (!dmyToIso(form.startDate)) errors.startDate = invalidDateText;
-    if (!form.endDate.trim()) errors.endDate = reqText;
-    else if (!dmyToIso(form.endDate)) errors.endDate = invalidDateText;
+
+    if (form.startDate.trim() && !dmyToIso(form.startDate)) {
+      errors.startDate = invalidDateText;
+    }
+    if (form.endDate.trim() && !dmyToIso(form.endDate)) {
+      errors.endDate = invalidDateText;
+    }
+    if (form.specificDate.trim() && !dmyToIso(form.specificDate)) {
+      errors.specificDate = invalidDateText;
+    }
+
+    if (!form.specificDate.trim()) {
+      if (!form.startDate.trim()) errors.startDate = reqText;
+      if (!form.endDate.trim()) errors.endDate = reqText;
+    }
+
     if (!form.division) errors.division = reqText;
     if (!form.district) errors.district = reqText;
     if (!form.upazila) errors.upazila = reqText;
@@ -506,10 +568,12 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
 
     const orderedFields: (keyof FormState)[] = [
       'invitationType',
+      'speakerRole',
       'organizerName',
       'phone',
       'startDate',
       'endDate',
+      'specificDate',
       'division',
       'district',
       'upazila',
@@ -561,110 +625,48 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     setIsSubmitting(true);
     const refCode = getNextInvitationSerial(form.invitationType);
 
-    const combinedOrganizer = [
-      form.organizerName.trim(),
-      form.organizerRole.trim() ? `(${form.organizerRole.trim()})` : '',
-      form.email.trim() ? `— Email: ${form.email.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
-
-    const combinedPhone = [
-      form.phone.trim(),
-      form.chiefOrganizerPhone.trim()
-        ? `প্রধান আয়োজক: ${form.chiefOrganizerName.trim()} (${form.chiefOrganizerPhone.trim()})`
-        : '',
+    const scheduleRange = [
+      form.startDate.trim() && form.endDate.trim()
+        ? `${form.startDate.trim()} থেকে ${form.endDate.trim()}`
+        : form.startDate.trim() || form.endDate.trim(),
+      form.specificDate.trim() ? `নির্দিষ্ট: ${form.specificDate.trim()}` : '',
+      form.lectureTimingFormat.trim(),
     ]
       .filter(Boolean)
       .join(' | ');
 
-    const scheduleParts = [
-      `প্রস্তাবিত তারিখ: ${form.startDate} থেকে ${form.endDate}`,
-      form.lectureTimingFormat.trim() ? `সময় বিন্যাস: ${form.lectureTimingFormat.trim()}` : '',
+    const cleanVenueSummary = [
+      form.detailedAddress.trim(),
+      form.upazila.trim(),
+      form.district.trim(),
+      form.division.trim(),
     ]
       .filter(Boolean)
-      .join(' | ');
+      .join(', ');
 
-    const venueParts = [
-      `বিভাগ: ${form.division}`,
-      `জেলা: ${form.district}`,
-      form.upazila ? `উপজেলা/থানা: ${form.upazila}` : '',
-      `বিস্তারিত ঠিকানা: ${form.detailedAddress}`,
-      form.googleMapLink.trim() ? `ম্যাপ লিংক: ${form.googleMapLink.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const protocolParts = [
-      `জনসমাগম: ${form.expectedAudience.trim()}`,
-      form.discussionTopic.trim() ? `বিষয়: ${form.discussionTopic.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const majlisDetailsParts = [
-      form.majlisEdition.trim() ? `সংস্করণ: ${form.majlisEdition.trim()}` : '',
-      form.lastMajlisDate.trim() ? `গত মাহফিল: ${form.lastMajlisDate.trim()}` : '',
-      form.otherSpeakers.trim() ? `অন্যান্য বক্তা: ${form.otherSpeakers.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const adminParts = [
-      form.adminPermission ? `প্রশাসনিক অনুমতি: ${form.adminPermission}` : '',
-      form.sufficientVolunteers ? `ভলান্টিয়ার: ${form.sufficientVolunteers}` : '',
-      form.volunteerCount.trim() ? `সংখ্যা: ${form.volunteerCount.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const contextParts = [
-      form.religiousGroupInvolvement ? `ঘরানা: ${form.religiousGroupInvolvement}` : '',
-      form.audienceBackground ? `শ্রোতাকূল: ${form.audienceBackground}` : '',
-      form.politicalGuestPresent ? `রাজনৈতিক অতিথি: ${form.politicalGuestPresent}` : '',
-      form.politicalGuestDetails.trim() ? `বিবরণ: ${form.politicalGuestDetails.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const travelParts = [
-      form.transportManagement ? `যাতায়াত: ${form.transportManagement}` : '',
-      form.securityManagement ? `নিরাপত্তা: ${form.securityManagement}` : '',
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const hadiyaMainText =
+    const adminHadiyaSummary =
       form.hadiyaProvided === 'না'
-        ? 'হাদিয়া: না'
+        ? 'না'
         : form.hadiyaProvided === 'হ্যাঁ'
         ? form.hadiyaAmount.trim()
-          ? `হাদিয়া: হ্যাঁ (${form.hadiyaAmount.trim()} টাকা)`
-          : 'হাদিয়া: হ্যাঁ'
-        : '';
-
-    const hadiyaParts =
-      [
-        hadiyaMainText,
-        form.crestProvided === 'হ্যাঁ' ? 'ক্রেস্ট: হ্যাঁ' : '',
-      ]
-        .filter(Boolean)
-        .join(' | ') || 'হাদিয়া: উল্লেখ নেই';
+          ? `হ্যাঁ (${form.hadiyaAmount.trim()})`
+          : 'হ্যাঁ'
+        : 'উল্লেখ নেই';
 
     try {
       adminDataService.addInvitation({
         referenceCode: refCode,
-        organizerNameAndRole: combinedOrganizer,
+        organizerNameAndRole: `${form.organizerName.trim()}${form.organizerRole.trim() ? ` (${form.organizerRole.trim()})` : ''}`,
         institutionName: form.institutionName.trim(),
-        phone: combinedPhone,
-        invitationType: form.invitationType,
-        proposedDateTime: scheduleParts,
-        venueAddressAndDistance: venueParts,
-        expectedAudienceAndProtocol: [protocolParts, majlisDetailsParts, adminParts, contextParts]
+        phone: form.phone.trim(),
+        invitationType: `${form.invitationType}${form.speakerRole ? ` (${form.speakerRole})` : ''}`,
+        proposedDateTime: scheduleRange,
+        venueAddressAndDistance: cleanVenueSummary,
+        expectedAudienceAndProtocol: form.expectedAudience.trim(),
+        travelHospitalityAssurance: [form.transportManagement.trim(), form.securityManagement.trim()]
           .filter(Boolean)
-          .join(' || '),
-        travelHospitalityAssurance: travelParts,
-        hadiyaConfirmation: hadiyaParts,
+          .join(' | '),
+        hadiyaConfirmation: adminHadiyaSummary,
       });
 
       const cleanApplicantAddress = [
@@ -677,23 +679,50 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
 
       const emailResult = await sendFounderInvitationEmail({
         referenceCode: refCode,
-        organizerNameAndRole: combinedOrganizer,
+        organizerNameAndRole: form.organizerName.trim(),
         institutionName: form.institutionName.trim(),
-        phone: combinedPhone,
+        phone: form.phone.trim(),
         invitationType: form.invitationType,
-        proposedDateTime: scheduleParts,
-        venueAddressAndDistance: venueParts,
-        expectedAudienceAndProtocol: protocolParts,
-        travelHospitalityAssurance: travelParts,
-        hadiyaConfirmation: hadiyaParts,
+        speakerRole: form.speakerRole,
+        proposedDateTime: scheduleRange,
+        venueAddressAndDistance: cleanVenueSummary,
+        expectedAudienceAndProtocol: form.expectedAudience.trim(),
+        travelHospitalityAssurance: [form.transportManagement.trim(), form.securityManagement.trim()]
+          .filter(Boolean)
+          .join(' | '),
+        hadiyaConfirmation: adminHadiyaSummary,
         agreedToTerms: form.agreedToTerms,
         applicantName: form.organizerName.trim(),
         applicantPhone: form.phone.trim(),
+        applicantEmail: form.email.trim(),
+        organizerRole: form.organizerRole.trim(),
         applicantAddress: cleanApplicantAddress,
-        chiefOrganizerInfo: `${form.chiefOrganizerName} (${form.chiefOrganizerPhone})`,
-        majlisDetails: majlisDetailsParts || undefined,
-        adminAndVolunteerInfo: adminParts || undefined,
-        religiousAndSocialContext: contextParts || undefined,
+        startDate: form.startDate.trim(),
+        endDate: form.endDate.trim(),
+        specificDate: form.specificDate.trim(),
+        lectureTimingFormat: form.lectureTimingFormat.trim(),
+        division: form.division.trim(),
+        district: form.district.trim(),
+        upazila: form.upazila.trim(),
+        detailedAddress: form.detailedAddress.trim(),
+        googleMapLink: form.googleMapLink.trim(),
+        expectedAudience: form.expectedAudience.trim(),
+        chiefOrganizerName: form.chiefOrganizerName.trim(),
+        chiefOrganizerPhone: form.chiefOrganizerPhone.trim(),
+        majlisEdition: form.majlisEdition.trim(),
+        lastMajlisDate: form.lastMajlisDate.trim(),
+        discussionTopic: form.discussionTopic.trim(),
+        otherSpeakers: form.otherSpeakers.trim(),
+        adminPermission: form.adminPermission.trim(),
+        sufficientVolunteers: form.sufficientVolunteers.trim(),
+        volunteerCount: form.volunteerCount.trim(),
+        religiousGroupInvolvement: form.religiousGroupInvolvement.trim(),
+        otherBackground: form.otherBackground.trim(),
+        hadiyaProvided: form.hadiyaProvided.trim(),
+        hadiyaAmount: form.hadiyaAmount.trim(),
+        crestProvided: form.crestProvided.trim(),
+        transportManagement: form.transportManagement.trim(),
+        securityManagement: form.securityManagement.trim(),
       });
 
       setEmailUrls({ gmailUrl: emailResult.gmailUrl, mailtoUrl: emailResult.mailtoUrl });
@@ -836,59 +865,52 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     },
   };
 
-  const printableHadiyaSummary =
-    submittedData
-      ? submittedData.hadiyaProvided === 'না'
-        ? `হাদিয়া: না${submittedData.crestProvided === 'হ্যাঁ' ? ' | ক্রেস্ট: হ্যাঁ' : ''}`
-        : submittedData.hadiyaProvided === 'হ্যাঁ'
-        ? `${
-            submittedData.hadiyaAmount.trim()
-              ? `হাদিয়া: হ্যাঁ (${submittedData.hadiyaAmount.trim()} টাকা)`
-              : 'হাদিয়া: হ্যাঁ'
-          }${submittedData.crestProvided === 'হ্যাঁ' ? ' | ক্রেস্ট: হ্যাঁ' : ''}`
-        : ''
-      : '';
-
   const printableRows: Array<[string, string]> =
     submittedRef && submittedData
-      ? [
-          ['আবেদনকারী', `${submittedData.organizerName.trim()}${submittedData.organizerRole.trim() ? ` (${submittedData.organizerRole.trim()})` : ''} • ${submittedData.phone.trim()}`],
-          ['দাওয়াতের ধরন', submittedData.invitationType],
-          [
-            'তারিখ ও সময়',
-            [
-              submittedData.endDate && submittedData.endDate !== submittedData.startDate
-                ? `${submittedData.startDate} থেকে ${submittedData.endDate}`
-                : submittedData.startDate,
-              submittedData.lectureTimingFormat.trim(),
-            ]
-              .filter(Boolean)
-              .join(' | '),
-          ],
-          ['প্রতিষ্ঠান', submittedData.institutionName.trim()],
-          [
-            'স্থান ও ঠিকানা',
-            [
-              submittedData.detailedAddress.trim(),
-              submittedData.upazila.trim(),
-              submittedData.district.trim(),
-              submittedData.division.trim(),
-            ]
-              .filter(Boolean)
-              .join(', '),
-          ],
-          ['প্রধান আয়োজক', `${submittedData.chiefOrganizerName.trim()} (${submittedData.chiefOrganizerPhone.trim()})`],
-          ['জনসমাগম', submittedData.expectedAudience.trim()],
-          ...(submittedData.discussionTopic.trim()
-            ? [['বিষয়', submittedData.discussionTopic.trim()] as [string, string]]
-            : []),
-          ...(submittedData.transportManagement.trim()
-            ? [['যাতায়াত', submittedData.transportManagement.trim()] as [string, string]]
-            : []),
-          ...(printableHadiyaSummary
-            ? [['হাদিয়া', printableHadiyaSummary] as [string, string]]
-            : []),
-        ]
+      ? buildInvitationSummaryRows({
+          referenceCode: submittedRef,
+          organizerNameAndRole: submittedData.organizerName.trim(),
+          institutionName: submittedData.institutionName.trim(),
+          phone: submittedData.phone.trim(),
+          invitationType: submittedData.invitationType,
+          speakerRole: submittedData.speakerRole,
+          proposedDateTime: '',
+          venueAddressAndDistance: '',
+          expectedAudienceAndProtocol: submittedData.expectedAudience.trim(),
+          travelHospitalityAssurance: '',
+          hadiyaConfirmation: '',
+          agreedToTerms: submittedData.agreedToTerms,
+          applicantName: submittedData.organizerName.trim(),
+          applicantPhone: submittedData.phone.trim(),
+          applicantEmail: submittedData.email.trim(),
+          organizerRole: submittedData.organizerRole.trim(),
+          startDate: submittedData.startDate.trim(),
+          endDate: submittedData.endDate.trim(),
+          specificDate: submittedData.specificDate.trim(),
+          lectureTimingFormat: submittedData.lectureTimingFormat.trim(),
+          division: submittedData.division.trim(),
+          district: submittedData.district.trim(),
+          upazila: submittedData.upazila.trim(),
+          detailedAddress: submittedData.detailedAddress.trim(),
+          googleMapLink: submittedData.googleMapLink.trim(),
+          expectedAudience: submittedData.expectedAudience.trim(),
+          chiefOrganizerName: submittedData.chiefOrganizerName.trim(),
+          chiefOrganizerPhone: submittedData.chiefOrganizerPhone.trim(),
+          majlisEdition: submittedData.majlisEdition.trim(),
+          lastMajlisDate: submittedData.lastMajlisDate.trim(),
+          discussionTopic: submittedData.discussionTopic.trim(),
+          otherSpeakers: submittedData.otherSpeakers.trim(),
+          adminPermission: submittedData.adminPermission.trim(),
+          sufficientVolunteers: submittedData.sufficientVolunteers.trim(),
+          volunteerCount: submittedData.volunteerCount.trim(),
+          religiousGroupInvolvement: submittedData.religiousGroupInvolvement.trim(),
+          otherBackground: submittedData.otherBackground.trim(),
+          hadiyaProvided: submittedData.hadiyaProvided.trim(),
+          hadiyaAmount: submittedData.hadiyaAmount.trim(),
+          crestProvided: submittedData.crestProvided.trim(),
+          transportManagement: submittedData.transportManagement.trim(),
+          securityManagement: submittedData.securityManagement.trim(),
+        })
       : [];
 
   return (
@@ -991,26 +1013,60 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                         : 'আপনি কোন ধরনের আয়োজন করতে চান?'}
                     </span>
                   </div>
-                  <div data-field-name="invitationType">
-                    <label className={labelClass}>
-                      <CalendarCheck2 className={sec[1].fieldIcon} aria-hidden="true" />
-                      <span>
-                        {isEn ? 'Invitation Type' : 'দাওয়াতের ধরন'} {requiredStar}
-                      </span>
-                    </label>
-                    <select
-                      value={form.invitationType}
-                      onChange={(e) => setForm({ ...form, invitationType: e.target.value })}
-                      className={getFieldClass(sec[1].input, 'invitationType')}
-                    >
-                      <option value="">{isEn ? '-- Select Invitation Type --' : '-- দাওয়াতের ধরন নির্বাচন করুন --'}</option>
-                      {invitationOptions.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {isEn ? opt.labelEn : opt.labelBn}
-                        </option>
-                      ))}
-                    </select>
-                    {renderFieldError('invitationType')}
+                  <div className="space-y-3">
+                    <div data-field-name="invitationType">
+                      <label className={labelClass}>
+                        <CalendarCheck2 className={sec[1].fieldIcon} aria-hidden="true" />
+                        <span>
+                          {isEn ? 'Invitation Type' : 'দাওয়াতের ধরন'} {requiredStar}
+                        </span>
+                      </label>
+                      <select
+                        value={form.invitationType}
+                        onChange={(e) => {
+                          const nextType = e.target.value;
+                          setForm({
+                            ...form,
+                            invitationType: nextType,
+                            speakerRole: '',
+                            lectureTimingFormat: getDefaultTimingForInvitation(nextType),
+                          });
+                        }}
+                        className={getFieldClass(sec[1].input, 'invitationType')}
+                      >
+                        <option value="">{isEn ? '-- Select Invitation Type --' : '-- দাওয়াতের ধরন নির্বাচন করুন --'}</option>
+                        {invitationOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {isEn ? opt.labelEn : opt.labelBn}
+                          </option>
+                        ))}
+                      </select>
+                      {renderFieldError('invitationType')}
+                    </div>
+                    <div data-field-name="speakerRole">
+                      <label className={labelClass}>
+                        <UserCheck className={sec[1].fieldIcon} aria-hidden="true" />
+                        <span>
+                          {isEn
+                            ? 'Which speaker role would you like to invite as?'
+                            : 'আপনি কোন বক্তা বা আলোচক হিসেবে দাওয়াত দিতে চান?'}{' '}
+                          {requiredStar}
+                        </span>
+                      </label>
+                      <select
+                        value={form.speakerRole}
+                        onChange={(e) => setForm({ ...form, speakerRole: e.target.value })}
+                        className={getFieldClass(sec[1].input, 'speakerRole')}
+                      >
+                        <option value="">{isEn ? '-- Select --' : '-- নির্বাচন করুন --'}</option>
+                        {speakerRoleOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {isEn ? opt.labelEn : opt.labelBn}
+                          </option>
+                        ))}
+                      </select>
+                      {renderFieldError('speakerRole')}
+                    </div>
                   </div>
                 </div>
 
@@ -1106,16 +1162,16 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                     <Info className={sec[3].infoIcon} aria-hidden="true" />
                     <span>
                       {isEn
-                        ? 'Specify the preferred date range or day for the program.'
-                        : 'প্রোগ্রামের কাঙ্ক্ষিত তারিখ ও সময় এখানে লিখুন।'}
+                        ? 'Specify the start/end dates or specific date and time for the program.'
+                        : 'প্রোগ্রামের শুরুর ও শেষ তারিখ অথবা নির্দিষ্ট তারিখ এবং সময় এখানে লিখুন।'}
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mb-3">
                     <div data-field-name="startDate">
                       <label className={labelClass}>
                         <Calendar className={sec[3].fieldIcon} aria-hidden="true" />
                         <span>
-                          {isEn ? 'Start Date' : 'শুরু বা নির্দিষ্ট তারিখ'} {requiredStar}
+                          {isEn ? 'Start Date' : 'শুরুর তারিখ'} {!form.specificDate.trim() && requiredStar}
                         </span>
                       </label>
                       <DateInputDMY
@@ -1131,7 +1187,7 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                       <label className={labelClass}>
                         <Calendar className={sec[3].fieldIcon} aria-hidden="true" />
                         <span>
-                          {isEn ? 'End Date' : 'শেষ তারিখ (একদিনের হলে একই দিন দিন)'} {requiredStar}
+                          {isEn ? 'End Date' : 'শেষ তারিখ'} {!form.specificDate.trim() && requiredStar}
                         </span>
                       </label>
                       <DateInputDMY
@@ -1145,11 +1201,27 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                       {renderFieldError('endDate')}
                     </div>
                   </div>
+                  <div data-field-name="specificDate" className="mb-3">
+                    <label className={labelClass}>
+                      <CalendarCheck2 className={sec[3].fieldIcon} aria-hidden="true" />
+                      <span>
+                        {isEn ? 'Specific Date' : 'নির্দিষ্ট তারিখ'}
+                      </span>
+                    </label>
+                    <DateInputDMY
+                      value={form.specificDate}
+                      onChange={(nextVal) => setForm({ ...form, specificDate: nextVal })}
+                      placeholder={isEn ? 'DD-MM-YYYY' : 'দিন-মাস-সাল'}
+                      pickerTitle={isEn ? 'Choose specific date from calendar' : 'ক্যালেন্ডার থেকে নির্দিষ্ট তারিখ নির্বাচন করুন'}
+                      className={getFieldClass(sec[3].input, 'specificDate')}
+                    />
+                    {renderFieldError('specificDate')}
+                  </div>
                   <div data-field-name="lectureTimingFormat">
                     <label className={labelClass}>
                       <Clock className={sec[3].fieldIcon} aria-hidden="true" />
                       <span>
-                        {isEn ? 'Timing Format' : 'সময় বিন্যাস'} <span className={optionalSpanClass}>({isEn ? 'Optional' : 'যেমন: বাদ আসর / বাদ মাগরিব'})</span>
+                        {isEn ? 'Time ?' : 'সময় ?'}
                       </span>
                     </label>
                     <input
@@ -1816,66 +1888,13 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
                 <FileText className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
                 <span>{isEn ? 'Application Summary' : 'জমাকৃত আবেদনের সারসংক্ষেপ'}</span>
               </div>
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-left">
-                <div>
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <Tag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Invitation Type' : 'দাওয়াতের ধরন'}</span>
-                  </dt>
-                  <dd className="font-semibold text-[#064E3B] mt-0.5">{submittedData.invitationType}</dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Applicant' : 'আবেদনকারীর নাম'}</span>
-                  </dt>
-                  <dd className="font-semibold mt-0.5">
-                    {submittedData.organizerName}
-                    {submittedData.organizerRole ? ` (${submittedData.organizerRole})` : ''}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Mobile' : 'মোবাইল নম্বর'}</span>
-                  </dt>
-                  <dd className="font-semibold mt-0.5">{submittedData.phone}</dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <Landmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Institution' : 'প্রতিষ্ঠান / মসজিদ'}</span>
-                  </dt>
-                  <dd className="font-semibold mt-0.5">{submittedData.institutionName}</dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <UserCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Chief Organizer' : 'প্রধান আয়োজক'}</span>
-                  </dt>
-                  <dd className="font-semibold mt-0.5">
-                    {submittedData.chiefOrganizerName} ({submittedData.chiefOrganizerPhone})
-                  </dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Proposed Dates' : 'প্রস্তাবিত তারিখ'}</span>
-                  </dt>
-                  <dd className="font-semibold mt-0.5">
-                    {submittedData.startDate} — {submittedData.endDate}
-                  </dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="flex items-center gap-1 text-[#064E3B]/80 font-medium">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{isEn ? 'Address' : 'ঠিকানা'}</span>
-                  </dt>
-                  <dd className="font-semibold mt-0.5">
-                    {submittedData.division}, {submittedData.district}
-                    {submittedData.upazila ? `, ${submittedData.upazila}` : ''} — {submittedData.detailedAddress}
-                  </dd>
-                </div>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-left">
+                {printableRows.map(([label, value]) => (
+                  <div key={label} className="bg-white/75 rounded-lg px-3 py-2 border border-emerald-200/80">
+                    <dt className="text-[#064E3B]/80 font-medium text-[11px]">{label}</dt>
+                    <dd className="font-semibold text-slate-900 mt-0.5 break-words">{value}</dd>
+                  </div>
+                ))}
               </dl>
             </div>
 
@@ -1915,18 +1934,18 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
     {submittedRef && submittedData && (
       <div className="hidden print:block bg-white text-slate-900 font-bornomala w-full">
         <div className="w-full border border-slate-300 rounded-lg overflow-hidden break-inside-avoid">
-          <div className="bg-[#064E3B] text-white px-4 py-2.5 border-b-[3px] border-[#D4AF37] text-center">
-            <h1 className="text-[18px] font-bold leading-snug text-white">
+          <div className="bg-[#064E3B] text-white px-4 py-2 border-b-[3px] border-[#D4AF37] text-center">
+            <h1 className="text-[17px] font-bold leading-snug text-white">
               {getDynamicInvitationHeaderTitle(submittedData.invitationType)}
             </h1>
-            <p className="text-[11.5px] text-slate-200 mt-0.5">
+            <p className="text-[11px] text-slate-200 mt-0.5">
               জিকরুল্লাহ ফাউন্ডেশন • কোড:{' '}
               <strong className="text-[#fde68a] font-bold">{submittedRef}</strong>
             </p>
           </div>
 
-          <div className="p-3 space-y-2.5 bg-white">
-            <p className="px-3 py-2 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[12px] leading-relaxed text-slate-800">
+          <div className="p-2.5 space-y-2 bg-white">
+            <p className="px-2.5 py-1.5 bg-slate-50 border-l-4 border-[#064E3B] rounded text-[11.5px] leading-snug text-slate-800">
               আমি <strong>{submittedData.organizerName.trim()}</strong> ({submittedData.phone.trim()}),{' '}
               {[
                 submittedData.detailedAddress.trim(),
@@ -1935,25 +1954,26 @@ export const InvitationPage: React.FC<InvitationPageProps> = ({
               ]
                 .filter(Boolean)
                 .join(', ')}{' '}
-              থেকে <strong>{submittedData.invitationType}</strong>-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও
+              থেকে <strong>{submittedData.invitationType}</strong>
+              {submittedData.speakerRole ? ` (${submittedData.speakerRole})` : ''}-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও
               সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
             </p>
 
             <div>
-              <div className="text-[12px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1">
+              <div className="text-[11.5px] font-bold text-[#064E3B] border-l-4 border-[#064E3B] pl-2 mb-1">
                 আবেদনের সারসংক্ষেপ
               </div>
-              <table className="w-full border-collapse border border-slate-300 text-[11.5px] leading-snug">
+              <table className="w-full border-collapse border border-slate-300 text-[10.5px] leading-tight">
                 <tbody>
                   {printableRows.map(([label, value], idx) => (
                     <tr
                       key={label}
                       className={`break-inside-avoid ${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
                     >
-                      <td className="px-2.5 py-1.5 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[28%] align-top">
+                      <td className="px-2 py-1 border border-slate-300 bg-slate-100 text-slate-700 font-semibold w-[34%] align-top">
                         {label}
                       </td>
-                      <td className="px-2.5 py-1.5 border border-slate-300 text-slate-900 align-top">
+                      <td className="px-2 py-1 border border-slate-300 text-slate-900 align-top">
                         {value}
                       </td>
                     </tr>

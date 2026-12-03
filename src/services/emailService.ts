@@ -1024,6 +1024,7 @@ export interface FounderInvitationData {
   institutionName: string;
   phone: string;
   invitationType: string;
+  speakerRole?: string;
   proposedDateTime: string;
   venueAddressAndDistance: string;
   expectedAudienceAndProtocol: string;
@@ -1032,7 +1033,35 @@ export interface FounderInvitationData {
   agreedToTerms: boolean;
   applicantName?: string;
   applicantPhone?: string;
+  applicantEmail?: string;
+  organizerRole?: string;
   applicantAddress?: string;
+  startDate?: string;
+  endDate?: string;
+  specificDate?: string;
+  lectureTimingFormat?: string;
+  division?: string;
+  district?: string;
+  upazila?: string;
+  detailedAddress?: string;
+  googleMapLink?: string;
+  expectedAudience?: string;
+  chiefOrganizerName?: string;
+  chiefOrganizerPhone?: string;
+  majlisEdition?: string;
+  lastMajlisDate?: string;
+  discussionTopic?: string;
+  otherSpeakers?: string;
+  adminPermission?: string;
+  sufficientVolunteers?: string;
+  volunteerCount?: string;
+  religiousGroupInvolvement?: string;
+  otherBackground?: string;
+  hadiyaProvided?: string;
+  hadiyaAmount?: string;
+  crestProvided?: string;
+  transportManagement?: string;
+  securityManagement?: string;
   chiefOrganizerInfo?: string;
   majlisDetails?: string;
   adminAndVolunteerInfo?: string;
@@ -1065,6 +1094,13 @@ function getCleanInvitationIntroParts(data: FounderInvitationData): {
 
   const applicantAddress =
     data.applicantAddress?.trim() ||
+    [
+      data.detailedAddress?.trim(),
+      data.upazila?.trim(),
+      data.district?.trim(),
+    ]
+      .filter(Boolean)
+      .join(', ') ||
     data.venueAddressAndDistance
       .replace(/\|?\s*ম্যাপ লিংক:.*$/i, '')
       .replace(/বিভাগ:\s*|জেলা:\s*|উপজেলা\/থানা:\s*|বিস্তারিত ঠিকানা:\s*/g, '')
@@ -1076,6 +1112,145 @@ function getCleanInvitationIntroParts(data: FounderInvitationData): {
   return { applicantName, applicantPhone, applicantAddress };
 }
 
+export function buildInvitationSummaryRows(
+  data: FounderInvitationData,
+  submissionTime?: string
+): Array<[string, string]> {
+  const rows: Array<[string, string]> = [];
+  const pushIf = (label: string, val?: string) => {
+    const cleaned = (val || '').trim();
+    if (cleaned) {
+      rows.push([label, cleaned]);
+    }
+  };
+
+  pushIf('দাওয়াতের ধরন', data.invitationType);
+  pushIf('কোন বক্তা বা আলোচক হিসেবে দাওয়াত', data.speakerRole);
+
+  const applicantNameVal =
+    data.applicantName?.trim() ||
+    data.organizerNameAndRole.split('—')[0].replace(/\(.*?\)/g, '').trim() ||
+    data.organizerNameAndRole;
+  pushIf('আবেদনকারীর পূর্ণ নাম', applicantNameVal);
+
+  const applicantPhoneVal =
+    data.applicantPhone?.trim() || data.phone.split('|')[0].trim() || data.phone;
+  pushIf('মোবাইল নম্বর', applicantPhoneVal);
+
+  pushIf('ইমেইল ঠিকানা', data.applicantEmail);
+  pushIf('কমিটিতে পদবি', data.organizerRole);
+
+  const hasGranularDates = Boolean(
+    data.startDate?.trim() ||
+      data.endDate?.trim() ||
+      data.specificDate?.trim() ||
+      data.lectureTimingFormat?.trim()
+  );
+
+  if (hasGranularDates) {
+    pushIf('শুরুর তারিখ', data.startDate);
+    pushIf('শেষ তারিখ', data.endDate);
+    pushIf('নির্দিষ্ট তারিখ', data.specificDate);
+    pushIf('সময়', data.lectureTimingFormat);
+  } else {
+    pushIf('তারিখ ও সময়', data.proposedDateTime.replace(/^প্রস্তাবিত তারিখ:\s*/, ''));
+  }
+
+  const hasGranularVenue = Boolean(
+    data.division?.trim() ||
+      data.district?.trim() ||
+      data.upazila?.trim() ||
+      data.detailedAddress?.trim() ||
+      data.googleMapLink?.trim()
+  );
+
+  if (hasGranularVenue) {
+    pushIf('বিভাগ', data.division);
+    pushIf('জেলা', data.district);
+    pushIf('উপজেলা / থানা', data.upazila);
+    pushIf('বিস্তারিত ঠিকানা', data.detailedAddress);
+    pushIf('গুগল ম্যাপ ও লোকেশন লিংক', data.googleMapLink);
+  } else {
+    pushIf(
+      'ঠিকানা',
+      data.venueAddressAndDistance
+        .replace(/বিভাগ:\s*|জেলা:\s*|উপজেলা\/থানা:\s*|বিস্তারিত ঠিকানা:\s*/g, '')
+        .trim()
+    );
+  }
+
+  pushIf('মসজিদ / মাদরাসা / প্রতিষ্ঠানের নাম', data.institutionName);
+
+  if (data.expectedAudience?.trim()) {
+    pushIf('প্রত্যাশিত জনসমাগম', data.expectedAudience);
+  } else if (data.expectedAudienceAndProtocol?.trim()) {
+    pushIf('প্রত্যাশিত জনসমাগম ও বিবরণ', data.expectedAudienceAndProtocol);
+  }
+
+  if (data.chiefOrganizerName?.trim() || data.chiefOrganizerPhone?.trim()) {
+    pushIf('প্রধান আয়োজক / সভাপতি', data.chiefOrganizerName);
+    pushIf('প্রধান আয়োজকের মোবাইল নম্বর', data.chiefOrganizerPhone);
+  } else {
+    pushIf('প্রধান আয়োজক', data.chiefOrganizerInfo);
+  }
+
+  pushIf('কততম বার্ষিক মাহফিল', data.majlisEdition);
+  pushIf('পূর্ববর্তী মাহফিলের তারিখ', data.lastMajlisDate);
+  pushIf('নির্দিষ্ট বিষয় বা টপিক', data.discussionTopic);
+  pushIf('অন্যান্য বক্তা', data.otherSpeakers);
+
+  if (
+    !data.majlisEdition?.trim() &&
+    !data.lastMajlisDate?.trim() &&
+    !data.discussionTopic?.trim() &&
+    !data.otherSpeakers?.trim()
+  ) {
+    pushIf('মাহফিল বিবরণ', data.majlisDetails);
+  }
+
+  pushIf('প্রশাসনিক অনুমতি', data.adminPermission);
+  pushIf('ভলান্টিয়ার টিম', data.sufficientVolunteers);
+  pushIf('ভলান্টিয়ার সংখ্যা', data.volunteerCount);
+
+  if (!data.adminPermission?.trim() && !data.sufficientVolunteers?.trim() && !data.volunteerCount?.trim()) {
+    pushIf('প্রশাসন ও ভলান্টিয়ার', data.adminAndVolunteerInfo);
+  }
+
+  pushIf('কোন ঘরানার আয়োজন', data.religiousGroupInvolvement);
+  pushIf('বিশেষ নোট বা প্রেক্ষাপট বিবরণ', data.otherBackground);
+
+  if (!data.religiousGroupInvolvement?.trim() && !data.otherBackground?.trim()) {
+    pushIf('দলীয় ও সামাজিক প্রেক্ষাপট', data.religiousAndSocialContext);
+  }
+
+  if (data.hadiyaProvided?.trim()) {
+    pushIf('হাদিয়া দেওয়া হবে কি?', data.hadiyaProvided);
+    if (data.hadiyaProvided.trim() !== 'না' && data.hadiyaAmount?.trim()) {
+      pushIf('হাদিয়ার পরিমাণ বা বিবরণ', data.hadiyaAmount);
+    }
+  } else {
+    pushIf('হাদিয়া', data.hadiyaConfirmation.replace(/^হাদিয়া:\s*|^হাদিয়া:\s*/, ''));
+  }
+
+  pushIf('স্মারক / ক্রেস্ট প্রদান', data.crestProvided);
+  pushIf('যাতায়াত ব্যবস্থা', data.transportManagement);
+  pushIf('নিরাপত্তা ব্যবস্থা', data.securityManagement);
+
+  if (
+    !data.transportManagement?.trim() &&
+    !data.securityManagement?.trim() &&
+    data.travelHospitalityAssurance?.trim()
+  ) {
+    pushIf('যাতায়াত ও নিরাপত্তা', data.travelHospitalityAssurance);
+  }
+
+  if (submissionTime?.trim()) {
+    pushIf('আবেদনের সময়', submissionTime);
+  }
+
+  return rows;
+}
+
 export function generateFounderInvitationEmailHtml(
   data: FounderInvitationData,
   submissionTime?: string
@@ -1084,56 +1259,25 @@ export function generateFounderInvitationEmailHtml(
   const timeText = submissionTime || formatBengaliDateTimeWithAmPm(new Date());
   const dynamicTitle = getDynamicInvitationHeaderTitle(data.invitationType);
   const { applicantName, applicantPhone, applicantAddress } = getCleanInvitationIntroParts(data);
-
-  const cleanVenue = data.venueAddressAndDistance
-    .replace(/বিভাগ:\s*|জেলা:\s*|উপজেলা\/থানা:\s*|বিস্তারিত ঠিকানা:\s*/g, '')
-    .trim();
-
-  const rows: Array<[string, string]> = [
-    ['আবেদনকারী', data.organizerNameAndRole],
-    ['মোবাইল', data.phone],
-    ['দাওয়াতের ধরন', data.invitationType],
-    ['তারিখ ও সময়', data.proposedDateTime.replace(/^প্রস্তাবিত তারিখ:\s*/, '')],
-    ['প্রতিষ্ঠান', data.institutionName],
-    ['ঠিকানা', cleanVenue],
-  ];
-
-  if (data.chiefOrganizerInfo) {
-    rows.push(['প্রধান আয়োজক', data.chiefOrganizerInfo]);
-  }
-  if (data.expectedAudienceAndProtocol) {
-    rows.push(['জনসমাগম ও বিষয়', data.expectedAudienceAndProtocol]);
-  }
-  if (data.majlisDetails) {
-    rows.push(['মাহফিল বিবরণ', data.majlisDetails]);
-  }
-  if (data.travelHospitalityAssurance) {
-    rows.push(['যাতায়াত ও নিরাপত্তা', data.travelHospitalityAssurance]);
-  }
-  if (data.adminAndVolunteerInfo) {
-    rows.push(['প্রশাসন ও ভলান্টিয়ার', data.adminAndVolunteerInfo]);
-  }
-  if (data.religiousAndSocialContext) {
-    rows.push(['প্রেক্ষাপট', data.religiousAndSocialContext]);
-  }
-  rows.push(['হাদিয়া', data.hadiyaConfirmation]);
-  rows.push(['আবেদনের সময়', timeText]);
+  const rows = buildInvitationSummaryRows(data, timeText);
 
   const rowsHtml = rows
     .map(
       ([label, value], index) => `
         <tr style="page-break-inside: avoid; break-inside: avoid; background-color: ${index % 2 === 0 ? '#ffffff' : '#f8fafc'};">
-          <td style="padding: 5px 9px; border: 1px solid #cbd5e1; background-color: #f1f5f9; color: #334155; font-weight: 600; width: 28%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
-          <td style="padding: 5px 9px; border: 1px solid #cbd5e1; color: #0f172a; vertical-align: top; word-break: break-word;">${escapeHtml(value)}</td>
+          <td style="padding: 4px 9px; border: 1px solid #cbd5e1; background-color: #f1f5f9; color: #334155; font-weight: 600; width: 34%; vertical-align: top; word-break: break-word;">${escapeHtml(label)}</td>
+          <td style="padding: 4px 9px; border: 1px solid #cbd5e1; color: #0f172a; vertical-align: top; word-break: break-word;">${escapeHtml(value)}</td>
         </tr>`
     )
     .join('');
+
+  const roleClause = data.speakerRole?.trim() ? ` (${escapeHtml(data.speakerRole.trim())})` : '';
 
   return `
 <div style="margin: 0; padding: 0; background-color: #ffffff;">
 <style>
   @media print {
-    @page { size: A4; margin: 10mm 12mm; }
+    @page { size: A4; margin: 9mm 11mm; }
     html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .no-print, .gmail_attr, .gmail_quote_container { display: none !important; }
     .zf-print-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; page-break-inside: avoid !important; break-inside: avoid !important; }
@@ -1141,23 +1285,23 @@ export function generateFounderInvitationEmailHtml(
     .zf-print-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
   }
 </style>
-<div class="zf-print-card" style="font-family: 'Noto Sans Bengali', Arial, sans-serif; max-width: 720px; margin: 0 auto; color: #0f172a; line-height: 1.42; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
-  <div style="padding: 11px 16px; background-color: #064E3B; color: #ffffff; border-bottom: 3px solid #D4AF37; text-align: center;">
-    <div style="font-size: 18px; font-weight: 700; line-height: 1.3; text-align: center;">${escapeHtml(dynamicTitle)}</div>
-    <div style="font-size: 11.5px; color: #e2e8f0; margin-top: 3px; text-align: center;">জিকরুল্লাহ ফাউন্ডেশন &bull; কোড: <b style="color: #fde68a;">${escapeHtml(data.referenceCode)}</b></div>
+<div class="zf-print-card" style="font-family: 'Noto Sans Bengali', Arial, sans-serif; max-width: 720px; margin: 0 auto; color: #0f172a; line-height: 1.38; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
+  <div style="padding: 10px 16px; background-color: #064E3B; color: #ffffff; border-bottom: 3px solid #D4AF37; text-align: center;">
+    <div style="font-size: 17px; font-weight: 700; line-height: 1.3; text-align: center;">${escapeHtml(dynamicTitle)}</div>
+    <div style="font-size: 11px; color: #e2e8f0; margin-top: 2px; text-align: center;">জিকরুল্লাহ ফাউন্ডেশন &bull; কোড: <b style="color: #fde68a;">${escapeHtml(data.referenceCode)}</b></div>
   </div>
-  <div style="padding: 12px 15px; background-color: #ffffff;">
-    <p style="margin: 0 0 10px 0; padding: 8px 11px; background-color: #f8fafc; border-left: 3.5px solid #064E3B; border-radius: 4px; font-size: 12.5px; line-height: 1.55; color: #1e293b;">
-      আমি <b>${escapeHtml(applicantName)}</b> (${escapeHtml(applicantPhone)}), ${escapeHtml(applicantAddress)} থেকে <b>${escapeHtml(data.invitationType)}</b>-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
+  <div style="padding: 10px 14px; background-color: #ffffff;">
+    <p style="margin: 0 0 8px 0; padding: 7px 10px; background-color: #f8fafc; border-left: 3.5px solid #064E3B; border-radius: 4px; font-size: 12px; line-height: 1.5; color: #1e293b;">
+      আমি <b>${escapeHtml(applicantName)}</b> (${escapeHtml(applicantPhone)}), ${escapeHtml(applicantAddress)} থেকে <b>${escapeHtml(data.invitationType)}</b>${roleClause}-এর দাওয়াতে অংশগ্রহণের সদয় অনুমতি ও সময়সূচি প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।
     </p>
-    <div style="font-size: 12px; font-weight: 700; color: #064E3B; margin: 0 0 5px 0; border-left: 3.5px solid #064E3B; padding-left: 7px;">
+    <div style="font-size: 11.5px; font-weight: 700; color: #064E3B; margin: 0 0 5px 0; border-left: 3.5px solid #064E3B; padding-left: 7px;">
       আবেদনের সারসংক্ষেপ
     </div>
-    <table class="zf-print-table" cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; font-size: 11.5px; line-height: 1.38;">
+    <table class="zf-print-table" cellpadding="0" cellspacing="0" border="1" style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; font-size: 11px; line-height: 1.35;">
       <tbody>${rowsHtml}
       </tbody>
     </table>
-    <div style="margin-top: 10px; padding: 7px 10px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10.5px; color: #334155; text-align: center;">
+    <div style="margin-top: 8px; padding: 6px 10px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10.5px; color: #334155; text-align: center;">
       ইমেইল: <b>${escapeHtml(recipientEmail)}</b> &nbsp;|&nbsp; ওয়েবসাইট: <b>www.zikrullahfoundation.com</b>
     </div>
   </div>
@@ -1176,27 +1320,21 @@ export function generateFounderInvitationEmailContent(data: FounderInvitationDat
   const dynamicTitle = getDynamicInvitationHeaderTitle(data.invitationType);
   const { applicantName, applicantPhone, applicantAddress } = getCleanInvitationIntroParts(data);
   const subject = `[${dynamicTitle} • ${data.referenceCode}] ${data.institutionName}`;
+  const rows = buildInvitationSummaryRows(data);
+
+  const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  const toBnNum = (val: number) => String(val).replace(/\d/g, (d) => bnDigits[Number(d)]);
+  const roleText = data.speakerRole?.trim() ? ` (${data.speakerRole.trim()})` : '';
 
   const bodyLines = [
     `${dynamicTitle} (${data.referenceCode})`,
     '----------------------------------------',
-    `আমি ${applicantName} (${applicantPhone}), ${applicantAddress} থেকে ${data.invitationType}-এর দাওয়াতের জন্য বিনীত অনুরোধ জানাচ্ছি।`,
+    `আমি ${applicantName} (${applicantPhone}), ${applicantAddress} থেকে ${data.invitationType}${roleText}-এর দাওয়াতের জন্য বিনীত অনুরোধ জানাচ্ছি।`,
     '',
-    `১. আবেদনকারী: ${data.organizerNameAndRole}`,
-    `২. মোবাইল: ${data.phone}`,
-    `৩. তারিখ ও সময়: ${data.proposedDateTime.replace(/^প্রস্তাবিত তারিখ:\s*/, '')}`,
-    `৪. প্রতিষ্ঠান: ${data.institutionName}`,
-    `৫. ঠিকানা: ${data.venueAddressAndDistance}`,
-    data.chiefOrganizerInfo ? `৬. প্রধান আয়োজক: ${data.chiefOrganizerInfo}` : '',
-    data.expectedAudienceAndProtocol ? `৭. জনসমাগম ও বিষয়: ${data.expectedAudienceAndProtocol}` : '',
-    data.majlisDetails ? `৮. মাহফিল বিবরণ: ${data.majlisDetails}` : '',
-    data.travelHospitalityAssurance ? `৯. যাতায়াত ও নিরাপত্তা: ${data.travelHospitalityAssurance}` : '',
-    data.adminAndVolunteerInfo ? `১০. প্রশাসন ও ভলান্টিয়ার: ${data.adminAndVolunteerInfo}` : '',
-    data.religiousAndSocialContext ? `১১. প্রেক্ষাপট: ${data.religiousAndSocialContext}` : '',
-    `১২. ${data.hadiyaConfirmation}`,
+    ...rows.map(([label, value], idx) => `${toBnNum(idx + 1)}. ${label}: ${value}`),
     '',
-    `সময়: ${submissionTime} | ওয়েবসাইট: www.zikrullahfoundation.com`,
-  ].filter(Boolean);
+    `আবেদনের সময়: ${submissionTime} | ওয়েবসাইট: www.zikrullahfoundation.com`,
+  ];
 
   const body = bodyLines.join('\n');
   const htmlBody = generateFounderInvitationEmailHtml(data, submissionTime);
@@ -1214,25 +1352,15 @@ export async function sendFounderInvitationEmail(data: FounderInvitationData): P
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const submissionTime = formatBengaliDateTimeWithAmPm(new Date());
+  const rows = buildInvitationSummaryRows(data, submissionTime);
 
   const structuredFields: Record<string, string> = {
     'রেফারেন্স কোড': data.referenceCode,
-    'দাওয়াতের ধরন': data.invitationType,
-    'আবেদনকারীর নাম ও পদবি': data.organizerNameAndRole,
-    'মোবাইল নম্বর': data.phone,
-    'প্রস্তাবিত তারিখ': data.proposedDateTime,
-    'প্রোগ্রামের স্থান ও ঠিকানা': data.venueAddressAndDistance,
-    'মসজিদ / মাদরাসা / প্রতিষ্ঠান': data.institutionName,
-    ...(data.chiefOrganizerInfo ? { 'প্রধান আয়োজকের তথ্য': data.chiefOrganizerInfo } : {}),
-    ...(data.majlisDetails ? { 'মাহফিল ও আলোচনার বিবরণ': data.majlisDetails } : {}),
-    'প্রত্যাশিত শ্রোতা ও নিরাপত্তা': data.expectedAudienceAndProtocol,
-    'যাতায়াত ও ব্যবস্থাপনা': data.travelHospitalityAssurance,
-    ...(data.adminAndVolunteerInfo ? { 'প্রশাসন ও ভলান্টিয়ার': data.adminAndVolunteerInfo } : {}),
-    ...(data.religiousAndSocialContext ? { 'দলীয় ও সামাজিক প্রেক্ষাপট': data.religiousAndSocialContext } : {}),
-    'হাদিয়া ও সম্মাননা': data.hadiyaConfirmation,
-    'আবেদনের সময়': submissionTime,
-    'ওয়েবসাইট': 'https://www.zikrullahfoundation.com',
   };
+  for (const [label, value] of rows) {
+    structuredFields[label] = value;
+  }
+  structuredFields['ওয়েবসাইট'] = 'https://www.zikrullahfoundation.com';
 
   let sentViaWebhook = false;
   try {
@@ -1247,21 +1375,22 @@ export async function sendFounderInvitationEmail(data: FounderInvitationData): P
         body,
         formType: 'volunteer',
         submissionType: 'invitation',
-        name: data.organizerNameAndRole,
-        phone: data.phone,
-        address: data.venueAddressAndDistance,
-        fullAddress: data.venueAddressAndDistance,
+        name: data.applicantName?.trim() || data.organizerNameAndRole,
+        phone: data.applicantPhone?.trim() || data.phone,
+        address: data.applicantAddress?.trim() || data.venueAddressAndDistance,
+        fullAddress: data.applicantAddress?.trim() || data.venueAddressAndDistance,
         message: body,
         submissionTime,
         fields: structuredFields,
         data: {
           referenceCode: data.referenceCode,
-          name: data.organizerNameAndRole,
-          phone: data.phone,
+          name: data.applicantName?.trim() || data.organizerNameAndRole,
+          phone: data.applicantPhone?.trim() || data.phone,
           institutionName: data.institutionName,
           invitationType: data.invitationType,
+          speakerRole: data.speakerRole || '',
           proposedDateTime: data.proposedDateTime,
-          venueAddressAndDistance: data.venueAddressAndDistance,
+          venueAddressAndDistance: data.applicantAddress?.trim() || data.venueAddressAndDistance,
           submissionTime,
         },
       });
