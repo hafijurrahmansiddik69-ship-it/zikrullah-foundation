@@ -24,6 +24,7 @@ import {
   FOUNDATION_INFO,
 } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
+import { useImageLightbox } from '../context/ImageLightboxContext';
 import { ScrollReveal, RevealDelay, RevealDirection } from './ScrollReveal';
 
 type CommitteeModalTheme = 'green' | 'blue' | 'purple';
@@ -117,6 +118,8 @@ interface MemberAvatarProps {
 }
 
 const MemberAvatar: React.FC<MemberAvatarProps> = ({ member, displayName }) => {
+  const { isEn } = useLanguage();
+  const { openImage } = useImageLightbox();
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
@@ -127,10 +130,24 @@ const MemberAvatar: React.FC<MemberAvatarProps> = ({ member, displayName }) => {
           alt={displayName}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="w-full h-full rounded-full object-cover object-top"
+          onClick={(e) => {
+            e.stopPropagation();
+            openImage({
+              src: member.image!,
+              title: displayName,
+              caption: isEn ? member.role : member.roleBn,
+              alt: displayName,
+              filename: member.name || 'member',
+            });
+          }}
+          title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+          className="w-full h-full rounded-full object-cover object-top cursor-zoom-in"
         />
       ) : (
-        <div className="w-full h-full rounded-full bg-white flex items-center justify-center p-1.5 overflow-hidden">
+        <div
+          data-no-lightbox="true"
+          className="w-full h-full rounded-full bg-white flex items-center justify-center p-1.5 overflow-hidden"
+        >
           <img
             src={FOUNDATION_INFO.logoUrl}
             alt="Zikrullah Foundation Logo"

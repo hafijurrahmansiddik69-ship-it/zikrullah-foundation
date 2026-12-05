@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
+import { useImageLightbox } from '../context/ImageLightboxContext';
 import { ProjectsSection } from '../components/ProjectsSection';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { LeadershipCommitteeGrid } from '../components/LeadershipSection';
@@ -89,6 +90,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onOpenDonation
 }) => {
   const { t, isEn } = useLanguage();
+  const { openImage } = useImageLightbox();
   const [heroImgError, setHeroImgError] = useState(false);
   const [openMissionIndex, setOpenMissionIndex] = useState<number | null>(null);
   const [openVisionIndex, setOpenVisionIndex] = useState<number | null>(null);
@@ -616,7 +618,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 {/* Photo with Emerald Ring & Social Badge + Chairman Profile Button Beneath */}
                 <div className="flex flex-col items-center shrink-0 gap-2 sm:gap-3.5">
                   <div className="relative">
-                    <div className="w-[68px] h-[68px] sm:w-32 sm:h-32 rounded-full overflow-hidden border-[3px] sm:border-4 border-emerald-600 shadow-xl ring-[3px] sm:ring-4 ring-emerald-100/90 bg-slate-100">
+                    <div
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openImage({
+                          src: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg',
+                          title: isEn
+                            ? 'Hafizur Rahman Siddik (Bogura)'
+                            : 'হাফিজুর রহমান সিদ্দিক (বগুড়া)',
+                          caption: isEn
+                            ? 'Founder & Chairman, Zikrullah Foundation'
+                            : 'প্রতিষ্ঠাতা ও চেয়ারম্যান, জিকরুল্লাহ ফাউন্ডেশন',
+                          filename: 'hafizur-rahman-siddik-chairman',
+                        });
+                      }}
+                      title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                      className="w-[68px] h-[68px] sm:w-32 sm:h-32 rounded-full overflow-hidden border-[3px] sm:border-4 border-emerald-600 shadow-xl ring-[3px] sm:ring-4 ring-emerald-100/90 bg-slate-100 cursor-zoom-in"
+                    >
                       <img
                         src="https://res.cloudinary.com/dlklqihg6/image/upload/v1795547568/ipvnrmiwbzwq5oktrwi7.jpg"
                         alt="Hafizur Rahman Siddik (Bogura)"
@@ -802,6 +820,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <div className="flex flex-col items-center sm:items-start text-center sm:text-left font-solaiman">
                       <div className="mb-2 flex items-center justify-center sm:justify-start">
                         <img
+                          data-no-lightbox="true"
                           src="https://res.cloudinary.com/dlklqihg6/image/upload/v1791661214/vtbxogwfkuzaajs4ptv2.png"
                           alt={isEn ? 'Signature — Hafizur Rahman Siddik' : 'স্বাক্ষর — হাফিজুর রহমান সিদ্দিক'}
                           className="h-10 sm:h-12 md:h-13 w-auto max-w-[140px] sm:max-w-[160px] object-contain select-none transition-transform hover:scale-105 duration-300"

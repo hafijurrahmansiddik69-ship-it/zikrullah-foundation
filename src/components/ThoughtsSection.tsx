@@ -7,10 +7,15 @@ import {
   Clock,
   Check,
   Link2,
-  BookOpen
+  BookOpen,
+  Play,
+  ExternalLink,
+  Video,
+  Maximize2
 } from 'lucide-react';
 import { getSortedArticles, ArticleEntry } from '../data/articlesData';
 import { useLanguage } from '../context/LanguageContext';
+import { useImageLightbox, LightboxImageItem } from '../context/ImageLightboxContext';
 import { ScrollReveal } from './ScrollReveal';
 import { ModalEngagementBlocks } from './ModalEngagementBlocks';
 
@@ -64,6 +69,140 @@ const EditorialImage: React.FC<ImageWithFallbackProps> = ({
   );
 };
 
+interface ArticleVideoEmbedProps {
+  youtubeId: string;
+  youtubeUrl: string;
+  title: string;
+  subtitle?: string;
+  isShort?: boolean;
+  fallbackPoster?: string;
+  isEn: boolean;
+}
+
+const ArticleVideoEmbed: React.FC<ArticleVideoEmbedProps> = ({
+  youtubeId,
+  youtubeUrl,
+  title,
+  subtitle,
+  isShort = false,
+  fallbackPoster,
+  isEn
+}) => {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  return (
+    <div className="my-8 rounded-2xl bg-white border border-slate-200/85 overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.05)]">
+      <div className="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-[#f8faf9]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="w-8 h-8 rounded-lg bg-[#064E3B]/10 border border-[#064E3B]/15 text-[#064E3B] inline-flex items-center justify-center shrink-0">
+            <Video className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            {subtitle && (
+              <div className="text-[11px] font-semibold text-[#064E3B] leading-tight">
+                {subtitle}
+              </div>
+            )}
+            <h3 className="font-serif-bn font-bold text-sm sm:text-base text-[#0F172A] truncate">
+              {title}
+            </h3>
+          </div>
+        </div>
+
+        <a
+          href={youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#064E3B] hover:text-[#043927] transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>{isEn ? 'YouTube' : 'ইউটিউব'}</span>
+          <ExternalLink className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div className={isShort ? 'p-4 sm:p-6 bg-slate-50/70 flex justify-center' : 'bg-[#0F172A]'}>
+        <div
+          className={
+            isShort
+              ? 'relative w-full max-w-[310px] sm:max-w-[340px] aspect-[9/16] rounded-xl overflow-hidden bg-[#0F172A] border border-slate-200 shadow-sm'
+              : 'relative w-full aspect-video bg-[#0F172A] overflow-hidden'
+          }
+        >
+          {isPlaying ? (
+            <iframe
+              className="w-full h-full border-0"
+              src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`}
+              title={title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setIsPlaying(true)}
+              className="w-full h-full relative group cursor-pointer block text-left focus:outline-none"
+              aria-label={isEn ? `Play video: ${title}` : `ভিডিও চালু করুন: ${title}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+                alt={title}
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  if (fallbackPoster) {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallbackPoster;
+                  }
+                }}
+                className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10 group-hover:via-black/35 transition-colors" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="w-15 h-15 rounded-full bg-[#064E3B]/95 group-hover:bg-[#064E3B] border-2 border-white text-white flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
+                  <Play className="w-6 h-6 ml-0.5" aria-hidden="true" />
+                </span>
+              </div>
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-center">
+                <span className="px-3 py-1 rounded-md bg-black/65 text-white text-xs font-medium backdrop-blur-xs">
+                  {isEn ? 'Click to Play Video' : 'সরাসরি প্লে করুন'}
+                </span>
+              </div>
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="px-4 sm:px-6 py-3 border-t border-slate-100 bg-white flex flex-wrap items-center justify-between gap-3 text-xs">
+        <button
+          type="button"
+          onClick={() => setIsPlaying(true)}
+          className="inline-flex items-center gap-1.5 font-bold text-[#064E3B] hover:text-[#043927] cursor-pointer"
+        >
+          <Play className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>
+            {isPlaying
+              ? isEn
+                ? 'Playing Now'
+                : 'ভিডিও চলছে'
+              : isEn
+                ? 'Watch Here'
+                : 'এখানেই দেখুন'}
+          </span>
+        </button>
+
+        <a
+          href={youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#064E3B] font-medium transition-colors"
+        >
+          <span>{isEn ? 'Watch on YouTube' : 'ইউটিউবে দেখুন'}</span>
+          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  );
+};
+
 interface ThoughtsSectionProps {
   onOpenDonation?: () => void;
   onOpenVolunteer?: () => void;
@@ -74,7 +213,52 @@ export const ThoughtsSection: React.FC<ThoughtsSectionProps> = ({
   onOpenVolunteer
 }) => {
   const { isEn } = useLanguage();
+  const { openGallery } = useImageLightbox();
   const [viewMode, setViewMode] = useState<'grid' | 'archive' | 'article'>('grid');
+
+  const getArticleGalleryItems = (article: ArticleEntry): LightboxImageItem[] => {
+    const title = isEn ? article.titleEn : article.titleBn;
+    const list: LightboxImageItem[] = [
+      {
+        src: article.bannerImage,
+        alt: isEn ? article.bannerAltEn : article.bannerAltBn,
+        title,
+        caption: isEn ? article.bannerAltEn : article.bannerAltBn,
+        filename: `${article.slug}-cover`
+      }
+    ];
+    let photoIdx = 1;
+    for (const block of article.blocks) {
+      if (block.type === 'image') {
+        photoIdx += 1;
+        list.push({
+          src: block.src,
+          alt: isEn ? block.altEn : block.altBn,
+          title,
+          caption: (isEn ? block.captionEn || block.altEn : block.captionBn || block.altBn),
+          filename: `${article.slug}-${photoIdx}`
+        });
+      } else if (block.type === 'gallery') {
+        for (const item of block.items) {
+          photoIdx += 1;
+          list.push({
+            src: item.src,
+            alt: isEn ? item.altEn : item.altBn,
+            title,
+            caption: (isEn ? item.captionEn || item.altEn : item.captionBn || item.altBn),
+            filename: `${article.slug}-${photoIdx}`
+          });
+        }
+      }
+    }
+    return list;
+  };
+
+  const openArticlePhoto = (article: ArticleEntry, targetSrc: string) => {
+    const gallery = getArticleGalleryItems(article);
+    const foundIndex = gallery.findIndex((item) => item.src === targetSrc);
+    openGallery(gallery, foundIndex >= 0 ? foundIndex : 0);
+  };
   const [previousView, setPreviousView] = useState<'grid' | 'archive'>('grid');
   const [selectedArticle, setSelectedArticle] = useState<ArticleEntry | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -205,14 +389,27 @@ export const ThoughtsSection: React.FC<ThoughtsSectionProps> = ({
                   className="w-full h-full bg-white rounded-xl sm:rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-xl hover:border-emerald-900/20 active:scale-[0.985] transition-all duration-200 sm:hover:-translate-y-1 flex flex-col justify-between cursor-pointer group"
                 >
                 <div>
-                  {/* Top Banner Image */}
-                  <div className="aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                  {/* Top Banner Image (click opens full image lightbox + download) */}
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openArticlePhoto(article, article.bannerImage);
+                    }}
+                    title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                    className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden cursor-zoom-in group/photo"
+                  >
                     <EditorialImage
                       src={article.bannerImage}
                       alt={isEn ? article.bannerAltEn : article.bannerAltBn}
                       fallbackTitle={title}
-                      className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center group-hover/photo:scale-105 transition-transform duration-500"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2 right-2 p-1.5 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
                   </div>
 
                   {/* Card Content */}
@@ -335,15 +532,28 @@ export const ThoughtsSection: React.FC<ThoughtsSectionProps> = ({
                     className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-lg hover:border-emerald-900/20 active:scale-[0.985] transition-all duration-200 sm:hover:-translate-y-0.5 flex flex-col justify-between cursor-pointer group"
                   >
                     <div>
-                      <div className="aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                      <div
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openArticlePhoto(article, article.bannerImage);
+                        }}
+                        title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                        className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden cursor-zoom-in group/photo"
+                      >
                         <EditorialImage
                           src={article.bannerImage}
                           alt={isEn ? article.bannerAltEn : article.bannerAltBn}
                           fallbackTitle={title}
                           className={`w-full h-full object-cover ${
                             article.id === 'art-journey-since-jan-2023' ? 'object-top' : 'object-center'
-                          } group-hover:scale-103 transition-transform duration-500`}
+                          } group-hover/photo:scale-105 transition-transform duration-500`}
                         />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-2 right-2 p-1.5 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                        </span>
                       </div>
 
                       <div className="p-3 sm:p-5 md:p-6 pb-2 sm:pb-3">
@@ -449,22 +659,42 @@ export const ThoughtsSection: React.FC<ThoughtsSectionProps> = ({
             {/* Large Banner Image */}
             <figure className="mb-8 sm:mb-10">
               {selectedArticle.id === 'art-journey-since-jan-2023' ? (
-                <div className="w-full rounded-2xl overflow-hidden bg-gradient-to-b from-emerald-50/70 to-slate-100/80 border border-slate-200/80 flex items-center justify-center p-2 sm:p-4">
+                <div
+                  onClick={() => openArticlePhoto(selectedArticle, selectedArticle.bannerImage)}
+                  title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                  className="relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-emerald-50/70 to-slate-100/80 border border-slate-200/80 flex items-center justify-center p-2 sm:p-4 cursor-zoom-in group/photo"
+                >
                   <EditorialImage
                     src={selectedArticle.bannerImage}
                     alt={isEn ? selectedArticle.bannerAltEn : selectedArticle.bannerAltBn}
                     fallbackTitle={isEn ? selectedArticle.titleEn : selectedArticle.titleBn}
                     className="max-h-[460px] sm:max-h-[520px] w-auto max-w-full rounded-xl object-contain shadow-sm"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 p-2 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
                 </div>
               ) : (
-                <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                <div
+                  onClick={() => openArticlePhoto(selectedArticle, selectedArticle.bannerImage)}
+                  title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                  className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 cursor-zoom-in group/photo"
+                >
                   <EditorialImage
                     src={selectedArticle.bannerImage}
                     alt={isEn ? selectedArticle.bannerAltEn : selectedArticle.bannerAltBn}
                     fallbackTitle={isEn ? selectedArticle.titleEn : selectedArticle.titleBn}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center group-hover/photo:scale-102 transition-transform duration-500"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 p-2 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
                 </div>
               )}
               <figcaption className="text-xs text-slate-500 italic mt-2.5 text-center">
@@ -507,13 +737,23 @@ export const ThoughtsSection: React.FC<ThoughtsSectionProps> = ({
                 if (block.type === 'image') {
                   return (
                     <figure key={index} className="my-8">
-                      <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                      <div
+                        onClick={() => openArticlePhoto(selectedArticle, block.src)}
+                        title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                        className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 cursor-zoom-in group/photo"
+                      >
                         <EditorialImage
                           src={block.src}
                           alt={isEn ? block.altEn : block.altBn}
                           fallbackTitle={isEn ? block.altEn : block.altBn}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-cover object-center group-hover/photo:scale-103 transition-transform duration-500"
                         />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                        >
+                          <Maximize2 className="w-4 h-4" />
+                        </span>
                       </div>
                       {(block.captionBn || block.captionEn) && (
                         <figcaption className="text-xs text-slate-500 italic mt-2.5">
@@ -521,6 +761,58 @@ export const ThoughtsSection: React.FC<ThoughtsSectionProps> = ({
                         </figcaption>
                       )}
                     </figure>
+                  );
+                }
+
+                if (block.type === 'gallery') {
+                  return (
+                    <div
+                      key={index}
+                      className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
+                    >
+                      {block.items.map((img, imgIdx) => (
+                        <figure key={imgIdx} className="m-0">
+                          <div
+                            onClick={() => openArticlePhoto(selectedArticle, img.src)}
+                            title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                            className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 cursor-zoom-in group/photo"
+                          >
+                            <EditorialImage
+                              src={img.src}
+                              alt={isEn ? img.altEn : img.altBn}
+                              fallbackTitle={isEn ? img.altEn : img.altBn}
+                              className="w-full h-full object-cover object-center group-hover/photo:scale-105 transition-transform duration-500"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                            >
+                              <Maximize2 className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                          {(img.captionBn || img.captionEn) && (
+                            <figcaption className="text-xs text-slate-500 italic mt-2 leading-relaxed">
+                              {isEn ? img.captionEn : img.captionBn}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  );
+                }
+
+                if (block.type === 'video') {
+                  return (
+                    <ArticleVideoEmbed
+                      key={`${selectedArticle.id}-video-${index}`}
+                      youtubeId={block.youtubeId}
+                      youtubeUrl={block.youtubeUrl}
+                      title={isEn ? block.titleEn : block.titleBn}
+                      subtitle={isEn ? block.subtitleEn : block.subtitleBn}
+                      isShort={block.isShort}
+                      fallbackPoster={block.fallbackPoster}
+                      isEn={isEn}
+                    />
                   );
                 }
 

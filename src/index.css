@@ -814,3 +814,15 @@ body.lang-en .font-bornomala {
 .animate-page-flight-veil {
   animation: pageFlightVeil 0.36s ease-out forwards;
 }
+
+/* Indicate click-to-enlarge on standalone content photos */
+main img:not([data-no-lightbox="true"]):not(.pointer-events-none) {
+  cursor: zoom-in;
+}
+
+main button img,
+main a img,
+main [data-no-lightbox="true"] img,
+.zf-lightbox-root img {
+  cursor: inherit;
+}

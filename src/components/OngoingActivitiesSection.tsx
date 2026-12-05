@@ -12,10 +12,12 @@ import {
   Calendar,
   MapPin,
   Share2,
-  Check
+  Check,
+  Maximize2
 } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
+import { useImageLightbox, LightboxImageItem } from '../context/ImageLightboxContext';
 import { ScrollReveal, RevealDirection, RevealDelay } from './ScrollReveal';
 import { ModalEngagementBlocks } from './ModalEngagementBlocks';
 
@@ -359,6 +361,23 @@ export const OngoingActivitiesSection: React.FC<OngoingActivitiesSectionProps> =
   onOpenVolunteer
 }) => {
   const { isEn } = useLanguage();
+  const { openGallery } = useImageLightbox();
+
+  const openProjectPhoto = (project: OngoingProjectItem, targetIndex = 0) => {
+    const title = isEn ? project.titleEn : project.titleBn;
+    const rawUrls = [project.image, ...(project.galleryImages || [])].filter(Boolean);
+    const uniqueUrls = Array.from(new Set(rawUrls));
+    const galleryItems: LightboxImageItem[] = uniqueUrls.map((url, idx) => ({
+      src: url,
+      alt: title,
+      title,
+      caption: isEn ? project.locationEn : project.locationBn,
+      filename: `${project.id}-${idx + 1}`,
+    }));
+    const targetUrl = rawUrls[targetIndex] || uniqueUrls[0];
+    const resolvedIdx = Math.max(0, uniqueUrls.indexOf(targetUrl));
+    openGallery(galleryItems, resolvedIdx);
+  };
   const [selectedProject, setSelectedProject] = useState<OngoingProjectItem | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -439,12 +458,19 @@ export const OngoingActivitiesSection: React.FC<OngoingActivitiesSectionProps> =
                   className="w-full h-full bg-white rounded-xl sm:rounded-2xl md:rounded-3xl border border-slate-200/85 shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-xl hover:border-emerald-900/20 active:scale-[0.985] transition-all duration-200 flex flex-col justify-between overflow-hidden group cursor-pointer sm:hover:-translate-y-1"
                 >
                 <div>
-                  {/* Top Image Container */}
-                  <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                  {/* Top Image Container (click opens full image lightbox + download) */}
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openProjectPhoto(project, 0);
+                    }}
+                    title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                    className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden cursor-zoom-in group/photo"
+                  >
                     <img
                       src={project.image}
                       alt={isEn ? project.titleEn : project.titleBn}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover/photo:scale-105"
                       loading="lazy"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src = 'https://res.cloudinary.com/dlklqihg6/image/upload/v1792153191/wi0sp7ihynsemd1lmooq.jpg';
@@ -461,8 +487,19 @@ export const OngoingActivitiesSection: React.FC<OngoingActivitiesSectionProps> =
                       </span>
                     </div>
 
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2 right-2 sm:top-3.5 sm:right-3.5 z-10 p-1.5 rounded-lg bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity backdrop-blur-xs"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
+
                     {/* Small Circular White Frame with Foundation Logo on Bottom Right */}
-                    <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-10 w-6 h-6 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-white p-0.5 shadow-md sm:shadow-lg border border-slate-100 flex items-center justify-center overflow-hidden">
+                    <div
+                      data-no-lightbox="true"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 z-10 w-6 h-6 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-white p-0.5 shadow-md sm:shadow-lg border border-slate-100 flex items-center justify-center overflow-hidden"
+                    >
                       <img
                         src={FOUNDATION_INFO.logoUrl}
                         alt="Zikrullah Foundation"
@@ -552,7 +589,11 @@ export const OngoingActivitiesSection: React.FC<OngoingActivitiesSectionProps> =
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Banner Image */}
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-slate-900 overflow-hidden shrink-0 group">
+            <div
+              onClick={() => openProjectPhoto(selectedProject, 0)}
+              title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+              className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-slate-900 overflow-hidden shrink-0 group cursor-zoom-in"
+            >
               <img
                 src={selectedProject.image}
                 alt={isEn ? selectedProject.titleEn : selectedProject.titleBn}
@@ -574,7 +615,10 @@ export const OngoingActivitiesSection: React.FC<OngoingActivitiesSectionProps> =
               {/* Close Button on Top Right */}
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedProject(null);
+                }}
                 className="absolute top-3.5 right-3.5 text-white/90 hover:text-white cursor-pointer z-20 p-2 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 transition-all active:scale-95 shadow-lg"
                 aria-label={isEn ? 'Close modal' : 'বন্ধ করুন'}
               >
@@ -656,12 +700,23 @@ export const OngoingActivitiesSection: React.FC<OngoingActivitiesSectionProps> =
                   </h4>
                   <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                     {selectedProject.galleryImages.map((imgUrl, imgIdx) => (
-                      <div key={imgIdx} className="aspect-4/3 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                      <div
+                        key={imgIdx}
+                        onClick={() => openProjectPhoto(selectedProject, imgIdx + 1)}
+                        title={isEn ? 'Click to view full photo' : 'সম্পূর্ণ ছবি দেখতে ক্লিক করুন'}
+                        className="relative aspect-4/3 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 cursor-zoom-in group/photo"
+                      >
                         <img
                           src={imgUrl}
-                          alt="Activity preview"
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          alt={isEn ? selectedProject.titleEn : selectedProject.titleBn}
+                          className="w-full h-full object-cover group-hover/photo:scale-105 transition-transform duration-300"
                         />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-1.5 right-1.5 p-1 rounded-md bg-black/55 text-white opacity-0 group-hover/photo:opacity-100 transition-opacity"
+                        >
+                          <Maximize2 className="w-3 h-3" />
+                        </span>
                       </div>
                     ))}
                   </div>

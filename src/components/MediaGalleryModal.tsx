@@ -7,8 +7,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
+  Download,
+  Check,
+  Loader2,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { downloadImageFile } from '../context/ImageLightboxContext';
 import {
   GALLERY_CATEGORIES,
   getGalleryMediaItems,
@@ -27,6 +31,7 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
   const [activeCategory, setActiveCategory] = useState<GalleryCategoryId>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedIds, setFailedIds] = useState<Record<string, boolean>>({});
+  const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'done'>('idle');
 
   const galleryItems = useMemo(() => getGalleryMediaItems(), [isOpen]);
 
@@ -78,8 +83,18 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
   const activeLightboxItem: GalleryMediaItem | null =
     lightboxIndex !== null && filteredItems[lightboxIndex] ? filteredItems[lightboxIndex] : null;
 
+  const handleDownloadActive = async (item: GalleryMediaItem) => {
+    if (downloadState === 'loading') return;
+    const src = failedIds[item.id] ? FOUNDATION_INFO.logoUrl : item.src;
+    setDownloadState('loading');
+    await downloadImageFile(src, item.titleEn || item.id);
+    setDownloadState('done');
+    window.setTimeout(() => setDownloadState('idle'), 2400);
+  };
+
   return (
     <div
+      data-no-lightbox="true"
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
@@ -303,17 +318,47 @@ export const MediaGalleryModal: React.FC<MediaGalleryModalProps> = ({ isOpen, on
             setLightboxIndex(null);
           }}
         >
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxIndex(null);
-            }}
-            className="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer z-20 transition-colors"
-            aria-label={isEn ? 'Close preview' : 'প্রিভিউ বন্ধ করুন'}
+          <div
+            className="absolute top-4 right-4 flex items-center gap-2 z-20"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X className="w-6 h-6" />
-          </button>
+            <button
+              type="button"
+              onClick={() => handleDownloadActive(activeLightboxItem)}
+              disabled={downloadState === 'loading'}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#064E3B] hover:bg-[#047857] active:scale-95 text-white text-xs sm:text-sm font-bold border border-emerald-400/40 shadow-lg transition-all cursor-pointer whitespace-nowrap disabled:opacity-75"
+              aria-label={isEn ? 'Download photo' : 'ছবি ডাউনলোড করুন'}
+            >
+              {downloadState === 'loading' ? (
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+              ) : downloadState === 'done' ? (
+                <Check className="w-4 h-4 text-[#F59E0B] shrink-0" aria-hidden="true" />
+              ) : (
+                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>
+                {downloadState === 'loading'
+                  ? isEn
+                    ? 'Downloading...'
+                    : 'ডাউনলোড হচ্ছে...'
+                  : downloadState === 'done'
+                    ? isEn
+                      ? 'Downloaded'
+                      : 'ডাউনলোড হয়েছে'
+                    : isEn
+                      ? 'Download'
+                      : 'ডাউনলোড করুন'}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/15 cursor-pointer transition-colors"
+              aria-label={isEn ? 'Close preview' : 'প্রিভিউ বন্ধ করুন'}
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
           {filteredItems.length > 1 && (
             <>

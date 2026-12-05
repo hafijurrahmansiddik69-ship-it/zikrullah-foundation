@@ -24,6 +24,27 @@ export type ArticleBlock =
       altEn: string;
       captionBn?: string;
       captionEn?: string;
+    }
+  | {
+      type: 'gallery';
+      items: Array<{
+        src: string;
+        altBn: string;
+        altEn: string;
+        captionBn?: string;
+        captionEn?: string;
+      }>;
+    }
+  | {
+      type: 'video';
+      youtubeId: string;
+      youtubeUrl: string;
+      titleBn: string;
+      titleEn: string;
+      subtitleBn?: string;
+      subtitleEn?: string;
+      isShort?: boolean;
+      fallbackPoster?: string;
     };
 
 export interface ArticleEntry {
@@ -76,6 +97,83 @@ export function getSortedArticles(): ArticleEntry[] {
 }
 
 export const ARTICLES_DATA: ArticleEntry[] = [
+  {
+    id: 'art-30-families-smile-hadiya-2026',
+    slug: '30-families-smile-fish-hadiya-december-2026',
+    publishedAt: '2026-12-05',
+    titleBn: '৩০ টি পরিবারের মুখে তৃপ্তির হাসি!',
+    titleEn: 'Smiles of Contentment on the Faces of 30 Families!',
+    excerptBn:
+      'হাট-বাজারে গেলে এমন অনেক মানুষ দেখা যায়, যাঁরা পুষ্টিকর মাছ বা ভালো খাবারের দিকে অসহায় চোখে তাকিয়ে থাকেন, দাম জিজ্ঞেস করেন—কিন্তু কেনার সামর্থ্য থাকে না। পকেটে বারবার হাত দিয়ে নীরবে পিছিয়ে আসেন! সরেজমিনে খুঁজে খুঁজে এমনই ৩০টি পরিবারের দরজায় পৌঁছে দিয়েছি আমাদের ভালোবাসা ও সম্মানের ‘হাদিয়া’।',
+    excerptEn:
+      'At local markets, many people look longingly at nutritious fish and wholesome food, ask the price, yet quietly step back because they cannot afford it. Through direct field verification, we delivered our gift of love and dignity to the doorsteps of 30 such families.',
+    categoryBn: 'মাঠপর্যায়ের অভিজ্ঞতা',
+    categoryEn: 'Field Experience',
+    dateBn: '৫ ডিসেম্বর ২০২৬',
+    dateEn: '5 December 2026',
+    readTimeBn: '২ মিনিট পাঠ',
+    readTimeEn: '2 min read',
+    locationBn: 'বগুড়া, বাংলাদেশ',
+    locationEn: 'Bogura, Bangladesh',
+    authorBn: 'মাঠপর্যায় ও সম্পাদনা ডেস্ক, জিকরুল্লাহ ফাউন্ডেশন',
+    authorEn: 'Field & Editorial Desk, Zikrullah Foundation',
+    bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1796477050/yzefaa0i2ul2xvds83xr.jpg',
+    bannerAltBn: '৩০টি পরিবারের মাঝে ভালোবাসা ও সম্মানের হাদিয়া পৌঁছে দেওয়ার মুহূর্ত',
+    bannerAltEn: 'Delivering gifts of nutritious fish with dignity to 30 verified families',
+    blocks: [
+      {
+        type: 'paragraph',
+        textBn:
+          'হাট-বাজারে গেলে এমন অনেক মানুষ দেখা যায়, যাঁরা পুষ্টিকর মাছ বা ভালো খাবারের দিকে অসহায় চোখে তাকিয়ে থাকেন, দাম জিজ্ঞেস করেন—কিন্তু কেনার সামর্থ্য থাকে না। পকেটে বারবার হাত দিয়ে নীরবে পিছিয়ে আসেন!',
+        textEn:
+          'At local markets, you often see people looking helplessly at nutritious fish or good food—they ask the price, yet lack the means to buy it. Checking their pockets again and again, they quietly step back.'
+      },
+      {
+        type: 'paragraph',
+        textBn:
+          'সরেজমিনে খুঁজে খুঁজে এমনই ৩০টি পরিবারের দরজায় পৌঁছে দিয়েছি আমাদের ভালোবাসা ও সম্মানের ‘হাদিয়া’। তাঁদের মুখে ফুটে ওঠা তৃপ্তির হাসিই আমাদের কাছে সবচেয়ে বড় প্রাপ্তি।',
+        textEn:
+          'Through direct field visits, we identified 30 such families and delivered our gift of love and respect directly to their doorsteps. The smile of quiet contentment on their faces is our greatest reward.'
+      },
+      {
+        type: 'gallery',
+        items: [
+          {
+            src: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1796477129/qnibm7wpgtx92casiiua.jpg',
+            altBn: 'প্রতিটি পরিবারের জন্য পরিপাটিভাবে মাছ প্যাকিং ও সিল করার কার্যক্রম',
+            altEn: 'Neatly packing and sealing fish portions for each of the 30 families',
+            captionBn: 'চিত্র ১: প্রতিটি পরিবারের জন্য আলাদাভাবে মাছ প্যাকিং ও প্রস্তুতির মুহূর্ত।',
+            captionEn: 'Fig. 1: Carefully sorting and packing fish portions for each household.'
+          },
+          {
+            src: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1796477094/jvvysiz0wo4bldl51wgb.jpg',
+            altBn: 'যাচাইকৃত পরিবারগুলোর মাঝে সম্মানের সাথে হাদিয়া বিতরণ',
+            altEn: 'Distributing food gifts with dignity to verified families',
+            captionBn: 'চিত্র ২: সরেজমিন অনুসন্ধানে নির্বাচিত পরিবারগুলোর মাঝে হাদিয়া বিতরণ।',
+            captionEn: 'Fig. 2: Hand-delivering gifts to families selected through field verification.'
+          }
+        ]
+      },
+      {
+        type: 'paragraph',
+        textBn:
+          'সরেজমিনে বিতরণের আগে প্রতিটি পরিবারের জন্য মাছ পরিপাটিভাবে আলাদা করে প্যাকিং ও সিল করার কাজ সম্পন্ন করা হয়েছে। যাচাই-বাছাই ও সরেজমিন অনুসন্ধানের মাধ্যমে নির্বাচিত ৩০টি পরিবারের ঘরে সম্মান ও ভালোবাসার সাথে এই হাদিয়া পৌঁছে দেওয়া হয়েছে।',
+        textEn:
+          'Before field distribution, fish for every household was neatly separated, packed, and sealed. Through careful verification and ground-level assessment, these gifts were delivered with honor and warmth directly to 30 selected homes.'
+      },
+      {
+        type: 'video',
+        youtubeId: '04F3dBtUvj8',
+        youtubeUrl: 'https://youtube.com/shorts/04F3dBtUvj8?si=hd7oCVOQQxNhQGVE',
+        titleBn: 'হাদিয়া প্যাকেজিং চলছে!',
+        titleEn: 'Gift Packaging in Progress!',
+        subtitleBn: 'মাঠপর্যায়ের ভিডিও ক্লিপ',
+        subtitleEn: 'Field Video Clip',
+        isShort: true,
+        fallbackPoster: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1796477129/qnibm7wpgtx92casiiua.jpg'
+      }
+    ]
+  },
   {
     id: 'art-aliar-hat-medical-camp-2023',
     slug: 'aliar-hat-fazil-madrasah-free-medical-camp-2023',

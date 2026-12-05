@@ -19,6 +19,7 @@ import { FounderProfilePage } from './pages/FounderProfilePage';
 import { QuickEngagementBar } from './components/QuickEngagementBar';
 import { Heart, Mic } from 'lucide-react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { ImageLightboxProvider } from './context/ImageLightboxContext';
 
 function MainApp() {
   const { isEn } = useLanguage();
@@ -367,7 +368,9 @@ function MainApp() {
 export function App() {
   return (
     <LanguageProvider>
-      <MainApp />
+      <ImageLightboxProvider>
+        <MainApp />
+      </ImageLightboxProvider>
     </LanguageProvider>
   );
 }
