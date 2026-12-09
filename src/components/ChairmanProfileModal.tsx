@@ -130,7 +130,7 @@ export const ChairmanProfileModal: React.FC<ChairmanProfileModalProps> = ({
                   <span className="absolute -inset-1 rounded-full bg-white/15 blur-xs animate-pulse" />
                   <Mic className="w-4 h-4 text-white animate-mic-twinkle relative z-10" />
                 </span>
-                <span>{isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}</span>
+                <span>{isEn ? 'Invite for Da’wah' : 'দাওয়াতের জন্য আবেদন'}</span>
               </button>
             </div>
           </div>
@@ -163,7 +163,7 @@ export const ChairmanProfileModal: React.FC<ChairmanProfileModalProps> = ({
               <span className="absolute inset-0 rounded-full bg-white/35 animate-ping" />
               <Mic className="w-4 h-4 text-white animate-mic-twinkle relative z-10" />
             </span>
-            <span>{isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}</span>
+            <span>{isEn ? 'Invite for Da’wah' : 'দাওয়াতের জন্য আবেদন'}</span>
           </button>
         </div>
       </div>

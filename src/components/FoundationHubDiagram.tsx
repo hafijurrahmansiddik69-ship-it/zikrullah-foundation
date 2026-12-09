@@ -263,9 +263,10 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
           </filter>
         </defs>
 
-        {/* LAYER 1: 7 Clickable White-Interior Petals with Vivid Borders, Chamfered Throat & Animated White Dashes */}
-        {petals.map((petal) => {
+        {/* LAYER 1: 7 Clickable White-Interior Petals blooming sequentially clockwise from 'প্রতিষ্ঠার প্রেক্ষাপট' */}
+        {petals.map((petal, petalIndex) => {
           const isHovered = hoveredId === petal.id;
+          const petalEnterDelay = `${(0.72 + petalIndex * 0.15).toFixed(2)}s`;
           const petalPath = buildModernPetalPath(
             cx,
             cy,
@@ -299,186 +300,204 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
           return (
             <g
               key={petal.id}
-              role="button"
-              tabIndex={0}
-              aria-label={isEn ? petal.ariaEn : petal.ariaBn}
-              onClick={petal.onClick}
-              onKeyDown={(e) => handleKeyDown(e, petal.onClick)}
-              onMouseEnter={() => setHoveredId(petal.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className="cursor-pointer focus:outline-none"
+              className="hub-petal-enter"
               style={{
-                transform: isHovered ? 'scale(1.028)' : 'scale(1)',
+                animationDelay: petalEnterDelay,
                 transformOrigin: `${cx}px ${cy}px`,
-                transition: 'transform 190ms cubic-bezier(0.16, 1, 0.3, 1)',
               }}
-              filter={isHovered ? 'url(#petalFloatingHoverShadow)' : undefined}
             >
-              {/* Pure White Petal Interior */}
-              <path d={petalPath} fill="#ffffff" />
-
-              {/* Solid Colored Chamfered Connector Throat */}
-              <path d={bridgePath} fill={petal.color} />
-
-              {/* Smooth Moving White Dashes (- - -) traveling from Petal Base toward the Center Ring */}
-              <g className="pointer-events-none">
-                {trackOffsets.map((offsetDeg, idx) => {
-                  const trackAngle = petal.angleDeg + offsetDeg;
-                  const pStart = polarPoint(
-                    cx,
-                    cy,
-                    offsetDeg === 0 ? rBridgeCap - 3 : rBridgeShoulder - 2,
-                    trackAngle
-                  );
-                  const pEnd = polarPoint(cx, cy, rCircleOuter - 2, trackAngle);
-                  return (
-                    <line
-                      key={idx}
-                      x1={pStart.x}
-                      y1={pStart.y}
-                      x2={pEnd.x}
-                      y2={pEnd.y}
-                      stroke="#ffffff"
-                      strokeWidth={offsetDeg === 0 ? 2.2 : 1.6}
-                      strokeLinecap="round"
-                      strokeDasharray="5 7"
-                      strokeOpacity={isHovered ? 0.96 : 0.72}
-                      className="animate-petal-dash-flow"
-                    />
-                  );
-                })}
-              </g>
-
-              {/* Colored Outer Petal Border */}
-              <path
-                d={petalPath}
-                fill="none"
-                stroke={petal.color}
-                strokeWidth={isHovered ? 6 : 5.4}
-                strokeLinejoin="round"
-              />
-
-              {/* Subtle Animated White Dash Accent (- - -) along the Petal Rim */}
-              <path
-                d={petalPath}
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth={isHovered ? 2.1 : 1.6}
-                strokeLinecap="round"
-                strokeDasharray="6 14"
-                strokeOpacity={isHovered ? 0.9 : 0.48}
-                className="animate-petal-dash-border pointer-events-none"
-              />
-
-              {/* Larger, Sharp Horizontal Bengali/English Label inside Pure White Interior */}
-              <text
-                x={labelCenter.x}
-                y={firstLineY}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill={petal.textColor}
-                fontSize={fontSize}
-                fontWeight="700"
-                className={isEn ? 'font-sans' : 'font-serif-bn'}
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={isEn ? petal.ariaEn : petal.ariaBn}
+                onClick={petal.onClick}
+                onKeyDown={(e) => handleKeyDown(e, petal.onClick)}
+                onMouseEnter={() => setHoveredId(petal.id)}
+                onMouseLeave={() => setHoveredId(null)}
+                className="cursor-pointer focus:outline-none"
+                style={{
+                  transform: isHovered ? 'scale(1.028)' : 'scale(1)',
+                  transformOrigin: `${cx}px ${cy}px`,
+                  transition: 'transform 190ms cubic-bezier(0.16, 1, 0.3, 1)',
+                }}
+                filter={isHovered ? 'url(#petalFloatingHoverShadow)' : undefined}
               >
-                {lines.map((line, idx) => (
-                  <tspan
-                    key={idx}
-                    x={labelCenter.x}
-                    dy={idx === 0 ? 0 : lineHeight}
-                  >
-                    {line}
-                  </tspan>
-                ))}
-              </text>
+                {/* Pure White Petal Interior */}
+                <path d={petalPath} fill="#ffffff" />
+
+                {/* Solid Colored Chamfered Connector Throat */}
+                <path d={bridgePath} fill={petal.color} />
+
+                {/* Smooth Moving White Dashes (- - -) traveling from Petal Base toward the Center Ring */}
+                <g className="pointer-events-none">
+                  {trackOffsets.map((offsetDeg, idx) => {
+                    const trackAngle = petal.angleDeg + offsetDeg;
+                    const pStart = polarPoint(
+                      cx,
+                      cy,
+                      offsetDeg === 0 ? rBridgeCap - 3 : rBridgeShoulder - 2,
+                      trackAngle
+                    );
+                    const pEnd = polarPoint(cx, cy, rCircleOuter - 2, trackAngle);
+                    return (
+                      <line
+                        key={idx}
+                        x1={pStart.x}
+                        y1={pStart.y}
+                        x2={pEnd.x}
+                        y2={pEnd.y}
+                        stroke="#ffffff"
+                        strokeWidth={offsetDeg === 0 ? 2.2 : 1.6}
+                        strokeLinecap="round"
+                        strokeDasharray="5 7"
+                        strokeOpacity={isHovered ? 0.96 : 0.72}
+                        className="animate-petal-dash-flow"
+                      />
+                    );
+                  })}
+                </g>
+
+                {/* Colored Outer Petal Border */}
+                <path
+                  d={petalPath}
+                  fill="none"
+                  stroke={petal.color}
+                  strokeWidth={isHovered ? 6 : 5.4}
+                  strokeLinejoin="round"
+                />
+
+                {/* Subtle Animated White Dash Accent (- - -) along the Petal Rim */}
+                <path
+                  d={petalPath}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={isHovered ? 2.1 : 1.6}
+                  strokeLinecap="round"
+                  strokeDasharray="6 14"
+                  strokeOpacity={isHovered ? 0.9 : 0.48}
+                  className="animate-petal-dash-border pointer-events-none"
+                />
+
+                {/* Larger, Sharp Horizontal Bengali/English Label inside Pure White Interior */}
+                <text
+                  x={labelCenter.x}
+                  y={firstLineY}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill={petal.textColor}
+                  fontSize={fontSize}
+                  fontWeight="700"
+                  className={isEn ? 'font-sans' : 'font-serif-bn'}
+                >
+                  {lines.map((line, idx) => (
+                    <tspan
+                      key={idx}
+                      x={labelCenter.x}
+                      dy={idx === 0 ? 0 : lineHeight}
+                    >
+                      {line}
+                    </tspan>
+                  ))}
+                </text>
+              </g>
             </g>
           );
         })}
 
-        {/* LAYER 2 (TOP): Smaller, Proportional Double-Ringed Green Circle */}
+        {/* LAYER 2 (TOP): Central Green Circle blooming smoothly from small to full size first */}
         <g
-          role="button"
-          tabIndex={0}
-          aria-label={isEn ? 'Founder & Chairman Profile' : 'প্রতিষ্ঠাতা ও চেয়ারম্যান পরিচিতি'}
-          onClick={onNavigateToFounder}
-          onKeyDown={(e) => handleKeyDown(e, onNavigateToFounder)}
-          onMouseEnter={() => setHoveredId('center')}
-          onMouseLeave={() => setHoveredId(null)}
-          className="cursor-pointer focus:outline-none"
-          style={{
-            transform: hoveredId === 'center' ? 'scale(1.028)' : 'scale(1)',
-            transformOrigin: `${cx}px ${cy}px`,
-            transition: 'transform 190ms cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-          filter="url(#hubCircleFloatingShadow)"
+          className="hub-center-enter"
+          style={{ transformOrigin: `${cx}px ${cy}px` }}
         >
-          {/* Outer Dark Forest Green Ring */}
-          <circle cx={cx} cy={cy} r={rCircleOuter} fill="#0e7039" />
-          {/* Crisp White Spacer Ring */}
-          <circle cx={cx} cy={cy} r={rCircleMidWhite} fill="#ffffff" />
-          {/* Subtle Traveling White Dash Highlight on Spacer Ring */}
-          <circle
-            cx={cx}
-            cy={cy}
-            r={(rCircleOuter + rCircleMidWhite) / 2}
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeDasharray="6 14"
-            strokeOpacity={hoveredId === 'center' ? 0.78 : 0.38}
-            className="animate-petal-dash-border pointer-events-none"
-          />
-          {/* Inner Dark Forest Green Ring */}
-          <circle cx={cx} cy={cy} r={rCircleInnerRing} fill="#0e7039" />
-          {/* Pure Crisp White Center Face */}
-          <circle
-            cx={cx}
-            cy={cy}
-            r={rCircleInnerFace}
-            fill={hoveredId === 'center' ? '#f8fcf9' : '#ffffff'}
-          />
-
-          {/* Bold Dark Forest Green (#06231a) Centered Title */}
-          <text
-            x={cx}
-            y={cy - 34}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fill="#06231a"
-            fontSize={isEn ? 18.5 : 20.5}
-            fontWeight="800"
-            className={isEn ? 'font-sans' : 'font-serif-bn'}
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label={isEn ? 'Founder & Chairman Profile' : 'প্রতিষ্ঠাতা ও চেয়ারম্যান পরিচিতি'}
+            onClick={onNavigateToFounder}
+            onKeyDown={(e) => handleKeyDown(e, onNavigateToFounder)}
+            onMouseEnter={() => setHoveredId('center')}
+            onMouseLeave={() => setHoveredId(null)}
+            className="cursor-pointer focus:outline-none"
+            style={{
+              transform: hoveredId === 'center' ? 'scale(1.028)' : 'scale(1)',
+              transformOrigin: `${cx}px ${cy}px`,
+              transition: 'transform 190ms cubic-bezier(0.16, 1, 0.3, 1)',
+            }}
+            filter="url(#hubCircleFloatingShadow)"
           >
-            <tspan x={cx} dy="0">
-              {isEn ? 'Founder &' : 'প্রতিষ্ঠাতা ও'}
-            </tspan>
-            <tspan x={cx} dy={isEn ? 22 : 24}>
-              {isEn ? 'Chairman' : 'চেয়ারম্যান'}
-            </tspan>
-            <tspan x={cx} dy={isEn ? 22 : 24}>
-              {isEn ? 'Profile →' : 'পরিচিতি →'}
-            </tspan>
-          </text>
+            {/* Outer Dark Forest Green Ring */}
+            <circle cx={cx} cy={cy} r={rCircleOuter} fill="#0e7039" />
+            {/* Crisp White Spacer Ring */}
+            <circle cx={cx} cy={cy} r={rCircleMidWhite} fill="#ffffff" />
+            {/* Subtle Traveling White Dash Highlight on Spacer Ring */}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={(rCircleOuter + rCircleMidWhite) / 2}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeDasharray="6 14"
+              strokeOpacity={hoveredId === 'center' ? 0.78 : 0.38}
+              className="animate-petal-dash-border pointer-events-none"
+            />
+            {/* Inner Dark Forest Green Ring */}
+            <circle cx={cx} cy={cy} r={rCircleInnerRing} fill="#0e7039" />
+            {/* Pure Crisp White Center Face */}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={rCircleInnerFace}
+              fill={hoveredId === 'center' ? '#f8fcf9' : '#ffffff'}
+            />
 
-          {/* 7 Slim Horizontal Colored Dashes Underneath Title */}
-          <g aria-hidden="true">
-            {petals.map((petal, idx) => {
-              const x = dashesStartX + idx * (dashWidth + dashGap);
-              const isMatchingHovered = hoveredId === petal.id;
-              return (
-                <rect
-                  key={`dash-${petal.id}`}
-                  x={x}
-                  y={isMatchingHovered ? dashesY - 1.5 : dashesY}
-                  width={dashWidth}
-                  height={isMatchingHovered ? dashHeight + 2.5 : dashHeight}
-                  rx={2.5}
-                  fill={petal.color}
-                  className="transition-all duration-200"
-                />
-              );
-            })}
+            {/* Bold Dark Forest Green (#06231a) Centered Title */}
+            <text
+              x={cx}
+              y={cy - 34}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#06231a"
+              fontSize={isEn ? 18.5 : 20.5}
+              fontWeight="800"
+              className={isEn ? 'font-sans' : 'font-serif-bn'}
+            >
+              <tspan x={cx} dy="0">
+                {isEn ? 'Founder &' : 'প্রতিষ্ঠাতা ও'}
+              </tspan>
+              <tspan x={cx} dy={isEn ? 22 : 24}>
+                {isEn ? 'Chairman' : 'চেয়ারম্যান'}
+              </tspan>
+              <tspan x={cx} dy={isEn ? 22 : 24}>
+                {isEn ? 'Profile →' : 'পরিচিতি →'}
+              </tspan>
+            </text>
+
+            {/* 7 Slim Horizontal Colored Dashes Underneath Title synced with each petal arrival */}
+            <g aria-hidden="true">
+              {petals.map((petal, idx) => {
+                const x = dashesStartX + idx * (dashWidth + dashGap);
+                const isMatchingHovered = hoveredId === petal.id;
+                const dashDelay = `${(0.76 + idx * 0.15).toFixed(2)}s`;
+                return (
+                  <rect
+                    key={`dash-${petal.id}`}
+                    x={x}
+                    y={isMatchingHovered ? dashesY - 1.5 : dashesY}
+                    width={dashWidth}
+                    height={isMatchingHovered ? dashHeight + 2.5 : dashHeight}
+                    rx={2.5}
+                    fill={petal.color}
+                    className="hub-dash-enter transition-all duration-200"
+                    style={{
+                      animationDelay: dashDelay,
+                      transformOrigin: `${x + dashWidth / 2}px ${dashesY + dashHeight / 2}px`,
+                    }}
+                  />
+                );
+              })}
+            </g>
           </g>
         </g>
       </svg>

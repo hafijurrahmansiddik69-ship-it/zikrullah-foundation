@@ -13,7 +13,6 @@ import { FOUNDATION_INFO } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
 import { EstablishmentContextModal } from './EstablishmentContextModal';
 import { CARD_CONFIGS } from '../data/projectConfigs';
-import { ScrollReveal, RevealDirection, RevealDelay } from './ScrollReveal';
 import { ModalEngagementBlocks } from './ModalEngagementBlocks';
 import { FoundationHubDiagram } from './FoundationHubDiagram';
 
@@ -309,7 +308,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* 2. Interactive 7-Petal Radial Hub Diagram (Directly above 'আমাদের সেবামূলক কার্যক্রম') */}
-        <div className="hero-reveal-zoom hero-delay-1350 w-full">
+        <div className="w-full">
           <FoundationHubDiagram
             onOpenEstablishmentContext={() => {
               if (onOpenEstablishmentContext) {
@@ -328,8 +327,8 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* 3. আমাদের সেবামূলক কার্যক্রম — ১০ মিনিট স্কুলের হুবহু আদলে মসৃণ গোল আকৃতির ২ লাইনে ৬টি কার্ড */}
         <div id="projects" className="w-full pt-0">
-          {/* Section Sub-heading */}
-          <div className="hero-reveal-down hero-delay-1500 text-center mb-3 sm:mb-5">
+          {/* Section Sub-heading: smoothly appears right after 7-petal bloom completes (~2.07s) */}
+          <div className="hero-heading-after-diagram text-center mb-3 sm:mb-5">
             <h2 className="text-lg sm:text-2xl md:text-3xl font-bold font-serif-bn text-white tracking-tight">
               {t.projects.title}
             </h2>
@@ -338,22 +337,18 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          {/* 10 Minute School Inspired Dark Sleek Card Grid: 2 Rows x 3 Cards per Row */}
+          {/* 10 Minute School Inspired Dark Sleek Card Grid: sequential pop-up one-by-one after heading */}
           <div className="grid grid-cols-3 gap-2.5 sm:gap-5 md:gap-6 justify-items-center max-w-4xl mx-auto w-full">
             {sixCoreCards.map((card, idx) => {
               const config = CARD_CONFIGS[idx] || CARD_CONFIGS[0];
               const Icon = config.icon;
-              const patterns: RevealDirection[] = ['left', 'right', 'zoom', 'down', 'up'];
-              const delays: RevealDelay[] = [0, 80, 150];
-              const direction: RevealDirection = patterns[idx % patterns.length];
-              const delay: RevealDelay = delays[idx % delays.length];
+              const cardPopDelay = `${(2.48 + idx * 0.12).toFixed(2)}s`;
 
               return (
-                <ScrollReveal
+                <div
                   key={idx}
-                  direction={direction}
-                  delay={delay}
-                  className="w-full flex justify-center"
+                  className="hero-card-pop w-full flex justify-center"
+                  style={{ animationDelay: cardPopDelay }}
                 >
                   <div
                     onClick={() => setSelectedCardIndex(idx)}
@@ -379,14 +374,17 @@ export const Hero: React.FC<HeroProps> = ({
                       )}
                     </div>
                   </div>
-                </ScrollReveal>
+                </div>
               );
             })}
           </div>
 
           {/* 7th Project: শরী‘আহ ভিত্তিক যাকাত তহবিল */}
           {zakatCard && (
-            <div className="mt-5 sm:mt-7 flex justify-center">
+            <div
+              className="hero-card-pop mt-5 sm:mt-7 flex justify-center"
+              style={{ animationDelay: '3.22s' }}
+            >
               <button
                 type="button"
                 onClick={() => setSelectedCardIndex(6)}
@@ -400,7 +398,10 @@ export const Hero: React.FC<HeroProps> = ({
           )}
 
           {/* 4. Directly Underneath the 7 Activity Cards: Glowing Action Buttons */}
-          <div className="w-full max-w-4xl mx-auto mt-6 sm:mt-8 pb-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 font-solaiman">
+          <div
+            className="hero-card-pop w-full max-w-4xl mx-auto mt-6 sm:mt-8 pb-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 font-solaiman"
+            style={{ animationDelay: '3.36s' }}
+          >
             
             {/* 1. "স্বেচ্ছাসেবক হিসেবে যোগ দিন" (Deep Emerald Green) */}
             <button

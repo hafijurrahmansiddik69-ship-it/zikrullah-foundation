@@ -612,10 +612,97 @@ body.lang-en .font-bornomala {
   animation: dashFlowBorder 3.2s linear infinite;
 }
 
+@keyframes hubCenterBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.14);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.055);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hubPetalBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hubDashSync {
+  0% {
+    opacity: 0.28;
+    transform: scaleY(0.75);
+  }
+  55% {
+    opacity: 1;
+    transform: scaleY(1.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.hub-center-enter {
+  animation: hubCenterBloom 0.58s cubic-bezier(0.22, 1.25, 0.36, 1) 0.22s both;
+}
+
+.hub-petal-enter {
+  animation: hubPetalBloom 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.hub-dash-enter {
+  animation: hubDashSync 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroCardPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale3d(0.84, 0.84, 1);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale3d(1.03, 1.03, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.hero-heading-after-diagram {
+  animation: heroFadeDown 0.56s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both;
+}
+
+.hero-card-pop {
+  animation: heroCardPop 0.48s cubic-bezier(0.22, 1.18, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-petal-dash-flow,
-  .animate-petal-dash-border {
-    animation: none;
+  .animate-petal-dash-border,
+  .hub-center-enter,
+  .hub-petal-enter,
+  .hub-dash-enter,
+  .hero-heading-after-diagram,
+  .hero-card-pop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

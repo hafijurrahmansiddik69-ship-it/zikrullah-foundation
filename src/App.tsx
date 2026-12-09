@@ -357,10 +357,10 @@ function MainApp() {
               type="button"
               onClick={() => navigateTo('invitation')}
               className="flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-[#047857] via-[#059669] to-[#10b981] hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-900/40 transition-all cursor-pointer border-2 border-white whitespace-nowrap"
-              aria-label={isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}
+              aria-label={isEn ? 'Invite for Da’wah' : 'দাওয়াতের জন্য আবেদন'}
             >
               <Mic className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-              <span>{isEn ? 'Apply for Invitation' : 'দাওয়াতের জন্য আবেদন'}</span>
+              <span>{isEn ? 'Invite for Da’wah' : 'দাওয়াতের জন্য আবেদন'}</span>
             </button>
           ) : (
             <button
