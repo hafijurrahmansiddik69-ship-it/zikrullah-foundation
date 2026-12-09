@@ -52,7 +52,7 @@ export const CARD_CONFIGS: CardConfig[] = [
     cardBorderClass: 'border-blue-400/80 hover:border-blue-300',
     cardHoverShadow: 'hover:shadow-[0_12px_28px_rgba(37,99,235,0.38)]',
     accentText: 'text-blue-400',
-    bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1792763626/ylatsvcdpurnpitu1hnt.jpg'
+    bannerImage: 'https://res.cloudinary.com/dlklqihg6/image/upload/v1796851622/v7tq1v5dsqp5ruj8xpnz.jpg'
   },
   // 2. Free Healthcare & Medical Aid (Golden Yellow matching Zakat Fund)
   {

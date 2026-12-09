@@ -242,7 +242,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[275px] sm:max-w-[440px] md:max-w-[480px] lg:max-w-[515px] mx-auto mb-2 sm:mb-4 px-0.5 sm:px-2">
+    <div className="w-full max-w-[300px] sm:max-w-[440px] md:max-w-[480px] lg:max-w-[515px] mx-auto mb-2 sm:mb-4 px-0.5 sm:px-2">
       {/* Directly Floating SVG over the Dark Emerald Hero Background */}
       <svg
         viewBox="76 -12 648 514"
@@ -286,15 +286,15 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
           );
 
           const trackOffsets = [-6.5, 0, 6.5];
-          const labelCenter = polarPoint(cx, cy, 248, petal.angleDeg);
+          const labelCenter = polarPoint(cx, cy, 253, petal.angleDeg);
           const lines = isEn ? petal.linesEn : petal.linesBn;
           const fontSize =
             !isEn && petal.id === 'needy'
-              ? 17.6
+              ? 20.2
               : isEn
-              ? 18.2
-              : 20.4;
-          const lineHeight = 24;
+              ? 20.5
+              : 24;
+          const lineHeight = 27;
           const firstLineY = labelCenter.y - ((lines.length - 1) * lineHeight) / 2;
 
           return (
@@ -386,7 +386,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
                   dominantBaseline="central"
                   fill={petal.textColor}
                   fontSize={fontSize}
-                  fontWeight="700"
+                  fontWeight="800"
                   className={isEn ? 'font-sans' : 'font-serif-bn'}
                 >
                   {lines.map((line, idx) => (
