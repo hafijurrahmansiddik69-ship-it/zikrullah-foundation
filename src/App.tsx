@@ -16,14 +16,17 @@ import { InvitationPage } from './pages/InvitationPage';
 import { EstablishmentContextModal } from './components/EstablishmentContextModal';
 import { AboutPage } from './pages/AboutPage';
 import { FounderProfilePage } from './pages/FounderProfilePage';
+import { PolicyPage, PolicyType } from './pages/PolicyPage';
 import { QuickEngagementBar } from './components/QuickEngagementBar';
 import { Heart, Mic } from 'lucide-react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ImageLightboxProvider } from './context/ImageLightboxContext';
 
+type PageRoute = 'home' | 'about' | 'founder' | 'invitation' | PolicyType;
+
 function MainApp() {
   const { isEn } = useLanguage();
-  const resolvePageFromLocation = (): 'home' | 'about' | 'founder' | 'invitation' => {
+  const resolvePageFromLocation = (): PageRoute => {
     if (typeof window === 'undefined') return 'home';
     try {
       const hash = window.location.hash.toLowerCase();
@@ -57,6 +60,33 @@ function MainApp() {
         return 'founder';
       }
       if (
+        pageParam === 'terms' ||
+        path === '/terms' ||
+        path.endsWith('/terms') ||
+        hash === '#terms' ||
+        hash === '#/terms'
+      ) {
+        return 'terms';
+      }
+      if (
+        pageParam === 'privacy' ||
+        path === '/privacy' ||
+        path.endsWith('/privacy') ||
+        hash === '#privacy' ||
+        hash === '#/privacy'
+      ) {
+        return 'privacy';
+      }
+      if (
+        pageParam === 'refund' ||
+        path === '/refund' ||
+        path.endsWith('/refund') ||
+        hash === '#refund' ||
+        hash === '#/refund'
+      ) {
+        return 'refund';
+      }
+      if (
         pageParam === 'about' ||
         pageParam === 'about-page' ||
         path === '/about' ||
@@ -70,7 +100,7 @@ function MainApp() {
     return 'home';
   };
 
-  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'founder' | 'invitation'>(() =>
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() =>
     resolvePageFromLocation()
   );
 
@@ -91,7 +121,14 @@ function MainApp() {
         setCurrentPage(nextPage);
 
         const hash = window.location.hash;
-        if (nextPage === 'founder' || nextPage === 'about' || nextPage === 'invitation') {
+        if (
+          nextPage === 'founder' ||
+          nextPage === 'about' ||
+          nextPage === 'invitation' ||
+          nextPage === 'terms' ||
+          nextPage === 'privacy' ||
+          nextPage === 'refund'
+        ) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (hash && hash !== '#' && hash !== '#home') {
           const cleanHash = hash.replace('#', '');
@@ -116,7 +153,10 @@ function MainApp() {
         window.location.hash !== '#about-page' &&
         window.location.hash !== '#founder-profile' &&
         window.location.hash !== '#invitation' &&
-        window.location.hash !== '#invitation-page'
+        window.location.hash !== '#invitation-page' &&
+        window.location.hash !== '#terms' &&
+        window.location.hash !== '#privacy' &&
+        window.location.hash !== '#refund'
       ) {
         const cleanHash = window.location.hash.replace('#', '');
         setTimeout(() => {
@@ -146,7 +186,7 @@ function MainApp() {
     }
   };
 
-  const navigateTo = (page: 'home' | 'about' | 'founder' | 'invitation', targetHash?: string) => {
+  const navigateTo = (page: PageRoute, targetHash?: string) => {
     setCurrentPage(page);
     if (page === 'founder') {
       updateUrlSafely('/#founder-profile', 'founder-profile');
@@ -156,6 +196,15 @@ function MainApp() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (page === 'invitation') {
       updateUrlSafely('/?page=invitation', 'invitation');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (page === 'terms') {
+      updateUrlSafely('/terms', 'terms');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (page === 'privacy') {
+      updateUrlSafely('/privacy', 'privacy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (page === 'refund') {
+      updateUrlSafely('/refund', 'refund');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       if (targetHash) {
@@ -205,6 +254,13 @@ function MainApp() {
             onBackToHome={() => navigateTo('home')}
             onOpenInvitationModal={() => navigateTo('invitation')}
             onNavigateToAbout={() => navigateTo('about')}
+          />
+        ) : currentPage === 'terms' || currentPage === 'privacy' || currentPage === 'refund' ? (
+          <PolicyPage
+            policyType={currentPage}
+            onBackToHome={() => navigateTo('home')}
+            onNavigateToPolicy={(policy) => navigateTo(policy)}
+            onOpenContactModal={() => setIsDirectContactOpen(true)}
           />
         ) : currentPage === 'about' ? (
           <AboutPage
@@ -285,6 +341,7 @@ function MainApp() {
         onNavigateHome={(hash) => navigateTo('home', hash)}
         onNavigateToAbout={() => navigateTo('about')}
         onNavigateToFounder={() => navigateTo('founder')}
+        onNavigateToPolicy={(policy) => navigateTo(policy)}
         onOpenDonation={() => handleOpenDonation()}
         onOpenVolunteer={() => setIsVolunteerOpen(true)}
         onOpenNeedyInfo={() => setIsNeedyInfoOpen(true)}
@@ -325,6 +382,10 @@ function MainApp() {
         onClose={() => setIsDonationOpen(false)}
         initialCategory={donationCategory}
         initialAmount={donationAmount}
+        onNavigateToPolicy={(policy) => {
+          setIsDonationOpen(false);
+          navigateTo(policy);
+        }}
       />
 
       {/* Volunteer Registration Modal */}

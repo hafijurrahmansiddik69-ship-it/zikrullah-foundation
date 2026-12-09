@@ -13,6 +13,7 @@ interface FooterProps {
   onOpenGallery?: () => void;
   onNavigateToAbout?: () => void;
   onNavigateToFounder?: () => void;
+  onNavigateToPolicy?: (policy: 'terms' | 'privacy' | 'refund') => void;
   onNavigateHome?: (hash?: string) => void;
 }
 
@@ -24,6 +25,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenGallery,
   onNavigateToAbout,
   onNavigateToFounder,
+  onNavigateToPolicy,
   onNavigateHome
 }) => {
   const { t, isEn } = useLanguage();
@@ -352,8 +354,58 @@ export const Footer: React.FC<FooterProps> = ({
 
         </div>
 
+        {/* Institutional Policy Links Row (Footer-only, Balanced for Mobile & Desktop) */}
+        <div className="py-4 border-b border-emerald-400/20 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
+          <span className="text-emerald-300/80 font-medium">
+            {isEn ? 'Legal & Institutional Policies' : 'প্রাতিষ্ঠানিক নীতিমালা ও নির্দেশিকা'}
+          </span>
+          <nav
+            aria-label={isEn ? 'Policy Links' : 'নীতিমালা লিংক'}
+            className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-emerald-100/90"
+          >
+            <a
+              href="/terms"
+              onClick={(e) => {
+                if (onNavigateToPolicy) {
+                  e.preventDefault();
+                  onNavigateToPolicy('terms');
+                }
+              }}
+              className="hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+            >
+              {isEn ? 'Terms & Conditions' : 'শর্তাবলি'}
+            </a>
+            <span className="text-emerald-500/60" aria-hidden="true">·</span>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                if (onNavigateToPolicy) {
+                  e.preventDefault();
+                  onNavigateToPolicy('privacy');
+                }
+              }}
+              className="hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+            >
+              {isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}
+            </a>
+            <span className="text-emerald-500/60" aria-hidden="true">·</span>
+            <a
+              href="/refund"
+              onClick={(e) => {
+                if (onNavigateToPolicy) {
+                  e.preventDefault();
+                  onNavigateToPolicy('refund');
+                }
+              }}
+              className="hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+            >
+              {isEn ? 'Refund Policy' : 'অর্থ ফেরত নীতি'}
+            </a>
+          </nav>
+        </div>
+
         {/* Bottom Copyright: 5. নিচ দিক থেকে */}
-        <ScrollReveal direction="up" delay={100} className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-emerald-400/80">
+        <ScrollReveal direction="up" delay={100} className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-emerald-400/80">
           <div>
             © {new Date().getFullYear()} {isEn ? FOUNDATION_INFO.englishName : FOUNDATION_INFO.name}. {t.footer.copyright}
           </div>

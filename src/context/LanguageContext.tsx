@@ -43,6 +43,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         pageParam === 'invitation' ||
         pageParam === 'founder' ||
         pageParam === 'founder-profile' ||
+        pageParam === 'terms' ||
+        pageParam === 'privacy' ||
+        pageParam === 'refund' ||
         path === '/invitation' ||
         path === '/invitation/' ||
         hash === '#invitation' ||
@@ -50,7 +53,16 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         path === '/founder' ||
         path === '/founder/' ||
         path === '/founder-profile' ||
-        hash === '#founder-profile';
+        hash === '#founder-profile' ||
+        path === '/terms' ||
+        path === '/terms/' ||
+        hash === '#terms' ||
+        path === '/privacy' ||
+        path === '/privacy/' ||
+        hash === '#privacy' ||
+        path === '/refund' ||
+        path === '/refund/' ||
+        hash === '#refund';
 
       if (!isDedicatedSubpage) {
         document.title =

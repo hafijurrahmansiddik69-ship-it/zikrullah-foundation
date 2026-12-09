@@ -11,6 +11,12 @@
           var target = '/';
           if (path.indexOf('invitation') > -1) {
             target = '/?page=invitation';
+          } else if (path.indexOf('terms') > -1) {
+            target = '/?page=terms';
+          } else if (path.indexOf('privacy') > -1) {
+            target = '/?page=privacy';
+          } else if (path.indexOf('refund') > -1) {
+            target = '/?page=refund';
           } else if (path.indexOf('founder') > -1) {
             target = '/#founder-profile';
           } else if (path.indexOf('about') > -1) {

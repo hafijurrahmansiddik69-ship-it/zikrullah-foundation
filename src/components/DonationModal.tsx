@@ -15,13 +15,15 @@ interface DonationModalProps {
   onClose: () => void;
   initialCategory?: string;
   initialAmount?: number;
+  onNavigateToPolicy?: (policy: 'terms' | 'privacy' | 'refund') => void;
 }
 
 export const DonationModal: React.FC<DonationModalProps> = ({
   isOpen,
   onClose,
   initialCategory = 'general-sadaqah',
-  initialAmount = 1000
+  initialAmount = 1000,
+  onNavigateToPolicy
 }) => {
   const { lang, isEn, t } = useLanguage();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -671,6 +673,97 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   )}
                 </button>
               </div>
+
+              {/* Polite Institutional Policy Consent Note */}
+              <p className="mt-3.5 text-center text-[11px] sm:text-xs text-slate-500 leading-relaxed font-solaiman">
+                {isEn ? (
+                  <>
+                    By completing this donation, you agree to our{' '}
+                    <a
+                      href="/terms"
+                      onClick={(e) => {
+                        if (onNavigateToPolicy) {
+                          e.preventDefault();
+                          onNavigateToPolicy('terms');
+                        }
+                      }}
+                      className="text-[#087443] font-semibold hover:underline underline-offset-2"
+                    >
+                      Terms &amp; Conditions
+                    </a>
+                    ,{' '}
+                    <a
+                      href="/privacy"
+                      onClick={(e) => {
+                        if (onNavigateToPolicy) {
+                          e.preventDefault();
+                          onNavigateToPolicy('privacy');
+                        }
+                      }}
+                      className="text-[#087443] font-semibold hover:underline underline-offset-2"
+                    >
+                      Privacy Policy
+                    </a>{' '}
+                    and{' '}
+                    <a
+                      href="/refund"
+                      onClick={(e) => {
+                        if (onNavigateToPolicy) {
+                          e.preventDefault();
+                          onNavigateToPolicy('refund');
+                        }
+                      }}
+                      className="text-[#087443] font-semibold hover:underline underline-offset-2"
+                    >
+                      Refund Policy
+                    </a>
+                    .
+                  </>
+                ) : (
+                  <>
+                    অনুদান সম্পন্ন করার মাধ্যমে আপনি আমাদের{' '}
+                    <a
+                      href="/terms"
+                      onClick={(e) => {
+                        if (onNavigateToPolicy) {
+                          e.preventDefault();
+                          onNavigateToPolicy('terms');
+                        }
+                      }}
+                      className="text-[#087443] font-semibold hover:underline underline-offset-2"
+                    >
+                      শর্তাবলি
+                    </a>
+                    ,{' '}
+                    <a
+                      href="/privacy"
+                      onClick={(e) => {
+                        if (onNavigateToPolicy) {
+                          e.preventDefault();
+                          onNavigateToPolicy('privacy');
+                        }
+                      }}
+                      className="text-[#087443] font-semibold hover:underline underline-offset-2"
+                    >
+                      গোপনীয়তা নীতি
+                    </a>{' '}
+                    এবং{' '}
+                    <a
+                      href="/refund"
+                      onClick={(e) => {
+                        if (onNavigateToPolicy) {
+                          e.preventDefault();
+                          onNavigateToPolicy('refund');
+                        }
+                      }}
+                      className="text-[#087443] font-semibold hover:underline underline-offset-2"
+                    >
+                      অর্থ ফেরত নীতি
+                    </a>{' '}
+                    মেনে নিচ্ছেন।
+                  </>
+                )}
+              </p>
             </form>
           )}
 
