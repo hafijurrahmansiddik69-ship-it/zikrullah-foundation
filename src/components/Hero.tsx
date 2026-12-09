@@ -79,7 +79,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section 
       id="home" 
-      className="relative flex flex-col items-center justify-start overflow-hidden bg-[#030805] text-white pt-3 sm:pt-4 pb-8 sm:pb-12"
+      className="relative flex flex-col items-center justify-start overflow-hidden bg-[#030805] text-white pt-2 sm:pt-4 pb-8 sm:pb-12"
     >
       {/* 1. Background Layer: User's Cloudinary Image + Bangladesh Map & Bogura Light Rays Animation */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
@@ -224,7 +224,7 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 flex flex-col items-center text-center">
 
         {/* Transparent Top Action Strip Directly Over Map Background (No background color, no × icon) */}
-        <div className="w-full flex items-center justify-between gap-2 sm:gap-4 mb-3 sm:mb-6">
+        <div className="w-full flex items-center justify-between gap-2 sm:gap-4 mb-2 sm:mb-5">
           {/* Left Side: Label + Official Colorful Facebook & YouTube Logos */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <span className="text-[11px] sm:text-xs font-bold text-white tracking-wide whitespace-nowrap truncate drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
@@ -291,18 +291,18 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
         
         {/* Top Header: Foundation Name & Slogan (Reveals smoothly right after Bogura map & light rays) */}
-        <div className="max-w-3xl mx-auto mb-2.5 sm:mb-5">
-          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+        <div className="max-w-3xl mx-auto mb-1.5 sm:mb-4">
+          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10.5px] sm:text-sm font-semibold mb-1 sm:mb-2 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 animate-ping" />
             <span>{isEn ? 'Humanity • Da\'wah • Education' : 'মানবসেবা • দাওয়াহ • শিক্ষা'}</span>
           </div>
 
-          <h1 className="font-serif-bn font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.2] drop-shadow-md">
+          <h1 className="font-serif-bn font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.18] drop-shadow-md">
             <span className="hero-reveal-left hero-delay-1050 block">
               {isEn ? FOUNDATION_INFO.englishName : FOUNDATION_INFO.name}
             </span>
             {/* Slogan font size made slightly smaller as requested */}
-            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-xs sm:text-base md:text-xl font-medium tracking-wide drop-shadow-sm mt-1 sm:mt-2 opacity-95">
+            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-[11px] sm:text-base md:text-xl font-medium tracking-wide drop-shadow-sm mt-0.5 sm:mt-2 opacity-95">
               {t.common.slogan}
             </span>
           </h1>
@@ -327,9 +327,9 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* 3. আমাদের সেবামূলক কার্যক্রম — ১০ মিনিট স্কুলের হুবহু আদলে মসৃণ গোল আকৃতির ২ লাইনে ৬টি কার্ড */}
-        <div id="projects" className="w-full pt-0.5">
+        <div id="projects" className="w-full pt-0">
           {/* Section Sub-heading */}
-          <div className="hero-reveal-down hero-delay-1500 text-center mb-4 sm:mb-7">
+          <div className="hero-reveal-down hero-delay-1500 text-center mb-3 sm:mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>{t.projects.badge}</span>
