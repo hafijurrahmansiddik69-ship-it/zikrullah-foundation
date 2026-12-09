@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import { 
   ArrowRight, 
-  BookOpen, 
-  Sparkles, 
   X, 
   ShieldCheck, 
   Heart,
   UserPlus,
   HandHeart,
   PhoneCall,
-  Coins,
-  User
+  Coins
 } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
@@ -18,6 +15,7 @@ import { EstablishmentContextModal } from './EstablishmentContextModal';
 import { CARD_CONFIGS } from '../data/projectConfigs';
 import { ScrollReveal, RevealDirection, RevealDelay } from './ScrollReveal';
 import { ModalEngagementBlocks } from './ModalEngagementBlocks';
+import { FoundationHubDiagram } from './FoundationHubDiagram';
 
 interface HeroProps {
   onOpenDonation?: (category?: string) => void;
@@ -68,6 +66,13 @@ export const Hero: React.FC<HeroProps> = ({
     setSelectedCardIndex(null);
     if (onOpenDonation) {
       onOpenDonation(targetCategory);
+    }
+  };
+
+  const handleScrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -219,7 +224,7 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 flex flex-col items-center text-center">
 
         {/* Transparent Top Action Strip Directly Over Map Background (No background color, no × icon) */}
-        <div className="w-full flex items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-7">
+        <div className="w-full flex items-center justify-between gap-2 sm:gap-4 mb-3 sm:mb-6">
           {/* Left Side: Label + Official Colorful Facebook & YouTube Logos */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <span className="text-[11px] sm:text-xs font-bold text-white tracking-wide whitespace-nowrap truncate drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
@@ -286,79 +291,45 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
         
         {/* Top Header: Foundation Name & Slogan (Reveals smoothly right after Bogura map & light rays) */}
-        <div className="max-w-3xl mx-auto mb-3 sm:mb-4">
-          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold mb-2 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
+        <div className="max-w-3xl mx-auto mb-2.5 sm:mb-5">
+          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
             <span>{isEn ? 'Humanity • Da\'wah • Education' : 'মানবসেবা • দাওয়াহ • শিক্ষা'}</span>
           </div>
 
-          <h1 className="font-serif-bn font-extrabold text-3xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.2] drop-shadow-md">
+          <h1 className="font-serif-bn font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.2] drop-shadow-md">
             <span className="hero-reveal-left hero-delay-1050 block">
               {isEn ? FOUNDATION_INFO.englishName : FOUNDATION_INFO.name}
             </span>
             {/* Slogan font size made slightly smaller as requested */}
-            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-xs sm:text-base md:text-xl font-medium tracking-wide drop-shadow-sm mt-1.5 sm:mt-2 opacity-95">
+            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-xs sm:text-base md:text-xl font-medium tracking-wide drop-shadow-sm mt-1 sm:mt-2 opacity-95">
               {t.common.slogan}
             </span>
           </h1>
         </div>
 
-        {/* 2. Exact Section Sequence Buttons: "প্রতিষ্ঠার প্রেক্ষাপট" -> "আমাদের সম্পর্কে জানুন" -> "চেয়ারম্যান পরিচিতি" */}
-        <div className="hero-reveal-zoom hero-delay-1350 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-8 sm:mb-11 px-1 sm:px-2 font-bornomala w-full max-w-full">
-          
-          {/* Button 1: "প্রতিষ্ঠার প্রেক্ষাপট" */}
-          <button
-            type="button"
-            onClick={() => {
+        {/* 2. Interactive 7-Petal Radial Hub Diagram (Directly above 'আমাদের সেবামূলক কার্যক্রম') */}
+        <div className="hero-reveal-zoom hero-delay-1350 w-full">
+          <FoundationHubDiagram
+            onOpenEstablishmentContext={() => {
               if (onOpenEstablishmentContext) {
                 onOpenEstablishmentContext();
               } else {
                 setIsContextModalOpen(true);
               }
             }}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#0284c7] hover:brightness-110 active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(37,99,235,0.45)] border border-blue-300/40 transition-all cursor-pointer whitespace-nowrap group shrink-0"
-          >
-            <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:rotate-6 transition-transform shrink-0" />
-            <span className="tracking-wide">
-              {isEn ? 'Background of Establishment' : 'প্রতিষ্ঠার প্রেক্ষাপট'}
-            </span>
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-100 shrink-0" />
-          </button>
-
-          {/* Button 2: "আমাদের সম্পর্কে জানুন" */}
-          <button
-            type="button"
-            onClick={onNavigateToAbout}
-            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#10b981] via-[#059669] to-[#047857] hover:brightness-110 active:scale-95 text-white font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(16,185,129,0.45)] border border-emerald-300/50 transition-all cursor-pointer whitespace-nowrap group shrink-0"
-          >
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-100 group-hover:scale-110 transition-transform shrink-0" />
-            <span className="tracking-wide">
-              {isEn ? 'Learn About Us' : 'আমাদের সম্পর্কে জানুন'}
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-100 group-hover:translate-x-1 transition-transform shrink-0" />
-          </button>
-
-          {/* Button 3: "প্রতিষ্ঠাতা ও চেয়ারম্যান" Full Page */}
-          {onNavigateToFounder && (
-            <button
-              type="button"
-              onClick={onNavigateToFounder}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white hover:bg-emerald-50 active:scale-95 text-slate-900 font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(255,255,255,0.3)] border border-emerald-200 transition-all cursor-pointer whitespace-nowrap group shrink-0"
-            >
-              <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 group-hover:scale-110 transition-transform shrink-0" />
-              <span className="tracking-wide">
-                {isEn ? 'Founder & Chairman' : 'প্রতিষ্ঠাতা ও চেয়ারম্যান'}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 group-hover:translate-x-1 transition-transform shrink-0" />
-            </button>
-          )}
-
+            onNavigateToAbout={() => onNavigateToAbout?.()}
+            onOpenVolunteer={() => onOpenVolunteer?.()}
+            onOpenNeedyInfo={() => onOpenNeedyInfo?.()}
+            onNavigateToFounder={() => onNavigateToFounder?.()}
+            onScrollToSection={handleScrollToSection}
+          />
         </div>
 
         {/* 3. আমাদের সেবামূলক কার্যক্রম — ১০ মিনিট স্কুলের হুবহু আদলে মসৃণ গোল আকৃতির ২ লাইনে ৬টি কার্ড */}
-        <div id="projects" className="w-full pt-1">
+        <div id="projects" className="w-full pt-0.5">
           {/* Section Sub-heading */}
-          <div className="hero-reveal-down hero-delay-1500 text-center mb-5 sm:mb-7">
+          <div className="hero-reveal-down hero-delay-1500 text-center mb-4 sm:mb-7">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>{t.projects.badge}</span>
