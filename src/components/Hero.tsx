@@ -270,11 +270,11 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
 
-          {/* Right Side: Vivid Bright Red Call Button with Extra-Bold Clear Number */}
+          {/* Right Side: Vivid Bright Red Call Button tightly fitted around number */}
           <div className="flex items-center justify-end shrink-0">
             <a
               href="tel:01620500920"
-              className="inline-flex flex-col items-center justify-center px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-[#FF0000] hover:bg-[#E00000] text-white shadow-[0_4px_14px_rgba(255,0,0,0.45)] border border-red-300/60 transition-colors text-center leading-tight whitespace-nowrap"
+              className="inline-flex flex-col items-center justify-center px-1.5 sm:px-2 py-1 rounded-lg bg-[#FF0000] hover:bg-[#E00000] text-white shadow-[0_4px_14px_rgba(255,0,0,0.45)] border border-red-300/60 transition-colors text-center leading-tight whitespace-nowrap"
             >
               <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-xs font-bold text-white">
                 <PhoneCall className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white shrink-0" aria-hidden="true" />
@@ -282,26 +282,25 @@ export const Hero: React.FC<HeroProps> = ({
                   {isEn ? 'Call Us' : 'কল করুন'}
                 </span>
               </span>
-              <span className="font-number-bold text-[13px] sm:text-[15px] tracking-wider text-white mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">
+              <span className="font-number-bold text-[13px] sm:text-[15px] tracking-normal text-white mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">
                 016 20 500 920
               </span>
             </a>
           </div>
         </div>
         
-        {/* Top Header: Foundation Name & Slogan (Reveals smoothly right after Bogura map & light rays) */}
+        {/* Top Header: Foundation Name & Slogan appear first on load */}
         <div className="max-w-3xl mx-auto mb-1.5 sm:mb-3">
-          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10.5px] sm:text-xs font-semibold mb-1 sm:mb-1.5 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 animate-ping" />
+          <div className="hero-badge-enter inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-emerald-950/65 border-[1.5px] border-[#10b981] text-emerald-300 text-[10.5px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-[0_0_14px_rgba(16,185,129,0.28)] backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-ping" />
             <span>{isEn ? 'Humanity • Da\'wah • Education' : 'মানবসেবা • দাওয়াহ • শিক্ষা'}</span>
           </div>
 
-          <h1 className="font-serif-bn font-extrabold text-2xl sm:text-4xl lg:text-[46px] text-white tracking-tight leading-[1.15] drop-shadow-md">
-            <span className="hero-reveal-left hero-delay-1050 block">
+          <h1 className="font-serif-bn font-extrabold text-[28px] sm:text-[42px] lg:text-[54px] text-white tracking-tight leading-[1.16] drop-shadow-md">
+            <span className="hero-title-enter block">
               {isEn ? FOUNDATION_INFO.englishName : FOUNDATION_INFO.name}
             </span>
-            {/* Slogan font size made slightly smaller as requested */}
-            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-[11px] sm:text-sm md:text-base font-medium tracking-wide drop-shadow-sm mt-0.5 sm:mt-1.5 opacity-95">
+            <span className="hero-slogan-enter block text-amber-300 font-solaiman text-[14px] sm:text-base md:text-[19px] font-medium tracking-wide drop-shadow-sm mt-1 sm:mt-1.5 opacity-95">
               {t.common.slogan}
             </span>
           </h1>
@@ -329,7 +328,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div id="projects" className="w-full pt-0">
           {/* Section Sub-heading: smoothly appears right after 7-petal bloom completes (~2.07s) */}
           <div className="hero-heading-after-diagram text-center mb-3 sm:mb-5">
-            <h2 className="text-lg sm:text-2xl md:text-3xl font-bold font-serif-bn text-white tracking-tight">
+            <h2 className="text-[22px] sm:text-3xl md:text-[38px] font-bold font-serif-bn text-white tracking-tight leading-tight">
               {t.projects.title}
             </h2>
             <p className="text-slate-300 font-solaiman text-[11px] sm:text-sm mt-0.5 sm:mt-1 max-w-xl mx-auto">
@@ -342,7 +341,7 @@ export const Hero: React.FC<HeroProps> = ({
             {sixCoreCards.map((card, idx) => {
               const config = CARD_CONFIGS[idx] || CARD_CONFIGS[0];
               const Icon = config.icon;
-              const cardPopDelay = `${(2.48 + idx * 0.12).toFixed(2)}s`;
+              const cardPopDelay = `${(3.12 + idx * 0.11).toFixed(2)}s`;
 
               return (
                 <div
@@ -383,7 +382,7 @@ export const Hero: React.FC<HeroProps> = ({
           {zakatCard && (
             <div
               className="hero-card-pop mt-5 sm:mt-7 flex justify-center"
-              style={{ animationDelay: '3.22s' }}
+              style={{ animationDelay: '3.80s' }}
             >
               <button
                 type="button"
@@ -400,7 +399,7 @@ export const Hero: React.FC<HeroProps> = ({
           {/* 4. Directly Underneath the 7 Activity Cards: Glowing Action Buttons */}
           <div
             className="hero-card-pop w-full max-w-4xl mx-auto mt-6 sm:mt-8 pb-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 font-solaiman"
-            style={{ animationDelay: '3.36s' }}
+            style={{ animationDelay: '3.94s' }}
           >
             
             {/* 1. "স্বেচ্ছাসেবক হিসেবে যোগ দিন" (Deep Emerald Green) */}

@@ -266,7 +266,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
         {/* LAYER 1: 7 Clickable White-Interior Petals blooming sequentially clockwise from 'প্রতিষ্ঠার প্রেক্ষাপট' */}
         {petals.map((petal, petalIndex) => {
           const isHovered = hoveredId === petal.id;
-          const petalEnterDelay = `${(0.72 + petalIndex * 0.15).toFixed(2)}s`;
+          const petalEnterDelay = `${(1.48 + petalIndex * 0.14).toFixed(2)}s`;
           const petalPath = buildModernPetalPath(
             cx,
             cy,
@@ -479,7 +479,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
               {petals.map((petal, idx) => {
                 const x = dashesStartX + idx * (dashWidth + dashGap);
                 const isMatchingHovered = hoveredId === petal.id;
-                const dashDelay = `${(0.76 + idx * 0.15).toFixed(2)}s`;
+                const dashDelay = `${(1.52 + idx * 0.14).toFixed(2)}s`;
                 return (
                   <rect
                     key={`dash-${petal.id}`}
