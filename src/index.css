@@ -91,6 +91,12 @@ body.lang-en .font-bornomala {
   letter-spacing: 0.04em;
 }
 
+.font-number-bold {
+  font-family: 'Nunito', 'Poppins', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
 .font-signature {
   font-family: 'Alex Brush', cursive;
 }

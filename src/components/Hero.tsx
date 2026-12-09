@@ -271,11 +271,11 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
 
-          {/* Right Side: Red Call Button with Line Break & Spaced Number */}
+          {/* Right Side: Vivid Bright Red Call Button with Extra-Bold Clear Number */}
           <div className="flex items-center justify-end shrink-0">
             <a
               href="tel:01620500920"
-              className="inline-flex flex-col items-center justify-center px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-md border border-red-400/50 transition-colors text-center leading-tight whitespace-nowrap"
+              className="inline-flex flex-col items-center justify-center px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-[#FF0000] hover:bg-[#E00000] text-white shadow-[0_4px_14px_rgba(255,0,0,0.45)] border border-red-300/60 transition-colors text-center leading-tight whitespace-nowrap"
             >
               <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-xs font-bold text-white">
                 <PhoneCall className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white shrink-0" aria-hidden="true" />
@@ -283,7 +283,7 @@ export const Hero: React.FC<HeroProps> = ({
                   {isEn ? 'Call Us' : 'কল করুন'}
                 </span>
               </span>
-              <span className="font-sans font-extrabold text-[11px] sm:text-xs tracking-wide text-white mt-0.5">
+              <span className="font-number-bold text-[13px] sm:text-[15px] tracking-wider text-white mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">
                 016 20 500 920
               </span>
             </a>
@@ -291,18 +291,18 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
         
         {/* Top Header: Foundation Name & Slogan (Reveals smoothly right after Bogura map & light rays) */}
-        <div className="max-w-3xl mx-auto mb-1.5 sm:mb-4">
-          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10.5px] sm:text-sm font-semibold mb-1 sm:mb-2 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
+        <div className="max-w-3xl mx-auto mb-1.5 sm:mb-3">
+          <div className="hero-reveal-fade hero-delay-900 inline-flex items-center gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10.5px] sm:text-xs font-semibold mb-1 sm:mb-1.5 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 animate-ping" />
             <span>{isEn ? 'Humanity • Da\'wah • Education' : 'মানবসেবা • দাওয়াহ • শিক্ষা'}</span>
           </div>
 
-          <h1 className="font-serif-bn font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.18] drop-shadow-md">
+          <h1 className="font-serif-bn font-extrabold text-2xl sm:text-4xl lg:text-[46px] text-white tracking-tight leading-[1.15] drop-shadow-md">
             <span className="hero-reveal-left hero-delay-1050 block">
               {isEn ? FOUNDATION_INFO.englishName : FOUNDATION_INFO.name}
             </span>
             {/* Slogan font size made slightly smaller as requested */}
-            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-[11px] sm:text-base md:text-xl font-medium tracking-wide drop-shadow-sm mt-0.5 sm:mt-2 opacity-95">
+            <span className="hero-reveal-up hero-delay-1200 block text-amber-300 font-solaiman text-[11px] sm:text-sm md:text-base font-medium tracking-wide drop-shadow-sm mt-0.5 sm:mt-1.5 opacity-95">
               {t.common.slogan}
             </span>
           </h1>
@@ -329,15 +329,11 @@ export const Hero: React.FC<HeroProps> = ({
         {/* 3. আমাদের সেবামূলক কার্যক্রম — ১০ মিনিট স্কুলের হুবহু আদলে মসৃণ গোল আকৃতির ২ লাইনে ৬টি কার্ড */}
         <div id="projects" className="w-full pt-0">
           {/* Section Sub-heading */}
-          <div className="hero-reveal-down hero-delay-1500 text-center mb-3 sm:mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>{t.projects.badge}</span>
-            </div>
-            <h2 className="text-xl sm:text-3xl md:text-4xl font-bold font-serif-bn text-white tracking-tight">
+          <div className="hero-reveal-down hero-delay-1500 text-center mb-3 sm:mb-5">
+            <h2 className="text-lg sm:text-2xl md:text-3xl font-bold font-serif-bn text-white tracking-tight">
               {t.projects.title}
             </h2>
-            <p className="text-slate-300 font-solaiman text-[11px] sm:text-sm mt-1 max-w-xl mx-auto">
+            <p className="text-slate-300 font-solaiman text-[11px] sm:text-sm mt-0.5 sm:mt-1 max-w-xl mx-auto">
               {t.projects.subtitle}
             </p>
           </div>

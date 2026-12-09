@@ -33,8 +33,8 @@ const polarPoint = (cx: number, cy: number, r: number, angleDeg: number) => {
 };
 
 /**
- * Builds a sleek, modern sculpted fan-petal path with smooth outer corners,
- * gently bowed radial flanks, and a graceful arched crown.
+ * Builds a compact, modern sculpted fan-petal path gathered tightly around
+ * the central green circle with smooth outer corners and arched crown.
  */
 const buildModernPetalPath = (
   cx: number,
@@ -43,7 +43,7 @@ const buildModernPetalPath = (
   halfAngleDeg: number,
   rInner: number,
   rOuter: number,
-  outerCornerRadius = 28
+  outerCornerRadius = 26
 ): string => {
   const aStart = centerAngleDeg - halfAngleDeg;
   const aEnd = centerAngleDeg + halfAngleDeg;
@@ -53,13 +53,11 @@ const buildModernPetalPath = (
   const pOutR = polarPoint(cx, cy, rOuter, aEnd);
   const pInR = polarPoint(cx, cy, rInner, aEnd);
 
-  // Subtle sculpted outward flare on the outer half of each flank
-  const rMidFlank = rInner + (rOuter - rInner) * 0.58;
-  const ctrlL = polarPoint(cx, cy, rMidFlank, aStart - 0.65);
-  const ctrlR = polarPoint(cx, cy, rMidFlank, aEnd + 0.65);
+  const rMidFlank = rInner + (rOuter - rInner) * 0.56;
+  const ctrlL = polarPoint(cx, cy, rMidFlank, aStart - 0.55);
+  const ctrlR = polarPoint(cx, cy, rMidFlank, aEnd + 0.55);
 
-  // Gracefully arched petal crown
-  const pOutMid = polarPoint(cx, cy, rOuter + 11, centerAngleDeg);
+  const pOutMid = polarPoint(cx, cy, rOuter + 10, centerAngleDeg);
 
   const stepToward = (a: { x: number; y: number }, b: { x: number; y: number }, d: number) => {
     const dx = b.x - a.x;
@@ -88,8 +86,8 @@ const buildModernPetalPath = (
 };
 
 /**
- * Builds the 6-point chamfered solid-colored throat bridge inside each petal's base
- * connecting seamlessly into the central green ring.
+ * Builds the 6-point chamfered solid-colored throat bridge connecting each petal base
+ * seamlessly into the central green ring.
  */
 const buildChamferedBasePath = (
   cx: number,
@@ -129,26 +127,27 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
   const { isEn } = useLanguage();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  // Balanced radial geometry directly floating over dark Hero background
+  // Refined proportions: more compact central circle + gathered petals with generous white reading zone
   const cx = 400;
-  const cy = 330;
-  const rCircleOuter = 144;
-  const rCircleMidWhite = 133;
-  const rCircleInnerRing = 129;
-  const rCircleInnerFace = 123.5;
+  const cy = 318;
+  const rCircleOuter = 118;
+  const rCircleMidWhite = 109;
+  const rCircleInnerRing = 105;
+  const rCircleInnerFace = 100;
 
-  const rPetalInner = 138;
-  const rBridgeShoulder = 172;
-  const rBridgeCap = 186;
-  const rPetalOuter = 322;
-  const halfAngleDeg = 16.2;
+  const rPetalInner = 112;
+  const rBridgeShoulder = 142;
+  const rBridgeCap = 154;
+  const rPetalOuter = 308;
+  const halfAngleDeg = 16.4;
 
   const petals: PetalSpec[] = [
     {
       id: 'context',
       angleDeg: 162,
-      color: '#59b2c1',
-      textColor: '#2d7f90',
+      // মানবিক সহায়তা বক্সের উজ্জ্বল নীল কালার (#2563eb)
+      color: '#2563EB',
+      textColor: '#1D4ED8',
       linesBn: ['প্রতিষ্ঠার', 'প্রেক্ষাপট'],
       linesEn: ['Establishment', 'Context'],
       ariaBn: 'প্রতিষ্ঠার প্রেক্ষাপট',
@@ -158,8 +157,9 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     {
       id: 'about',
       angleDeg: 198,
-      color: '#24539c',
-      textColor: '#1a4282',
+      // পানি ও বৃক্ষের মতো উজ্জ্বল টকটকে সবুজ (#10b981 / #00c96d)
+      color: '#0EC774',
+      textColor: '#047857',
       linesBn: ['আমাদের', 'পরিচিতি'],
       linesEn: ['About Us'],
       ariaBn: 'আমাদের পরিচিতি',
@@ -169,8 +169,8 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     {
       id: 'volunteer',
       angleDeg: 234,
-      color: '#532f82',
-      textColor: '#452470',
+      color: '#6D28D9',
+      textColor: '#5B21B6',
       linesBn: ['স্বেচ্ছাসেবক', 'হোন'],
       linesEn: ['Be a', 'Volunteer'],
       ariaBn: 'স্বেচ্ছাসেবক হোন',
@@ -180,8 +180,8 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     {
       id: 'needy',
       angleDeg: 270,
-      color: '#c6187b',
-      textColor: '#a81267',
+      color: '#D81B7D',
+      textColor: '#B51467',
       linesBn: ['অসহায় মানুষের', 'ঠিকানা দিন'],
       linesEn: ['Share Needy', 'Info'],
       ariaBn: 'অসহায় মানুষের ঠিকানা দিন',
@@ -191,8 +191,9 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     {
       id: 'mission',
       angleDeg: 306,
-      color: '#f48221',
-      textColor: '#cf610c',
+      // আরও টকটকা উজ্জ্বল কমলা
+      color: '#FF5A00',
+      textColor: '#D94800',
       linesBn: ['লক্ষ্য ও', 'উদ্দেশ্য'],
       linesEn: ['Mission &', 'Vision'],
       ariaBn: 'লক্ষ্য ও উদ্দেশ্য',
@@ -202,8 +203,9 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     {
       id: 'ongoing',
       angleDeg: 342,
-      color: '#f5c324',
-      textColor: '#b58805',
+      // স্বাস্থ্যসেবা কার্ডের গোল্ডেন কালার (#f59e0b)
+      color: '#F59E0B',
+      textColor: '#B45309',
       linesBn: ['চলমান', 'কার্যক্রম'],
       linesEn: ['Ongoing', 'Activities'],
       ariaBn: 'চলমান কার্যক্রম',
@@ -213,8 +215,9 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     {
       id: 'thoughts',
       angleDeg: 378,
-      color: '#98c93c',
-      textColor: '#5f8b14',
+      // শিক্ষা সহায়তা কার্ডের মতো গভীর নেভি ব্লু (#1e3a8a)
+      color: '#1E3A8A',
+      textColor: '#0F2D73',
       linesBn: ['ভাবনা ও', 'কর্মকথা'],
       linesEn: ['Thoughts &', 'Notes'],
       ariaBn: 'ভাবনা ও কর্মকথা',
@@ -223,13 +226,13 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
     },
   ];
 
-  // Seven short colored horizontal dashes under the central label
-  const dashWidth = 21;
-  const dashHeight = 4.8;
-  const dashGap = 5.5;
+  // 7 slim horizontal colored dashes inside the central circle
+  const dashWidth = 18;
+  const dashHeight = 4.4;
+  const dashGap = 4.5;
   const totalDashesWidth = petals.length * dashWidth + (petals.length - 1) * dashGap;
   const dashesStartX = cx - totalDashesWidth / 2;
-  const dashesY = cy + 52;
+  const dashesY = cy + 43;
 
   const handleKeyDown = (e: React.KeyboardEvent, callback: () => void) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -239,11 +242,11 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[295px] sm:max-w-[650px] lg:max-w-[780px] mx-auto mb-2.5 sm:mb-7 px-0.5 sm:px-2">
-      {/* Directly Floating SVG over the Dark Emerald Hero Background (No outer card/white box) */}
+    <div className="w-full max-w-[275px] sm:max-w-[440px] md:max-w-[480px] lg:max-w-[515px] mx-auto mb-2 sm:mb-4 px-0.5 sm:px-2">
+      {/* Directly Floating SVG over the Dark Emerald Hero Background */}
       <svg
-        viewBox="60 -16 680 538"
-        className="w-full h-auto block select-none overflow-visible drop-shadow-[0_12px_28px_rgba(0,0,0,0.5)]"
+        viewBox="76 -12 648 514"
+        className="w-full h-auto block select-none overflow-visible drop-shadow-[0_10px_24px_rgba(0,0,0,0.48)]"
         role="img"
         aria-label={
           isEn
@@ -253,14 +256,14 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
       >
         <defs>
           <filter id="hubCircleFloatingShadow" x="-22%" y="-22%" width="144%" height="144%">
-            <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#021f14" floodOpacity="0.45" />
+            <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#021f14" floodOpacity="0.45" />
           </filter>
           <filter id="petalFloatingHoverShadow" x="-15%" y="-15%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#ffffff" floodOpacity="0.28" />
+            <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#ffffff" floodOpacity="0.28" />
           </filter>
         </defs>
 
-        {/* LAYER 1: 7 Clickable Modern White-Filled Petals with Colored Borders, Chamfered Throat & Moving White Dash Flow */}
+        {/* LAYER 1: 7 Clickable White-Interior Petals with Vivid Borders, Chamfered Throat & Animated White Dashes */}
         {petals.map((petal) => {
           const isHovered = hoveredId === petal.id;
           const petalPath = buildModernPetalPath(
@@ -281,17 +284,16 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
             rBridgeCap
           );
 
-          // 3 smooth converging tracks inside each solid colored throat bridge for "- - -" dash travel
           const trackOffsets = [-6.5, 0, 6.5];
-          const labelCenter = polarPoint(cx, cy, 261, petal.angleDeg);
+          const labelCenter = polarPoint(cx, cy, 248, petal.angleDeg);
           const lines = isEn ? petal.linesEn : petal.linesBn;
           const fontSize =
             !isEn && petal.id === 'needy'
-              ? 18.6
+              ? 17.6
               : isEn
-              ? 18.8
-              : 21.2;
-          const lineHeight = 24.5;
+              ? 18.2
+              : 20.4;
+          const lineHeight = 24;
           const firstLineY = labelCenter.y - ((lines.length - 1) * lineHeight) / 2;
 
           return (
@@ -318,7 +320,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
               {/* Solid Colored Chamfered Connector Throat */}
               <path d={bridgePath} fill={petal.color} />
 
-              {/* Smooth Moving White Dashes (- - -) gliding from Petal Throat toward the Center Ring */}
+              {/* Smooth Moving White Dashes (- - -) traveling from Petal Base toward the Center Ring */}
               <g className="pointer-events-none">
                 {trackOffsets.map((offsetDeg, idx) => {
                   const trackAngle = petal.angleDeg + offsetDeg;
@@ -337,7 +339,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
                       x2={pEnd.x}
                       y2={pEnd.y}
                       stroke="#ffffff"
-                      strokeWidth={offsetDeg === 0 ? 2.3 : 1.7}
+                      strokeWidth={offsetDeg === 0 ? 2.2 : 1.6}
                       strokeLinecap="round"
                       strokeDasharray="5 7"
                       strokeOpacity={isHovered ? 0.96 : 0.72}
@@ -356,7 +358,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
                 strokeLinejoin="round"
               />
 
-              {/* Subtle Animated White Dash Accent (- - -) traveling smoothly along the Petal Rim */}
+              {/* Subtle Animated White Dash Accent (- - -) along the Petal Rim */}
               <path
                 d={petalPath}
                 fill="none"
@@ -364,11 +366,11 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
                 strokeWidth={isHovered ? 2.1 : 1.6}
                 strokeLinecap="round"
                 strokeDasharray="6 14"
-                strokeOpacity={isHovered ? 0.88 : 0.44}
+                strokeOpacity={isHovered ? 0.9 : 0.48}
                 className="animate-petal-dash-border pointer-events-none"
               />
 
-              {/* Larger, High-Contrast Horizontal Bengali/English Label */}
+              {/* Larger, Sharp Horizontal Bengali/English Label inside Pure White Interior */}
               <text
                 x={labelCenter.x}
                 y={firstLineY}
@@ -393,7 +395,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
           );
         })}
 
-        {/* LAYER 2 (TOP): Central Double-Ringed Forest Green Circle */}
+        {/* LAYER 2 (TOP): Smaller, Proportional Double-Ringed Green Circle */}
         <g
           role="button"
           tabIndex={0}
@@ -421,7 +423,7 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
             r={(rCircleOuter + rCircleMidWhite) / 2}
             fill="none"
             stroke="#ffffff"
-            strokeWidth="1.5"
+            strokeWidth="1.4"
             strokeLinecap="round"
             strokeDasharray="6 14"
             strokeOpacity={hoveredId === 'center' ? 0.78 : 0.38}
@@ -440,21 +442,21 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
           {/* Bold Dark Forest Green (#06231a) Centered Title */}
           <text
             x={cx}
-            y={cy - 42}
+            y={cy - 34}
             textAnchor="middle"
             dominantBaseline="central"
             fill="#06231a"
-            fontSize={isEn ? 21.5 : 23.5}
+            fontSize={isEn ? 18.5 : 20.5}
             fontWeight="800"
             className={isEn ? 'font-sans' : 'font-serif-bn'}
           >
             <tspan x={cx} dy="0">
               {isEn ? 'Founder &' : 'প্রতিষ্ঠাতা ও'}
             </tspan>
-            <tspan x={cx} dy={isEn ? 26 : 29}>
+            <tspan x={cx} dy={isEn ? 22 : 24}>
               {isEn ? 'Chairman' : 'চেয়ারম্যান'}
             </tspan>
-            <tspan x={cx} dy={isEn ? 26 : 29}>
+            <tspan x={cx} dy={isEn ? 22 : 24}>
               {isEn ? 'Profile →' : 'পরিচিতি →'}
             </tspan>
           </text>
@@ -480,11 +482,6 @@ export const FoundationHubDiagram: React.FC<FoundationHubDiagramProps> = ({
           </g>
         </g>
       </svg>
-
-      {/* Clean Minimal Prompt Right Underneath ("বিস্তারিত জানতে ক্লিক করুন") */}
-      <p className="text-center text-[11px] sm:text-xs font-medium text-emerald-200/95 tracking-wide mt-1 sm:mt-2 font-solaiman drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
-        {isEn ? 'Click any section to view details' : 'বিস্তারিত জানতে ক্লিক করুন'}
-      </p>
     </div>
   );
 };
